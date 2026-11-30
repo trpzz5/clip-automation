@@ -46,7 +46,7 @@ sources:
   - {url: "https://www.twitch.tv/videos/2932382825", streamer: "Grubby", from: "03:14:45", to: "05:10:00"}
   - {url: "https://www.twitch.tv/videos/2932434409", streamer: "Sacriel", from: "02:00:45", to: "04:01:15"}
   - {url: "https://www.twitch.tv/videos/2932477591", streamer: "Strippin", from: "01:09:30", to: "03:08:15"}
-clips_per_video: 1
+clips_per_video: 2
 max_video_age_days: 0
 
 rules:
