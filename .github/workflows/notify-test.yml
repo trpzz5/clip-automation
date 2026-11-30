@@ -1,0 +1,42 @@
+name: notify-test
+# Sends a sample "New campaign" notification (from the bot, like the real finder) so you can check your phone.
+on:
+  workflow_dispatch: {}
+permissions:
+  issues: write
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Open a sample campaign issue
+        run: |
+          gh label create campaign --color 7E3AF2 --description "New campaign found" --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
+          cat > body.md <<'EOF'
+          <!-- test-notification -->
+          ## 🧪 TEST — Example Streamer Clipping Campaign
+          **This is only a test of your phone notifications. Nothing will be joined.**
+
+          | | |
+          |---|---|
+          | Category | Streamer |
+          | Pays on Instagram | $2.00 per 1K views (min payout $2.00, max $150.00) |
+          | Budget left | $2,000 |
+          | Platforms | TikTok, Instagram, YouTube |
+          | Ends | not stated (runs until budget is used) |
+
+          ### My check
+          - ✅ Twitch sources found (works in the cloud)
+
+          ### What the campaign says
+          Clip the streamer's Twitch VODs. Facecam visible. Caption must include #example.
+
+          ---
+          **Reply `approve`** to join this campaign: I'll join it on Content Rewards, read the full rules, set it up and start clip → post → submit automatically.
+          **Reply `skip`** to ignore it.
+
+          _(Test: replying here only checks that replies work — nothing is joined.)_
+          EOF
+          sed -i 's/^          //' body.md
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "🧪 TEST — New campaign: Example Streamer Clipping Campaign" --label campaign --body-file body.md

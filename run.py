@@ -528,6 +528,13 @@ def campaign_reply(issue: int, body: str) -> None:
     gh = lambda *a, **k: subprocess.run(["gh", *a], capture_output=True, text=True, **k)
     words = body.strip().lower()
     issue_text = gh("issue", "view", str(issue), "--json", "body", "--jq", ".body").stdout
+    if "test-notification" in issue_text:
+        if words.startswith("approve") or words.startswith("skip"):
+            what = "approve" if words.startswith("approve") else "skip"
+            gh("issue", "close", str(issue), "--comment",
+               f"✅ Test worked! I received your `{what}` reply. On a real campaign, `approve` would now join it and "
+               "start clip → post → submit; `skip` would ignore it. Nothing was joined — this was only a test.")
+        return
     m = re.search(r"campaign-id:([0-9a-f-]{36})", issue_text)
     if not m:
         print("not a campaign issue")
