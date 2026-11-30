@@ -1,0 +1,6 @@
+yt-dlp
+imageio-ffmpeg
+playwright
+pyyaml
+anthropic
+cryptography

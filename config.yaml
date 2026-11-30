@@ -1,0 +1,54 @@
+# Global settings for the clip pipeline.
+
+# dry_run: clips are made and checked, but nothing is posted (check output/ first).
+# auto:    clips that pass every campaign rule are posted to Instagram.
+mode: auto
+
+# Posting limits. New/automated accounts that post too fast get restricted by Instagram.
+max_posts_per_run: 1
+max_posts_per_day: 6
+min_minutes_between_posts: 75
+
+# Clip length bounds used when a campaign does not set its own (seconds).
+default_min_seconds: 30
+default_max_seconds: 90
+
+# How many recent videos to look at per source channel/playlist.
+videos_per_source: 5
+# Ignore source videos older than this many days (0 = no limit).
+max_video_age_days: 30
+
+# Game mode:  python run.py game "Minecraft"
+game_mode:
+  clips_per_request: 3        # clips to make each time you name a game
+  search_results: 15          # YouTube results to check per search
+  allow_creative_commons: true  # also clip CC-licensed videos (credited; no campaign pays for these)
+  min_seconds: 30
+  max_seconds: 90
+  banned_words: []
+
+# Burn auto-generated captions into the clip (most campaigns reward captioned clips).
+burn_captions: true
+
+# Browser profile Playwright uses for Instagram. Log in once with: python run.py login
+browser_profile_dir: browser_profile
+headless: false
+# Your Instagram handle (without @). Used to grab each new reel's link for campaign submission.
+instagram_username: "noirplayxd"
+
+# Submit each posted reel to its Content Rewards campaign right after posting
+# (Nogla requires submission within 30 minutes). Sign in once: python run.py login-rewards
+auto_submit: true
+# rewards_email goes in config.local.yaml (private, not uploaded)
+
+# Optional: set ANTHROPIC_API_KEY in your environment to let Claude read campaign
+# rules text and pick the best moments from transcripts. Without it, rules are
+# parsed with patterns and moments come from YouTube's "most replayed" data.
+claude_model: claude-sonnet-5-5
+
+# How Instagram posts are made: "browser" (this PC) or "api" (official Instagram API; always used in the cloud).
+poster: browser
+
+# Settings that apply only when running on GitHub Actions.
+cloud:
+  max_new_clips_per_run: 3      # keeps each hourly run short

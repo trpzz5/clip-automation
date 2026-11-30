@@ -1,0 +1,63 @@
+# Joined 2026-11-30. Full brief read from the campaign page after joining.
+name: Arkheron - Early Access Live
+platform: Content Rewards (Artist Influence)
+campaign_url: https://contentrewards.com/c/campaigns/7b7d6465-ff3e-4562-9ee7-8eee9c935f32
+active: true
+ends: 2026-12-02          # campaign cutoff 12/2. Nothing is clipped after this date.
+games: ["Arkheron"]
+# Pays $1 per 1K views on TikTok and Instagram; min payout $1 (1,000 views), max $150 per clip.
+
+rules_text: |
+  Clip Arkheron streamer gameplay for TikTok + Instagram.
+  REQUIRED: say something like "the new Arkheron is FREE to play this weekend" in the caption or on screen.
+  Pick one lane per edit: VOD link edits (from the VOD links doc) or Drive edits (content drive).
+  Best moments: PvP fights, clutch wins, big plays, funny fails, genuine streamer reactions.
+  Keep the streamer's voice audible, no music over the commentary. Vertical 9:16, no other app watermarks.
+  Hashtags: #Arkheron #PlayArkheron #GamingClips #PvP
+  Do not reuse the same clip across accounts. No unsafe, mean, NSFW or misleading content. Cut-off date: 12/2.
+  Creator requirements: every post says Arkheron is free to play this weekend and uses #Arkheron #PlayArkheron.
+  VOD links doc: https://docs.google.com/document/d/14wbXidFmJbIMDVme3lyyTaKUNb5ezViK30G0AbCJQK4
+  Content drive: https://drive.google.com/drive/folders/1DtQKEqCrhNO0p3wRi5_VgI30wb64_wHR
+
+# Official VOD list from the campaign's Google Doc (read 2026-11-30). Ranges = the approved Arkheron part.
+# Entries without a range fall back to Twitch's Arkheron chapters.
+sources:
+  - {url: "https://www.twitch.tv/videos/2919156372", streamer: "DatModz", from: "01:30:00", to: "End"}
+  - {url: "https://www.twitch.tv/videos/2919183419", streamer: "Zizaran"}
+  - {url: "https://www.twitch.tv/videos/2919176041", streamer: "SteelMage"}
+  - {url: "https://www.twitch.tv/videos/2919539952", streamer: "MaryMaybe", from: "00:56:30", to: "02:49:20"}
+  - {url: "https://www.twitch.tv/videos/2919493191", streamer: "Pobelter", from: "01:49:40", to: "03:46:05"}
+  - {url: "https://www.twitch.tv/videos/2919574744", streamer: "Criken", from: "Start", to: "02:05:00"}
+  - {url: "https://www.twitch.tv/videos/2919465767", streamer: "Grubby", from: "01:20:50", to: "03:42:40"}
+  - {url: "https://www.twitch.tv/videos/2919406330", streamer: "Sacriel", from: "02:40:07", to: "05:02:55"}
+  - {url: "https://www.twitch.tv/videos/2919500600", streamer: "Strippin", from: "00:22:15", to: "02:59:20"}
+  - {url: "https://www.twitch.tv/videos/2930765351", streamer: "DatModz", from: "Start", to: "02:21:00"}
+  - {url: "https://www.twitch.tv/videos/2930781545", streamer: "Zizaran"}
+  - {url: "https://www.twitch.tv/videos/2930308055", streamer: "SteelMage", from: "14:29:00", to: "16:47:30"}
+  - {url: "https://www.twitch.tv/videos/2924513180", streamer: "MaryMaybe", from: "01:29:00", to: "03:34:20"}
+  - {url: "https://www.twitch.tv/videos/2924392597", streamer: "Pobelter", from: "03:55:15", to: "06:06:40"}
+  - {url: "https://www.twitch.tv/videos/2924421639", streamer: "Criken", from: "03:16:30", to: "05:27:30"}
+  - {url: "https://www.twitch.tv/videos/2927764969", streamer: "Grubby", from: "01:09:45", to: "03:19:50"}
+  - {url: "https://www.twitch.tv/videos/2927565976", streamer: "Sacriel", from: "06:04:20", to: "08:14:25"}
+  - {url: "https://www.twitch.tv/videos/2927801859", streamer: "Strippin", from: "00:31:19", to: "03:39:45"}
+  - {url: "https://www.twitch.tv/videos/2932648885", streamer: "DatModz", from: "Start", to: "02:34:50"}
+  - {url: "https://www.twitch.tv/videos/2932196284", streamer: "Zizaran", from: "09:50:40", to: "12:18:50"}
+  - {url: "https://www.twitch.tv/videos/2932185586", streamer: "SteelMage", from: "10:16:19", to: "12:46:00"}
+  - {url: "https://www.twitch.tv/videos/2932382825", streamer: "Grubby", from: "03:14:45", to: "05:10:00"}
+  - {url: "https://www.twitch.tv/videos/2932434409", streamer: "Sacriel", from: "02:00:45", to: "04:01:15"}
+  - {url: "https://www.twitch.tv/videos/2932477591", streamer: "Strippin", from: "01:09:30", to: "03:08:15"}
+clips_per_video: 1
+max_video_age_days: 0
+
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms: ["instagram", "tiktok"]
+  required_hashtags: ["#Arkheron", "#PlayArkheron", "#GamingClips", "#PvP"]
+  caption_must_include: ["The new Arkheron is FREE to play this weekend"]
+  banned_words: ["fuck", "shit", "bitch", "cunt", "nigga", "nigger", "porn", "nsfw"]
+  captions_required: false
+  min_views_for_payout: 1000
+
+credit_streamer: true      # adds "🎙️ <streamer>" to the caption
+caption_template: "{title}"

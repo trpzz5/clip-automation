@@ -1,0 +1,52 @@
+name: clip-pipeline
+# Runs every hour on GitHub's servers: post waiting clips, submit them to campaigns, make new clips.
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: clip-pipeline
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      STATE_DIR: ${{ github.workspace }}/state
+      STATE_KEY: ${{ secrets.STATE_KEY }}
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      CR_STATE: ${{ secrets.CR_STATE }}
+      GH_TOKEN: ${{ github.token }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load saved progress (state branch)
+        uses: actions/checkout@v4
+        with:
+          ref: state
+          path: state
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Run pipeline
+        run: |
+          mkdir -p state/logs
+          python -u run.py run 2>&1 | tee state/logs/last_run.log
+          exit ${PIPESTATUS[0]}
+      - name: Save progress
+        if: always()
+        run: |
+          cd state
+          rm -f *.tmp
+          git config user.name "clip-bot"
+          git config user.email "clip-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "state $(date -u +%FT%TZ)" || echo "nothing to save"
+          git push -q origin HEAD:state

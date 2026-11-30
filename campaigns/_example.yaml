@@ -1,0 +1,37 @@
+# Copy this file (name must not start with "_") for each campaign you have joined.
+# Files starting with "_" are ignored.
+
+name: Example Creator Clipping Campaign
+platform: Whop Content Rewards           # where you submit clips to get paid
+campaign_url: https://whop.com/...       # the campaign page
+active: false                            # set true to process this campaign
+games: ["Valorant"]                      # games this campaign pays for; used by: python run.py game "Valorant"
+
+# Paste the creator's full requirements text here exactly as written on the platform.
+# The pipeline reads lengths, hashtags, @mentions, banned words, and allowed
+# platforms from it. Anything it reads can be overridden in `rules:` below.
+rules_text: |
+  Clips must be 30-60 seconds long.
+  Post on TikTok, Instagram Reels or YouTube Shorts.
+  Include #examplecreator and tag @examplecreator in the caption.
+  Captions/subtitles required. No other creator's content. No swearing in captions.
+  Only clip videos from the official channel.
+
+# Only content the creator has authorized for clipping. Use the exact channel,
+# playlist, or video links (or Drive folder files) the campaign provides.
+sources:
+  - https://www.youtube.com/@examplecreator/videos
+
+# Optional overrides (take priority over what is read from rules_text).
+rules:
+  # min_seconds: 30
+  # max_seconds: 60
+  # required_hashtags: ["#examplecreator"]
+  # required_mentions: ["@examplecreator"]
+  # caption_must_include: ["link in bio"]
+  # banned_words: ["fuck", "shit"]
+  # captions_required: true
+  # platforms: ["instagram"]
+
+# Text placed before the required tags in every caption. {title} = source video title.
+caption_template: "{title}"

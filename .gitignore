@@ -1,0 +1,14 @@
+# private / local-only
+config.local.yaml
+browser_profile/
+state.db
+state/
+cr_state.json
+*.tmp
+# generated
+output/
+bin/
+logs/
+submissions.csv
+__pycache__/
+gh_token_login.ps1

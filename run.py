@@ -1,0 +1,476 @@
+"""Clip pipeline: authorized YouTube sources -> compliant vertical clips with game captions -> Instagram Reels.
+
+Usage:
+  python run.py game "Minecraft" [count]   find clippable videos of a game, clip them, (auto mode) post
+  python run.py run                        process every active campaign in campaigns/
+  python run.py post                       post clips already made and waiting
+  python run.py views                      update Instagram view counts and payout status
+  python run.py report                     list everything + write submissions.csv
+  python run.py rules                      show rules read from each active campaign
+  python run.py login                      one-time Instagram login in the automation browser
+  python run.py login-rewards              one-time Content Rewards login (for auto-submitting reels)
+
+What counts as "clippable" (anything else is skipped):
+  1. a video from a channel/link listed in an active campaign you joined (that campaign's rules apply), or
+  2. a video YouTube marks as Creative Commons (reuse allowed, credit added to the caption).
+"""
+from __future__ import annotations
+
+import csv
+import glob
+import json
+import os
+import re
+import sys
+import time
+import traceback
+
+import yaml
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+for _s in (sys.stdout, sys.stderr):  # emoji in titles/captions must not crash Windows consoles/log files
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+from clipper import captions, cloud, compliance, igapi, picker, poster, render, sources, submitter  # noqa: E402
+from clipper.db import DB  # noqa: E402
+from clipper.rules import Rules, build_rules  # noqa: E402
+
+
+class StopMaking(Exception):
+    """Raised when this run has made its share of new clips."""
+
+
+# ---------------- config ----------------
+
+def load_cfg() -> dict:
+    with open(os.path.join(ROOT, "config.yaml"), encoding="utf-8") as f:
+        cfg = yaml.safe_load(f)
+    local = os.path.join(ROOT, "config.local.yaml")  # private, not committed (e.g. rewards_email)
+    if os.path.exists(local):
+        with open(local, encoding="utf-8") as f:
+            cfg.update(yaml.safe_load(f) or {})
+    if cloud.IS_CLOUD:  # GitHub Actions: no screen, official Instagram API, saved Content Rewards session
+        cfg.update(cfg.get("cloud") or {})
+        cfg["headless"] = True
+        cfg["poster"] = "api"
+    cfg["_made"] = 0
+    return cfg
+
+
+def campaign_ended(camp: dict | None) -> bool:
+    ends = (camp or {}).get("ends")
+    return bool(ends) and time.strftime("%Y-%m-%d") > str(ends)
+
+
+def load_campaigns(cfg: dict) -> list[dict]:
+    out = []
+    for path in sorted(glob.glob(os.path.join(ROOT, "campaigns", "*.yaml"))):
+        if os.path.basename(path).startswith("_"):
+            continue
+        with open(path, encoding="utf-8") as f:
+            c = yaml.safe_load(f) or {}
+        if c.get("active"):
+            c["_file"] = path
+            c.setdefault("name", os.path.splitext(os.path.basename(path))[0])
+            c["_rules"] = build_rules(c, cfg)
+            out.append(c)
+    return out
+
+
+def slug(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:50] or "x"
+
+
+def mentions_game(info: dict, game: str) -> bool:
+    g = re.sub(r"[^a-z0-9]", "", game.lower())
+    hay = " ".join([info.get("title") or "", info.get("description") or "", " ".join(info.get("tags") or [])])
+    return g in re.sub(r"[^a-z0-9]", "", hay.lower())
+
+
+# ---------------- clip one moment ----------------
+
+def process_clip(cfg, db, *, label, rules: Rules, info, cues, start, end, game=None, campaign=None,
+                 credit=None) -> str:
+    url = info["webpage_url"]
+    folder = os.path.join(ROOT, "output", slug(label), f"{info['id']}_{int(start)}")
+    os.makedirs(folder, exist_ok=True)
+    print(f"  clip {info.get('title','')[:60]!r} {start:.0f}-{end:.0f}s")
+    try:
+        seg = sources.download_segment(url, start, end, folder)
+        srt, transcript = None, ""
+        if cues and (cfg.get("burn_captions") or rules.captions_required):
+            transcript = render.write_srt(cues, start, end, os.path.join(folder, "subs.srt"))
+            srt = "subs.srt" if transcript else None
+        out = os.path.join(folder, "clip.mp4")
+        render.render(seg, out, srt)
+        os.remove(seg)
+        caption = captions.build(game, info, transcript, rules, campaign, credit, cfg.get("claude_model"))
+        with open(os.path.join(folder, "caption.txt"), "w", encoding="utf-8") as f:
+            f.write(caption)
+        problems = compliance.check(out, caption, transcript, rules, has_captions=bool(srt))
+        status = "rejected" if problems else "ready"
+        print(f"    -> {status}" + (f": {'; '.join(problems)}" if problems else ""))
+        path = out
+        if cloud.IS_CLOUD and status == "ready":  # keep the clip in the repo's release storage until posted
+            asset = re.sub(r"[^A-Za-z0-9_.-]", "-", f"{slug(label)}_{info['id']}_{int(start)}.mp4")
+            path = "release:" + cloud.store_clip(out, asset)
+        db.add(campaign=label, video_url=url, video_title=info.get("title"), start=start, end=end, path=path,
+               caption=caption, status=status, problems="; ".join(problems), min_views=rules.min_views_for_payout)
+        cfg["_made"] += 1
+        return status
+    except Exception as e:
+        print(f"    -> error: {e}")
+        db.add(campaign=label, video_url=url, video_title=info.get("title"), start=start, end=end,
+               path="", caption="", status="error", problems=str(e)[:500])
+        return "error"
+
+
+def game_windows(info: dict, games: list[str]):
+    """For Twitch VODs, the time ranges whose chapter is the campaign's game. None = no restriction."""
+    if not games or not str(info.get("extractor_key", "")).lower().startswith("twitch"):
+        return None
+    chapters = info.get("chapters") or []
+    if not chapters:
+        return None if mentions_game(info, games[0]) else []
+    return [(c["start_time"], c["end_time"]) for c in chapters
+            if any(g.lower() in (c.get("title") or "").lower() for g in games)]
+
+
+def _hms(v, default: float) -> float:
+    if v is None or str(v).strip().lower() in ("start", "end", ""):
+        return default
+    parts = [float(x) for x in str(v).split(":")]
+    while len(parts) < 3:
+        parts.insert(0, 0.0)
+    return parts[0] * 3600 + parts[1] * 60 + parts[2]
+
+
+def clip_video(cfg, db, info, *, label, rules, game=None, campaign=None, credit=None, per_video=2,
+               window=None) -> int:
+    if info.get("is_live") or info.get("live_status") in ("is_live", "is_upcoming"):
+        return 0
+    if window:  # exact approved range given by the campaign
+        dur = float(info.get("duration") or 0)
+        windows = [(_hms(window.get("from"), 0.0), _hms(window.get("to"), dur))]
+    else:
+        windows = game_windows(info, rules.games)
+    if windows == []:
+        print(f"  skip (no {rules.games[0]} segment): {info.get('title','')[:60]}")
+        return 0
+    cues = sources.fetch_subtitles(info) if (cfg.get("burn_captions") or rules.captions_required) else []
+    made = 0
+    for start, end in picker.pick(info, rules, cues, count=per_video, model=cfg.get("claude_model"), windows=windows):
+        if db.seen(label, info["webpage_url"], start):
+            continue
+        if cfg.get("max_new_clips_per_run") and cfg["_made"] >= cfg["max_new_clips_per_run"]:
+            raise StopMaking
+        if process_clip(cfg, db, label=label, rules=rules, info=info, cues=cues, start=start, end=end,
+                        game=game, campaign=campaign, credit=credit) == "ready":
+            made += 1
+    return made
+
+
+# ---------------- game mode ----------------
+
+def game_mode(cfg, db, game: str, want: int) -> None:
+    gcfg = cfg.get("game_mode") or {}
+    camps = [c for c in load_campaigns(cfg)
+             if any(game.lower() in g.lower() or g.lower() in game.lower() for g in c["_rules"].games)]
+    camps = [c for c in camps if c["_rules"].allows_instagram()]
+    print(f"Game: {game}")
+    print(f"  paying campaigns for this game: {[c['name'] for c in camps] or 'none'}")
+
+    # Candidate videos: (url, campaign-or-None)
+    cands: list[tuple[str, dict | None]] = []
+    for c in camps:
+        for src in c.get("sources") or []:
+            src = src["url"] if isinstance(src, dict) else src
+            try:
+                cands += [(u, c) for u in sources.list_videos(src, cfg["videos_per_source"])]
+            except Exception as e:
+                print(f"  source failed {src}: {e}")
+    if camps:  # general search, kept only if uploaded by a campaign's approved channel
+        try:
+            cands += [(u, None) for u in sources.search_videos(f"{game} gameplay", gcfg.get("search_results", 15), False)]
+        except Exception as e:
+            print(f"  search failed: {e}")
+    if gcfg.get("allow_creative_commons", True):
+        try:
+            cands += [(u, None) for u in sources.search_videos(f"{game} gameplay", gcfg.get("search_results", 15), True)]
+        except Exception as e:
+            print(f"  CC search failed: {e}")
+
+    seen_urls, made = set(), 0
+    cc_rules = Rules(min_seconds=gcfg.get("min_seconds", cfg["default_min_seconds"]),
+                     max_seconds=gcfg.get("max_seconds", cfg["default_max_seconds"]),
+                     banned_words=gcfg.get("banned_words", []), games=[game], platforms=["instagram"])
+    for url, camp in cands:
+        if made >= want:
+            break
+        if url in seen_urls:
+            continue
+        seen_urls.add(url)
+        try:
+            info = sources.video_info(url)
+        except Exception as e:
+            print(f"  skip {url}: {e}")
+            continue
+        if sources.is_too_old(info, gcfg.get("max_video_age_days", 0)):
+            continue
+        if not mentions_game(info, game):
+            continue
+        if camp is None:  # find a campaign whose approved channel uploaded it
+            camp = next((c for c in camps if any(sources.channel_matches(info, s["url"] if isinstance(s, dict) else s)
+                                               for s in c.get("sources") or [])), None)
+        if camp is not None:
+            label, rules, credit = camp["name"], camp["_rules"], None
+            why = f"approved source of campaign '{camp['name']}'"
+        elif sources.is_creative_commons(info):
+            label, rules = f"CC - {game}", cc_rules
+            credit = f"🎥 Credit: {info.get('uploader') or info.get('channel')} on YouTube (CC BY) {info['webpage_url']}"
+            why = "Creative Commons licence"
+        else:
+            continue  # not licensed for clipping
+        print(f"\n- {info.get('title','')[:70]!r} [{why}]")
+        made += clip_video(cfg, db, info, label=label, rules=rules, game=game, campaign=camp, credit=credit,
+                           per_video=min(2, want - made))
+    print(f"\n{made} compliant clip(s) ready for {game}.")
+    if not camps:
+        print("  Note: no joined campaign lists this game, so these clips come from Creative Commons videos.\n"
+              "  They can be posted, but no campaign pays for them. Add the campaign under campaigns/ to get paid.")
+
+
+# ---------------- campaign mode ----------------
+
+def campaign_mode(cfg, db) -> None:
+    try:
+        _campaign_mode(cfg, db)
+    except StopMaking:
+        print(f"\nmade {cfg['_made']} new clip(s) this run (limit reached); the rest continue next run")
+
+
+def _campaign_mode(cfg, db) -> None:
+    camps = load_campaigns(cfg)
+    # Campaigns with the fewest waiting clips go first, so every campaign keeps a queue.
+    waiting = {c["name"]: sum(1 for r in db.ready() if r[1] == c["name"]) for c in camps}
+    for camp in sorted(camps, key=lambda c: waiting[c["name"]]):
+        rules = camp["_rules"]
+        print(f"\n== {camp['name']} ==\n  rules: {json.dumps(rules.to_dict())}")
+        if not rules.allows_instagram():
+            print("  skipped: campaign does not pay for Instagram posts")
+            continue
+        if campaign_ended(camp):
+            print(f"  skipped: campaign ended {camp.get('ends')}")
+            continue
+        game = rules.games[0] if rules.games else None
+        for src in camp.get("sources") or []:
+            window = src if isinstance(src, dict) else None
+            if window:
+                src = window["url"]
+            try:
+                urls = [src] if window else sources.list_videos(src, camp.get("videos_per_source", cfg["videos_per_source"]))
+            except Exception as e:
+                print(f"  source failed {src}: {e}")
+                continue
+            for url in urls:
+                if db.video_done(camp["name"], url, camp.get("clips_per_video", 2)):
+                    continue
+                try:
+                    info = sources.video_info(url)
+                except Exception as e:
+                    print(f"  video info failed {url}: {e}")
+                    continue
+                if sources.is_too_old(info, camp.get("max_video_age_days", cfg.get("max_video_age_days", 0))):
+                    print(f"  skip (too old): {info.get('title','')[:60]}")
+                    continue
+                if camp.get("require_game_in_title") and game and not mentions_game(info, game):
+                    continue
+                clip_video(cfg, db, info, label=camp["name"], rules=rules, game=game, campaign=camp,
+                           per_video=camp.get("clips_per_video", 2), window=window)
+
+
+# ---------------- posting & tracking ----------------
+
+def post_ready(cfg, db: DB) -> None:
+    if cfg.get("mode") != "auto":
+        print("\nmode is dry_run: nothing posted. Review output/ then set mode: auto in config.yaml.")
+        return
+    posted = 0
+    all_camps = {}
+    for path in glob.glob(os.path.join(ROOT, "campaigns", "*.yaml")):  # include inactive/ended ones for lookup
+        with open(path, encoding="utf-8") as f:
+            c = yaml.safe_load(f) or {}
+        if c.get("name"):
+            all_camps[c["name"]] = c
+    while posted < cfg["max_posts_per_run"]:
+        queue = []
+        for clip_id, campaign, path, caption in db.ready():
+            if campaign_ended(all_camps.get(campaign)) or (campaign in all_camps and not all_camps[campaign].get("active")):
+                db.mark(clip_id, "expired")  # campaign over or switched off: posting would earn nothing
+                if path.startswith("release:") and cloud.IS_CLOUD:
+                    cloud.delete_clip(path[8:])
+                continue
+            queue.append((clip_id, campaign, path, caption))
+        if not queue:
+            break
+        # Rotate: the campaign that posted least recently goes next; Creative Commons (unpaid) clips last.
+        last = db.last_post_by_campaign()
+        queue.sort(key=lambda r: (r[1].startswith("CC - "), last.get(r[1], 0)))
+        clip_id, campaign, path, caption = queue[0]
+        if db.posts_since(86400) >= cfg["max_posts_per_day"]:
+            print("daily post limit reached")
+            break
+        wait = cfg["min_minutes_between_posts"] * 60 - (time.time() - db.last_post_time())
+        if wait > 0:
+            print(f"next post allowed in {wait/60:.0f} min ({len(queue)} clip(s) waiting)")
+            break
+        if path.startswith("release:"):
+            path = cloud.fetch_clip(path[8:], os.path.join(ROOT, "output", "_posting"))
+        if not os.path.exists(path):
+            db.mark(clip_id, "error")
+            continue
+        print(f"posting clip {clip_id} ({campaign})")
+        try:
+            if cfg.get("poster") == "api":
+                token = cloud.instagram_token() if cloud.IS_CLOUD else os.environ.get("IG_TOKEN")
+                if not token:
+                    raise RuntimeError("No Instagram API token (IG_TOKEN secret) available")
+                url = igapi.post_reel(path, caption, token)
+            else:
+                url = poster.post_reel(path, caption, os.path.join(ROOT, cfg["browser_profile_dir"]),
+                                       cfg.get("headless", False), cfg.get("instagram_username"),
+                                       os.path.join(ROOT, "logs"))
+            db.mark(clip_id, "posted", url)
+            posted += 1
+            print(f"  posted {url or '(set instagram_username in config.yaml to capture links)'}")
+            stored = db.con.execute("SELECT path FROM clips WHERE id=?", (clip_id,)).fetchone()[0]
+            if stored.startswith("release:"):
+                cloud.delete_clip(stored[8:])
+            camp = all_camps.get(campaign)
+            if camp and camp.get("campaign_url") and cfg.get("auto_submit", True):
+                try:
+                    state_file = cloud.rewards_storage_state_path() if cloud.IS_CLOUD else None
+                    if cloud.IS_CLOUD and not state_file:
+                        raise RuntimeError("No Content Rewards session (CR_STATE secret) available")
+                    submitter.submit(os.path.join(ROOT, cfg["browser_profile_dir"]), cfg.get("headless", False),
+                                     camp["campaign_url"], url or "", caption, os.path.join(ROOT, "logs"),
+                                     storage_state=state_file)
+                    if state_file:
+                        cloud.save_rewards_storage_state(state_file)
+                        os.remove(state_file)
+                    db.mark_submitted(clip_id)
+                    print("  submitted to campaign")
+                except Exception as e:
+                    db.mark_submitted(clip_id, str(e)[:300])
+                    cfg.setdefault("_alerts", []).append(f"submit failed for {url}: {e}")
+                    print(f"  SUBMIT FAILED - submit this link by hand within 30 min: {url}")
+                    print(f"    reason: {e}")
+        except Exception as e:
+            print(f"  post failed: {e}")
+            cfg.setdefault("_alerts", []).append(f"post failed: {e}")
+            traceback.print_exc()
+            break  # stop on failure; don't hammer Instagram
+
+
+def update_views(cfg, db: DB) -> None:
+    if cfg.get("poster") == "api":
+        token = cloud.instagram_token() if cloud.IS_CLOUD else os.environ.get("IG_TOKEN")
+        counts = igapi.recent_media_views(token) if token else {}
+    else:
+        user = cfg.get("instagram_username")
+        if not user:
+            print("Set instagram_username in config.yaml first.")
+            return
+        counts = poster.fetch_reel_views(os.path.join(ROOT, cfg["browser_profile_dir"]), cfg.get("headless", False), user)
+
+    def key(u: str) -> str:  # match /noirplayxd/reel/ID and /reel/ID forms
+        m = re.search(r"/reel/([^/?]+)", u or "")
+        return m.group(1) if m else (u or "").rstrip("/")
+    counts = {key(u): v for u, v in counts.items()}
+    for clip_id, campaign, url, min_views in db.posted_with_urls():
+        v = counts.get(key(url))
+        if v is not None:
+            db.set_views(clip_id, v)
+    payout_status(db)
+
+
+def payout_status(db: DB) -> None:
+    print("\nPosted reels vs. campaign payout thresholds:")
+    for camp, title, url, views, min_views in db.payout_table():
+        if camp.startswith("CC - "):
+            state = "no campaign (Creative Commons)"
+        elif views is None:
+            state = "views not checked yet"
+        elif views >= (min_views or 0):
+            state = "THRESHOLD MET - submit/claim on the campaign platform"
+        else:
+            state = f"{(min_views or 0) - views} more views needed"
+        print(f"  {camp} | {str(title)[:40]} | {views if views is not None else '?'} / {min_views or 0} views | {state} | {url}")
+
+
+def report(db: DB) -> None:
+    rows = db.all()
+    for cid, camp, title, s, e, status, probs, url, path, views, min_views in rows:
+        print(f"#{cid} [{status}] {camp} | {str(title)[:50]} {s:.0f}-{e:.0f}s"
+              + (f" | {url}" if url else "") + (f" | views {views}/{min_views or 0}" if views is not None else "")
+              + (f" | {probs}" if probs else ""))
+    with open(os.path.join(ROOT, "submissions.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["campaign", "source_title", "start", "end", "instagram_url", "views", "views_needed", "threshold_met"])
+        for cid, camp, title, s, e, status, probs, url, path, views, min_views in rows:
+            if status == "posted":
+                met = views is not None and views >= (min_views or 0)
+                w.writerow([camp, title, round(s), round(e), url or "", views if views is not None else "",
+                            min_views or 0, "yes" if met else "no"])
+    print("\nsubmissions.csv written.")
+
+
+def main():
+    args = sys.argv[1:]
+    cmd = args[0] if args else "help"
+    cfg = load_cfg()
+    os.makedirs(os.path.join(ROOT, "logs"), exist_ok=True)
+    db = DB(os.path.join(cloud.STATE_DIR or ROOT, "state.db"))
+    if cmd == "login":
+        poster.login(os.path.join(ROOT, cfg["browser_profile_dir"]))
+    elif cmd == "login-rewards":
+        submitter.login(os.path.join(ROOT, cfg["browser_profile_dir"]), cfg.get("rewards_email"))
+    elif cmd == "rules":
+        for c in load_campaigns(cfg):
+            print(c["name"], json.dumps(c["_rules"].to_dict(), indent=2))
+    elif cmd == "game" and len(args) >= 2:
+        want = int(args[2]) if len(args) > 2 else (cfg.get("game_mode") or {}).get("clips_per_request", 3)
+        game_mode(cfg, db, args[1], want)
+        post_ready(cfg, db)
+    elif cmd == "run":
+        post_ready(cfg, db)      # post what's already waiting first (keeps the posting rhythm)
+        campaign_mode(cfg, db)   # then make new clips
+        post_ready(cfg, db)
+        if cloud.IS_CLOUD and time.gmtime().tm_hour % 6 == 0:  # refresh view counts 4x a day
+            try:
+                update_views(cfg, db)
+            except Exception as e:
+                print(f"views update failed: {e}")
+    elif cmd == "export-session":  # save local Content Rewards login for the cloud (CR_STATE secret)
+        out = args[1] if len(args) > 1 else os.path.join(ROOT, "cr_state.json")
+        submitter.export_session(os.path.join(ROOT, cfg["browser_profile_dir"]), out)
+        print(f"saved session to {out}")
+    elif cmd == "post":
+        post_ready(cfg, db)
+    elif cmd == "views":
+        update_views(cfg, db)
+    elif cmd == "report":
+        report(db)
+    else:
+        print(__doc__)
+    if cfg.get("_alerts"):
+        print("\nALERTS:\n  " + "\n  ".join(cfg["_alerts"]))
+        sys.exit(2)  # makes the GitHub run fail -> GitHub emails you
+
+
+if __name__ == "__main__":
+    main()

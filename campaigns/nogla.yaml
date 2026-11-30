@@ -1,0 +1,45 @@
+# Read from the public brief on 2026-11-30: https://reachclipping.com/Nogla
+name: Nogla $5,000 Clipping Campaign
+platform: Content Rewards (Reach)
+campaign_url: https://contentrewards.com/c/campaigns/ae573d30-b451-4d3b-ac9b-2cd3f72edd11
+rules_url: https://reachclipping.com/Nogla
+# Joined 2026-11-30.
+active: true
+games: ["Fortnite"]
+# Pays $2 per 1K views; payout starts at 10,000 views ($20), capped at $500 per clip.
+
+rules_text: |
+  No explicit content.
+  Content must be sourced from either the Nogla + Pastaroniravioli VODs from their November 11/14 stream,
+  or the Emerome + MoomooClover VODs from their November 11/18 stream.
+  Videos must feature Nogla and Pastaroniravioli, or Emerome and MoomooClover, playing together.
+  Videos can only be posted on TikTok, Instagram Reels, YouTube Shorts, and X.
+  Caption/text overlay must mention at least one of: Nogla, Pastaroniravioli, Emerome, MoomooClover.
+  Captions must use the hashtags #fortnitecreative #uefn
+  Payouts start once your video hits the Minimum View Requirement (10,000) views and is approved.
+  No negative portrayal, no botting/reposts/collab posts, English-only captions, no AI-generated videos,
+  no logos of any kind, no hate farming. Submit clips within 30 minutes of posting.
+
+# The four official VODs (Twitch). Only the creator's own POV is used for each.
+sources:
+  - https://www.twitch.tv/videos/2928889524   # Nogla (0:00 - 2:42:14)
+  - https://www.twitch.tv/videos/2928896805   # Pastaroniravioli (14:58 - 2:25:44)
+  - https://www.twitch.tv/videos/2932512087   # Emerome (15:19 - 2:19:09)
+  - https://www.twitch.tv/videos/2932480450   # MooMooClover (50:50 - 2:54:03)
+
+rules:
+  min_seconds: 30
+  max_seconds: 90
+  required_hashtags: ["#fortnitecreative", "#uefn"]
+  required_mentions: []
+  caption_must_include_any: ["Nogla", "Pastaroniravioli", "Emerome", "MoomooClover"]
+  min_views_for_payout: 10000
+  platforms: ["instagram", "tiktok", "youtube", "x"]
+  captions_required: false
+  banned_words: ["fuck", "shit", "bitch", "cunt", "nigga", "nigger", "porn", "nsfw"]   # brief: no explicit content
+
+# Names put in the caption (they appear in both VOD pairs' videos).
+caption_mention: ["Nogla", "Pastaroniravioli"]
+max_video_age_days: 0
+clips_per_video: 2
+caption_template: "{title}"

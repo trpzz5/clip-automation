@@ -1,0 +1,13 @@
+# Optional: your own caption details per game. Any game not listed here gets its
+# description from Wikipedia automatically (or from Claude if ANTHROPIC_API_KEY is set).
+#
+# Minecraft:
+#   description: "Minecraft is the sandbox game where you can build anything, survive anything, and explore endless worlds."
+#   hook: "⛏️ This Minecraft play is insane"
+#   hashtags: ["#minecraft", "#minecraftclips", "#gaming", "#reels"]
+
+Arkheron:
+  # Kept to what the campaign brief states. Swap in the official description from the brief/drive once you join.
+  description: "Arkheron is a new PvP game in early access, and top streamers are already battling it out."
+  hook: "⚔️ This Arkheron fight got wild"
+  hashtags: ["#Arkheron", "#arkherongame", "#pvp", "#gaming", "#gamingclips", "#reels"]
