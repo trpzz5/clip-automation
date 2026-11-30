@@ -386,8 +386,8 @@ def post_ready(cfg, db: DB) -> None:
                 break
             queue = forced
         clip_id, campaign, path, caption = queue[0]
-        if db.posts_since(86400) >= cfg["max_posts_per_day"]:
-            print("daily post limit reached")
+        if db.posts_today(cfg.get("utc_offset_hours", 5.5)) >= cfg["max_posts_per_day"]:
+            print(f"daily post limit reached ({cfg['max_posts_per_day']} today; resets at midnight India time)")
             break
         wait = cfg["min_minutes_between_posts"] * 60 - (time.time() - db.last_post_time())
         if force:

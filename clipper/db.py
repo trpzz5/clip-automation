@@ -46,6 +46,13 @@ class DB:
                          (status, post_url, time.time() if status == "posted" else None, clip_id))
         self.con.commit()
 
+    def posts_today(self, utc_offset_hours: float = 5.5) -> int:
+        """Campaign posts since local midnight (India time by default). Test/Creative Commons posts don't count."""
+        off = utc_offset_hours * 3600
+        start = ((time.time() + off) // 86400) * 86400 - off
+        return self.con.execute("SELECT count(*) FROM clips WHERE status='posted' AND posted>=? "
+                                "AND campaign NOT LIKE 'CC - %'", (start,)).fetchone()[0]
+
     def posts_since(self, seconds: float) -> int:
         return self.con.execute("SELECT count(*) FROM clips WHERE status='posted' AND posted>?",
                                 (time.time() - seconds,)).fetchone()[0]

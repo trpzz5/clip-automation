@@ -6,8 +6,8 @@ mode: auto
 
 # Posting limits. New/automated accounts that post too fast get restricted by Instagram.
 max_posts_per_run: 1
-max_posts_per_day: 6
-min_minutes_between_posts: 75
+max_posts_per_day: 10
+min_minutes_between_posts: 50
 
 # Clip length bounds used when a campaign does not set its own (seconds).
 default_min_seconds: 30
@@ -52,5 +52,5 @@ poster: browser
 # Settings that apply only when running on GitHub Actions.
 cloud:
   max_new_clips_per_run: 8      # new clips made per hourly run (each run stays well under its time limit)
-  ready_stock: 70               # overall cap on stored, ready clips
+  ready_stock: 100              # overall cap on stored, ready clips (~2 GB)
   stock_days: 10                # each campaign keeps clips for its share of posts until its deadline, max 10 days ahead
