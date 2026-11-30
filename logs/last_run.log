@@ -1,26 +1,26 @@
-posting clip 57 (Nogla $5,000 Clipping Campaign)
-  [ig] direct upload failed (POST https://rupload.facebook.com/ig-api-upload/v27.0/17981969810961837 -> 400: {"debug_info":{"retriable":false,"type":); letting Instagram fetch the file instead
-  posted https://www.instagram.com/reel/DgX1C_BC_T0/
+posting clip 72 ($2,500 SkiiMaskTimmy Streamer Campaign)
+  [ig] direct upload failed (POST https://rupload.facebook.com/ig-api-upload/v27.0/17981974529961837 -> 400: {"debug_info":{"retriable":false,"type":); letting Instagram fetch the file instead
+  posted https://www.instagram.com/reel/DgX4OghCtVc/
   submitted to campaign
 
-== $2,500 SkiiMaskTimmy Streamer Campaign ==
-  rules: {"min_seconds": 30, "max_seconds": 75, "required_hashtags": ["#skiimasktimmy", "#twitchclips", "#fps", "#gaming"], "required_mentions": [], "caption_must_include": ["twitch.tv/skiimasktimmy"], "caption_must_include_any": [], "banned_words": ["fuck", "shit", "bitch", "cunt", "nigga", "nigger", "porn", "nsfw"], "captions_required": false, "platforms": ["instagram", "tiktok", "youtube"], "games": [], "min_views_for_payout": 1000}
-  clip 'HUNGRY FOR MORE 🤤 | First Impressions | !razer !hostinger !i' 1647-1707s
+== YourRAGE $7,500 Pool Campaign ==
+  rules: {"min_seconds": 30, "max_seconds": 75, "required_hashtags": ["#YourRAGE"], "required_mentions": [], "caption_must_include": [], "caption_must_include_any": ["YourRAGE", "Rage"], "banned_words": ["fuck", "shit", "bitch", "cunt", "nigga", "nigger", "porn", "nsfw"], "captions_required": false, "platforms": ["instagram", "tiktok", "youtube", "x"], "games": [], "min_views_for_payout": 500}
+  clip '🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMPLETION)' 3327-3387s
     -> ready
-  clip 'HUNGRY FOR MORE 🤤 | First Impressions | !razer !hostinger !i' 3293-3353s
+  clip '🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMPLETION)' 6655-6715s
     -> ready
-  clip 'HUNGRY FOR MORE 🤤 | First Impressions | !razer !hostinger !i' 4940-5000s
+  clip '🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMPLETION)' 9982-10042s
     -> ready
-  clip 'HUNGRY FOR MORE 🤤 | First Impressions | !razer !hostinger !i' 6587-6647s
+  clip '🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMPLETION)' 13309-13369s
     -> ready
-  clip 'HUNGRY FOR MORE 🤤 | First Impressions | !razer !hostinger !i' 8233-8293s
+  clip '🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMPLETION)' 16637-16697s
     -> ready
-  clip 'HUNGRY FOR MORE 🤤 | First Impressions | !razer !hostinger !i' 9880-9940s
+  clip '🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMPLETION)' 19964-20024s
     -> ready
-  clip 'HUNGRY FOR MORE 🤤 | First Impressions | !razer !hostinger !i' 11527-11587s
+  clip '🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMPLETION)' 23291-23351s
     -> ready
-  clip 'HUNGRY FOR MORE 🤤 | First Impressions | !razer !hostinger !i' 13173-13233s
+  clip '🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMPLETION)' 26619-26679s
     -> ready
 
 made 8 new clip(s) this run (limit reached); the rest continue next run
-next post allowed in 50 min (27 clip(s) waiting)
+daily post limit reached
