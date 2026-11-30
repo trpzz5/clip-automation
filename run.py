@@ -35,7 +35,7 @@ for _s in (sys.stdout, sys.stderr):  # emoji in titles/captions must not crash W
     except Exception:
         pass
 
-from clipper import captions, cloud, compliance, finder, igapi, picker, poster, render, sources, submitter, viral  # noqa: E402
+from clipper import captions, cloud, compliance, finder, highlights, igapi, picker, poster, render, sources, submitter, viral  # noqa: E402
 from clipper.db import DB  # noqa: E402
 from clipper.rules import Rules, build_rules  # noqa: E402
 
@@ -60,6 +60,7 @@ def load_cfg() -> dict:
     if os.environ.get("CLIP_MODE") in ("auto", "dry_run"):
         cfg["mode"] = os.environ["CLIP_MODE"]
     cfg["_made"] = 0
+    cfg["_t0"] = time.time()
     return cfg
 
 
@@ -169,11 +170,33 @@ def clip_video(cfg, db, info, *, label, rules, game=None, campaign=None, credit=
         return 0
     cues = sources.fetch_subtitles(info) if (cfg.get("burn_captions") or rules.captions_required) else []
     made = 0
-    for start, end in picker.pick(info, rules, cues, count=per_video, model=cfg.get("claude_model"), windows=windows):
+    picks = None
+    if cfg.get("smart_picking", True) and str(info.get("extractor_key", "")).lower().startswith("twitch"):
+        # Best moments from the stream's audio (loud reactions / fights / hype), analysed once per stream.
+        try:
+            wins = windows or [(0.0, float(info.get("duration") or 0))]
+            url = info["webpage_url"]
+            taken = [r[0] for r in db.con.execute("SELECT start FROM clips WHERE campaign=? AND video_url=?",
+                                                   (label, url))]
+            want = max(0, per_video - len(taken))
+            if want:
+                a = highlights.analyze(url, info["id"], wins, os.path.join(cloud.STATE_DIR or ROOT, "analysis"))
+                picks = highlights.best_moments(a, wins, picker.target_length(rules), want, taken)
+                print(f"  [highlights] picked {len(picks)} loudest moment(s)")
+            else:
+                picks = []
+        except Exception as e:
+            print(f"  [highlights] analysis failed ({e}); using evenly spaced moments")
+            picks = None
+    if picks is None:
+        picks = picker.pick(info, rules, cues, count=per_video, model=cfg.get("claude_model"), windows=windows)
+    for start, end in picks:
         if db.seen(label, info["webpage_url"], start):
             continue
         if cfg.get("max_new_clips_per_run") and cfg["_made"] >= cfg["max_new_clips_per_run"]:
             raise StopMaking
+        if time.time() - cfg.get("_t0", time.time()) > cfg.get("max_minutes_making", 45) * 60:
+            raise StopMaking  # keep each run well inside GitHub's time limit; the rest continues next run
         if cfg.get("ready_stock") and len(db.ready()) >= cfg["ready_stock"]:
             raise StopMaking
         if process_clip(cfg, db, label=label, rules=rules, info=info, cues=cues, start=start, end=end,
