@@ -341,7 +341,12 @@ def post_ready(cfg, db: DB) -> None:
                 token = cloud.instagram_token() if cloud.IS_CLOUD else os.environ.get("IG_TOKEN")
                 if not token:
                     raise RuntimeError("No Instagram API token (IG_TOKEN secret) available")
-                url = igapi.post_reel(path, caption, token)
+                stored = db.con.execute("SELECT path FROM clips WHERE id=?", (clip_id,)).fetchone()[0]
+                public = None
+                if stored.startswith("release:") and os.environ.get("GITHUB_REPOSITORY"):
+                    public = (f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/"
+                              f"{cloud.CLIP_RELEASE}/{stored[8:]}")
+                url = igapi.post_reel(path, caption, token, video_url=public)
             else:
                 url = poster.post_reel(path, caption, os.path.join(ROOT, cfg["browser_profile_dir"]),
                                        cfg.get("headless", False), cfg.get("instagram_username"),
