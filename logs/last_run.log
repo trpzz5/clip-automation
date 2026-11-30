@@ -1,15 +1,32 @@
-
-mode is dry_run: nothing posted. Review output/ then set mode: auto in config.yaml.
+posting clip 33 (Arkheron - Early Access Live)
+  post failed: POST https://rupload.facebook.com/ig-api-upload/v27.0/17981949872961837 -> 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+Traceback (most recent call last):
+  File "/home/runner/work/clip-automation/clip-automation/run.py", line 344, in post_ready
+    url = igapi.post_reel(path, caption, token)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 83, in post_reel
+    _call("POST", upload_uri, data=data, timeout=600,
+  File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 38, in _call
+    raise IGError(f"{method} {url.split('?')[0]} -> {e.code}: {body[:400]}") from None
+clipper.igapi.IGError: POST https://rupload.facebook.com/ig-api-upload/v27.0/17981949872961837 -> 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
 
 == Arkheron - Early Access Live ==
   rules: {"min_seconds": 30, "max_seconds": 75, "required_hashtags": ["#Arkheron", "#PlayArkheron", "#GamingClips", "#PvP"], "required_mentions": [], "caption_must_include": ["The new Arkheron is FREE to play this weekend"], "caption_must_include_any": [], "banned_words": ["fuck", "shit", "bitch", "cunt", "nigga", "nigger", "porn", "nsfw"], "captions_required": false, "platforms": ["instagram", "tiktok"], "games": ["Arkheron"], "min_views_for_payout": 1000}
-  clip '[DROPS ON] ARCHEAGE Chronicles New MMO EA Launch -> !Arkhero' 9293-9353s
-    -> ready
-  clip '!Arkheron Training Room with @DatModz and @Steelmage  #ad' 3951-4011s
-    -> ready
-  clip '✈️EXILECON HOTEL STREAM✈️!ARKHERON #SPONSORED STREAM W/ @ziz' 4686-4746s
-    -> ready
 
-made 3 new clip(s) this run (limit reached); the rest continue next run
+== Nogla $5,000 Clipping Campaign ==
+  rules: {"min_seconds": 30, "max_seconds": 90, "required_hashtags": ["#fortnitecreative", "#uefn"], "required_mentions": [], "caption_must_include": [], "caption_must_include_any": ["Nogla", "Pastaroniravioli", "Emerome", "MoomooClover"], "banned_words": ["fuck", "shit", "bitch", "cunt", "nigga", "nigger", "porn", "nsfw"], "captions_required": false, "platforms": ["instagram", "tiktok", "youtube", "x"], "games": ["Fortnite"], "min_views_for_payout": 10000}
+posting clip 33 (Arkheron - Early Access Live)
+  post failed: POST https://rupload.facebook.com/ig-api-upload/v27.0/17981949914961837 -> 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+Traceback (most recent call last):
+  File "/home/runner/work/clip-automation/clip-automation/run.py", line 344, in post_ready
+    url = igapi.post_reel(path, caption, token)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 83, in post_reel
+    _call("POST", upload_uri, data=data, timeout=600,
+  File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 38, in _call
+    raise IGError(f"{method} {url.split('?')[0]} -> {e.code}: {body[:400]}") from None
+clipper.igapi.IGError: POST https://rupload.facebook.com/ig-api-upload/v27.0/17981949914961837 -> 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
 
-mode is dry_run: nothing posted. Review output/ then set mode: auto in config.yaml.
+ALERTS:
+  post failed: POST https://rupload.facebook.com/ig-api-upload/v27.0/17981949872961837 -> 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+  post failed: POST https://rupload.facebook.com/ig-api-upload/v27.0/17981949914961837 -> 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
