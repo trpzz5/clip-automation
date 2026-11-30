@@ -11,8 +11,14 @@ import time
 import urllib.parse
 import urllib.request
 
-GRAPH = "https://graph.instagram.com"
+GRAPH_IG = "https://graph.instagram.com"     # tokens from Instagram Login (start with IG...)
+GRAPH_FB = "https://graph.facebook.com"      # system-user / Facebook-login tokens (start with EAA...)
 API_VERSION = os.environ.get("IG_API_VERSION", "v23.0")
+IG_USER_ID = os.environ.get("IG_USER_ID", "17841458855107323")  # @noirplayxd
+
+
+def _graph(token: str) -> str:
+    return GRAPH_IG if token.startswith("IG") else GRAPH_FB
 
 
 class IGError(RuntimeError):
@@ -34,19 +40,24 @@ def _call(method: str, url: str, params: dict | None = None, data: bytes | None 
 
 
 def me(token: str) -> dict:
-    return _call("GET", f"{GRAPH}/{API_VERSION}/me", {"fields": "user_id,username", "access_token": token})
+    if token.startswith("IG"):
+        return _call("GET", f"{GRAPH_IG}/{API_VERSION}/me", {"fields": "user_id,username", "access_token": token})
+    d = _call("GET", f"{GRAPH_FB}/{API_VERSION}/{IG_USER_ID}", {"fields": "id,username", "access_token": token})
+    return {"user_id": d["id"], "username": d.get("username")}
 
 
 def refresh_token(token: str) -> str:
     """Extend a long-lived token by another 60 days (token must be at least 24h old)."""
-    d = _call("GET", f"{GRAPH}/refresh_access_token", {"grant_type": "ig_refresh_token", "access_token": token})
+    if not token.startswith("IG"):
+        return token  # system-user tokens never expire
+    d = _call("GET", f"{GRAPH_IG}/refresh_access_token", {"grant_type": "ig_refresh_token", "access_token": token})
     return d["access_token"]
 
 
 def _wait_ready(container_id: str, token: str, timeout_s: int = 900) -> None:
     deadline = time.time() + timeout_s
     while time.time() < deadline:
-        d = _call("GET", f"{GRAPH}/{API_VERSION}/{container_id}",
+        d = _call("GET", f"{_graph(token)}/{API_VERSION}/{container_id}",
                   {"fields": "status_code,status", "access_token": token})
         code = d.get("status_code")
         if code == "FINISHED":
@@ -62,9 +73,9 @@ def post_reel(video_path: str, caption: str, token: str, video_url: str | None =
     user_id = me(token)["user_id"]
     base = {"media_type": "REELS", "caption": caption, "share_to_feed": "true", "access_token": token}
     if video_url:  # Instagram downloads the file itself
-        c = _call("POST", f"{GRAPH}/{API_VERSION}/{user_id}/media", {**base, "video_url": video_url})
+        c = _call("POST", f"{_graph(token)}/{API_VERSION}/{user_id}/media", {**base, "video_url": video_url})
     else:  # resumable upload: we send the bytes, no public hosting needed
-        c = _call("POST", f"{GRAPH}/{API_VERSION}/{user_id}/media", {**base, "upload_type": "resumable"})
+        c = _call("POST", f"{_graph(token)}/{API_VERSION}/{user_id}/media", {**base, "upload_type": "resumable"})
         size = os.path.getsize(video_path)
         upload_uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{API_VERSION}/{c['id']}"
         with open(video_path, "rb") as f:
@@ -72,22 +83,22 @@ def post_reel(video_path: str, caption: str, token: str, video_url: str | None =
         _call("POST", upload_uri, data=data, timeout=600,
               headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)})
     _wait_ready(c["id"], token)
-    pub = _call("POST", f"{GRAPH}/{API_VERSION}/{user_id}/media_publish",
+    pub = _call("POST", f"{_graph(token)}/{API_VERSION}/{user_id}/media_publish",
                 {"creation_id": c["id"], "access_token": token})
-    info = _call("GET", f"{GRAPH}/{API_VERSION}/{pub['id']}", {"fields": "permalink", "access_token": token})
+    info = _call("GET", f"{_graph(token)}/{API_VERSION}/{pub['id']}", {"fields": "permalink", "access_token": token})
     return info.get("permalink") or f"https://www.instagram.com/reel/{pub['id']}/"
 
 
 def recent_media_views(token: str, limit: int = 50) -> dict[str, int]:
     """{permalink: views} for recent posts, from Instagram's own insights."""
     user_id = me(token)["user_id"]
-    d = _call("GET", f"{GRAPH}/{API_VERSION}/{user_id}/media",
+    d = _call("GET", f"{_graph(token)}/{API_VERSION}/{user_id}/media",
               {"fields": "id,permalink,media_product_type", "limit": limit, "access_token": token})
     out = {}
     for m in d.get("data", []):
         for metric in ("views", "plays"):
             try:
-                ins = _call("GET", f"{GRAPH}/{API_VERSION}/{m['id']}/insights", {"metric": metric, "access_token": token})
+                ins = _call("GET", f"{_graph(token)}/{API_VERSION}/{m['id']}/insights", {"metric": metric, "access_token": token})
                 val = ins["data"][0]["values"][0]["value"] if ins.get("data") else None
                 if val is not None:
                     out[m["permalink"].rstrip("/")] = int(val)
