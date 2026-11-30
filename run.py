@@ -170,6 +170,8 @@ def clip_video(cfg, db, info, *, label, rules, game=None, campaign=None, credit=
             continue
         if cfg.get("max_new_clips_per_run") and cfg["_made"] >= cfg["max_new_clips_per_run"]:
             raise StopMaking
+        if cfg.get("ready_stock") and len(db.ready()) >= cfg["ready_stock"]:
+            raise StopMaking
         if process_clip(cfg, db, label=label, rules=rules, info=info, cues=cues, start=start, end=end,
                         game=game, campaign=campaign, credit=credit) == "ready":
             made += 1
@@ -249,6 +251,10 @@ def game_mode(cfg, db, game: str, want: int) -> None:
 # ---------------- campaign mode ----------------
 
 def campaign_mode(cfg, db) -> None:
+    stock = len(db.ready())
+    if cfg.get("ready_stock") and stock >= cfg["ready_stock"]:
+        print(f"\n{stock} clips already stored and ready (target {cfg['ready_stock']}); not making more this run")
+        return
     try:
         _campaign_mode(cfg, db)
     except StopMaking:
@@ -291,7 +297,8 @@ def _campaign_mode(cfg, db) -> None:
                     continue
                 if camp.get("require_game_in_title") and game and not mentions_game(info, game):
                     continue
-                clip_video(cfg, db, info, label=camp["name"], rules=rules, game=game, campaign=camp,
+                camp_for_clip = dict(camp, caption_mention=window["mention"]) if window and window.get("mention") else camp
+                clip_video(cfg, db, info, label=camp["name"], rules=rules, game=game, campaign=camp_for_clip,
                            per_video=camp.get("clips_per_video", 2), window=window)
 
 

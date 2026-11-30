@@ -41,7 +41,7 @@ def render(src: str, out_path: str, srt_name: str | None) -> None:
     comp += "[v]"
     cmd = [FFMPEG, "-y", "-hide_banner", "-loglevel", "error", "-i", os.path.abspath(src),
            "-filter_complex", ";".join([fg, bg, comp]),
-           "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+           "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "4500k", "-bufsize", "9000k",
            "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
            "-movflags", "+faststart", os.path.basename(out_path)]
     # Run inside the clip folder so the subtitles filter gets a plain relative path (Windows-safe).

@@ -20,12 +20,13 @@ rules_text: |
   No negative portrayal, no botting/reposts/collab posts, English-only captions, no AI-generated videos,
   no logos of any kind, no hate farming. Submit clips within 30 minutes of posting.
 
-# The four official VODs (Twitch). Only the creator's own POV is used for each.
+# The four official VODs (Twitch), each limited to the time range the brief lists (the pair playing together).
+# "mention" = the creators named in that clip's caption.
 sources:
-  - https://www.twitch.tv/videos/2928889524   # Nogla (0:00 - 2:42:14)
-  - https://www.twitch.tv/videos/2928896805   # Pastaroniravioli (14:58 - 2:25:44)
-  - https://www.twitch.tv/videos/2932512087   # Emerome (15:19 - 2:19:09)
-  - https://www.twitch.tv/videos/2932480450   # MooMooClover (50:50 - 2:54:03)
+  - {url: "https://www.twitch.tv/videos/2928889524", from: "0:00:00", to: "2:42:14", mention: ["Nogla", "Pastaroniravioli"]}
+  - {url: "https://www.twitch.tv/videos/2928896805", from: "0:14:58", to: "2:25:44", mention: ["Pastaroniravioli", "Nogla"]}
+  - {url: "https://www.twitch.tv/videos/2932512087", from: "0:15:19", to: "2:19:09", mention: ["Emerome", "MoomooClover"]}
+  - {url: "https://www.twitch.tv/videos/2932480450", from: "0:50:50", to: "2:54:03", mention: ["MoomooClover", "Emerome"]}
 
 rules:
   min_seconds: 30
@@ -41,5 +42,5 @@ rules:
 # Names put in the caption (they appear in both VOD pairs' videos).
 caption_mention: ["Nogla", "Pastaroniravioli"]
 max_video_age_days: 0
-clips_per_video: 2
+clips_per_video: 30          # up to 30 different moments per stream (~120 clips total)
 caption_template: "{title}"
