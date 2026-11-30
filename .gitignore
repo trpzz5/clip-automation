@@ -12,3 +12,4 @@ logs/
 submissions.csv
 __pycache__/
 gh_token_login.ps1
+set_cloud_secrets.ps1
