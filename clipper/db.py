@@ -24,7 +24,7 @@ class DB:
 
     def seen(self, campaign, video_url, start) -> bool:
         cur = self.con.execute("SELECT 1 FROM clips WHERE campaign=? AND video_url=? AND abs(start-?)<20 "
-                               "AND status!='error'",
+                               "AND status NOT IN ('error','replaced')",
                                (campaign, video_url, start))
         return cur.fetchone() is not None
 
@@ -78,7 +78,8 @@ class DB:
                                 "WHERE status='posted' ORDER BY posted DESC").fetchall()
 
     def video_done(self, campaign, video_url, per_video) -> bool:
-        n = self.con.execute("SELECT count(*) FROM clips WHERE campaign=? AND video_url=? AND status!='error'",
+        n = self.con.execute("SELECT count(*) FROM clips WHERE campaign=? AND video_url=? "
+                             "AND status NOT IN ('error','replaced')",
                              (campaign, video_url)).fetchone()[0]
         return n >= per_video
 

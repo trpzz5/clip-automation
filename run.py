@@ -176,8 +176,8 @@ def clip_video(cfg, db, info, *, label, rules, game=None, campaign=None, credit=
         try:
             wins = windows or [(0.0, float(info.get("duration") or 0))]
             url = info["webpage_url"]
-            taken = [r[0] for r in db.con.execute("SELECT start FROM clips WHERE campaign=? AND video_url=?",
-                                                   (label, url))]
+            taken = [r[0] for r in db.con.execute("SELECT start FROM clips WHERE campaign=? AND video_url=? "
+                                                   "AND status NOT IN ('error','replaced')", (label, url))]
             want = max(0, per_video - len(taken))
             if want:
                 a = highlights.analyze(url, info["id"], wins, os.path.join(cloud.STATE_DIR or ROOT, "analysis"))
@@ -525,6 +525,25 @@ def report(db: DB) -> None:
     print("\nsubmissions.csv written.")
 
 
+def replace_old_stock(cfg, db: DB) -> None:
+    """One-time cleanup: drop stored clips made before `replace_stock_before` (picked the old, evenly spaced way)
+    so the smart picker refills the stock with best moments. Safe to run repeatedly."""
+    cutoff = cfg.get("replace_stock_before")
+    if not cutoff:
+        return
+    import datetime as _dt
+    ts = _dt.datetime.fromisoformat(str(cutoff).replace("Z", "+00:00")).timestamp()
+    old = db.con.execute("SELECT id, path FROM clips WHERE status='ready' AND created < ?", (ts,)).fetchall()
+    if not old:
+        return
+    print(f"\nreplacing {len(old)} old-style stored clip(s) with smart-picked ones")
+    for cid, path in old:
+        if path.startswith("release:") and cloud.IS_CLOUD:
+            cloud.delete_clip(path[8:])
+        db.con.execute("UPDATE clips SET status='replaced' WHERE id=?", (cid,))
+    db.con.commit()
+
+
 def daily_find(cfg) -> None:
     """Once a day (first cloud run after 03:30 UTC / 9 AM India), check Content Rewards for new campaigns."""
     if not cloud.IS_CLOUD or time.gmtime().tm_hour < 3:
@@ -636,6 +655,7 @@ def main():
             os.remove(sf)
             print("content rewards: signed in OK")
     elif cmd == "run":
+        replace_old_stock(cfg, db)
         post_ready(cfg, db)      # post what's already waiting first (keeps the posting rhythm)
         campaign_mode(cfg, db)   # then make new clips
         post_ready(cfg, db)

@@ -54,3 +54,6 @@ cloud:
   max_new_clips_per_run: 8      # new clips made per hourly run (each run stays well under its time limit)
   ready_stock: 100              # overall cap on stored, ready clips (~2 GB)
   stock_days: 10                # each campaign keeps clips for its share of posts until its deadline, max 10 days ahead
+
+# One-time: stored clips made before this moment were picked the old way and get replaced by smart picks.
+replace_stock_before: "2026-11-30T18:03:35Z"
