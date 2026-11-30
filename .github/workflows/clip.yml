@@ -3,7 +3,13 @@ name: clip-pipeline
 on:
   schedule:
     - cron: "7 * * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "auto = post for real, dry_run = make clips only"
+        default: dry_run
+        type: choice
+        options: [dry_run, auto]
 permissions:
   contents: write
 concurrency:
@@ -11,6 +17,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   run:
+    # Hourly runs only start once the repo variable CLOUD_ENABLED is set to "true" (at switch-over).
+    if: github.event_name == 'workflow_dispatch' || vars.CLOUD_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 50
     env:
@@ -20,6 +28,7 @@ jobs:
       CR_STATE: ${{ secrets.CR_STATE }}
       GH_TOKEN: ${{ github.token }}
       PYTHONIOENCODING: utf-8
+      CLIP_MODE: ${{ github.event.inputs.mode || 'auto' }}
     steps:
       - uses: actions/checkout@v4
       - name: Load saved progress (state branch)

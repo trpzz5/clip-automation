@@ -57,6 +57,8 @@ def load_cfg() -> dict:
         cfg.update(cfg.get("cloud") or {})
         cfg["headless"] = True
         cfg["poster"] = "api"
+    if os.environ.get("CLIP_MODE") in ("auto", "dry_run"):
+        cfg["mode"] = os.environ["CLIP_MODE"]
     cfg["_made"] = 0
     return cfg
 
