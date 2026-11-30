@@ -74,7 +74,14 @@ def post_reel(video_path: str, caption: str, token: str, video_url: str | None =
     base = {"media_type": "REELS", "caption": caption, "share_to_feed": "true", "access_token": token}
     media_url = f"{_graph(token)}/{API_VERSION}/{user_id}/media"
     c = None
-    try:  # 1) resumable upload: we send the bytes ourselves
+    if video_url:  # 1) Instagram downloads the clip from public storage itself (works reliably)
+        try:
+            c = _call("POST", media_url, {**base, "video_url": video_url})
+            _wait_ready(c["id"], token)
+        except IGError as e:
+            print(f"  [ig] fetch-from-URL failed ({str(e)[:120]}); trying direct upload")
+            c = None
+    if c is None:  # 2) resumable upload: we send the bytes ourselves
         c = _call("POST", media_url, {**base, "upload_type": "resumable"})
         size = os.path.getsize(video_path)
         upload_uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{API_VERSION}/{c['id']}"
@@ -83,13 +90,6 @@ def post_reel(video_path: str, caption: str, token: str, video_url: str | None =
         _call("POST", upload_uri, data=data, timeout=600,
               headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size),
                        "Content-Type": "application/octet-stream"})
-        _wait_ready(c["id"], token)
-    except IGError as e:
-        if not video_url:
-            raise
-        # 2) fallback: Instagram downloads the clip from public storage itself
-        print(f"  [ig] direct upload failed ({str(e)[:120]}); letting Instagram fetch the file instead")
-        c = _call("POST", media_url, {**base, "video_url": video_url})
         _wait_ready(c["id"], token)
     pub = _call("POST", f"{_graph(token)}/{API_VERSION}/{user_id}/media_publish",
                 {"creation_id": c["id"], "access_token": token})

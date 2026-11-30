@@ -16,6 +16,7 @@ on:
         type: string
 permissions:
   contents: write
+  issues: write    # failure alerts reach your phone/email as an issue
   actions: write   # lets a run schedule the next one (backup for GitHub's hourly timer)
 concurrency:
   group: clip-pipeline
@@ -67,6 +68,24 @@ jobs:
           git add -A
           git commit -q -m "state $(date -u +%FT%TZ)" || echo "nothing to save"
           git push -q origin HEAD:state
+      - name: Alert me if something failed (and close the alert once fixed)
+        if: always() && env.CLIP_MODE == 'auto'
+        run: |
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label alert --state open --json number --jq '.[0].number' 2>/dev/null)
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ "${{ job.status }}" != "success" ]; then
+            tail -n 25 state/logs/last_run.log > tail.txt 2>/dev/null || echo "(no log)" > tail.txt
+            { echo "The hourly run failed: $url"; echo; echo "Last lines of the log:"; echo '```'; cat tail.txt; echo '```';
+              echo; echo "Common causes: Content Rewards or Instagram login expired. Reply here or ask Claude to fix it."; } > alert.md
+            if [ -z "$open" ]; then
+              gh label create alert --color D73A4A --description "Something needs attention" --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "⚠️ Clip system needs attention" --label alert --body-file alert.md
+            else
+              echo "alert #$open already open; not notifying again"
+            fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "✅ Working again — this run succeeded: $url"
+          fi
       - name: Schedule the next run (backup timer)
         # Keeps the hourly rhythm even if GitHub's cron is late: wait until ~1 hour after this run started,
         # then start the next run unless one is already waiting.

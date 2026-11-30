@@ -647,6 +647,12 @@ def main():
         # Cloud self-test: Instagram token + Content Rewards login, posts nothing.
         token = cloud.instagram_token()
         print("instagram:", igapi.me(token) if token else "NO TOKEN")
+        if token:
+            try:
+                v = igapi.recent_media_views(token, limit=10)
+                print("view counts from Instagram:", {k.rstrip('/').split('/')[-1]: n for k, n in v.items()})
+            except Exception as e:
+                print("view tracking failed:", e)
         sf = cloud.rewards_storage_state_path()
         print("content rewards session file:", bool(sf))
         if sf:
