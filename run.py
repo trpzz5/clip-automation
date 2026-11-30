@@ -453,6 +453,17 @@ def main():
         want = int(args[2]) if len(args) > 2 else (cfg.get("game_mode") or {}).get("clips_per_request", 3)
         game_mode(cfg, db, args[1], want)
         post_ready(cfg, db)
+    elif cmd == "run" and os.environ.get("CLIP_MODE") == "check":
+        # Cloud self-test: Instagram token + Content Rewards login, posts nothing.
+        token = cloud.instagram_token()
+        print("instagram:", igapi.me(token) if token else "NO TOKEN")
+        sf = cloud.rewards_storage_state_path()
+        print("content rewards session file:", bool(sf))
+        if sf:
+            submitter.check_session(sf)
+            cloud.save_rewards_storage_state(sf)
+            os.remove(sf)
+            print("content rewards: signed in OK")
     elif cmd == "run":
         post_ready(cfg, db)      # post what's already waiting first (keeps the posting rhythm)
         campaign_mode(cfg, db)   # then make new clips

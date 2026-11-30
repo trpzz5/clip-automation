@@ -65,7 +65,16 @@ def rewards_storage_state_path() -> str | None:
     if not STATE_DIR:
         return None
     path = os.path.join(STATE_DIR, "cr_state.json.tmp")
-    val = load_secret("cr_state") or os.environ.get("CR_STATE")
+    val = None
+    for cand in (load_secret("cr_state"), os.environ.get("CR_STATE")):
+        if not cand:
+            continue
+        try:
+            json.loads(cand.lstrip("﻿"))
+            val = cand.lstrip("﻿")
+            break
+        except Exception:
+            print("  [cr] a saved Content Rewards session was unreadable; trying the next one")
     if not val:
         return None
     with open(path, "w", encoding="utf-8") as f:

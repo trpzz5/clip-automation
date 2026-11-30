@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "auto = post for real, dry_run = make clips only"
+        description: "auto = post for real, dry_run = make clips only, check = test logins only"
         default: dry_run
         type: choice
-        options: [dry_run, auto]
+        options: [dry_run, auto, check]
 permissions:
   contents: write
 concurrency:

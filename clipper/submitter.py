@@ -122,3 +122,18 @@ def export_session(profile_dir: str, out_path: str) -> None:
             raise RuntimeError("Not signed in to Content Rewards locally. Run: python run.py login-rewards")
         ctx.storage_state(path=out_path)
         ctx.close()
+
+
+def check_session(storage_state: str) -> None:
+    """Raise unless the saved Content Rewards login still works (cloud self-test)."""
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        ctx = browser.new_context(storage_state=storage_state)
+        page = ctx.new_page()
+        page.goto("https://contentrewards.com/c/submissions", wait_until="domcontentloaded")
+        page.wait_for_timeout(5000)
+        ok = "/login" not in page.url
+        ctx.storage_state(path=storage_state)
+        browser.close()
+        if not ok:
+            raise RuntimeError("Content Rewards session expired - sign in again and re-save CR_STATE")
