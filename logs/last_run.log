@@ -1,32 +1,16 @@
 posting clip 33 (Arkheron - Early Access Live)
-  post failed: POST https://rupload.facebook.com/ig-api-upload/v27.0/17981949872961837 -> 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
-Traceback (most recent call last):
-  File "/home/runner/work/clip-automation/clip-automation/run.py", line 344, in post_ready
-    url = igapi.post_reel(path, caption, token)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 83, in post_reel
-    _call("POST", upload_uri, data=data, timeout=600,
-  File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 38, in _call
-    raise IGError(f"{method} {url.split('?')[0]} -> {e.code}: {body[:400]}") from None
-clipper.igapi.IGError: POST https://rupload.facebook.com/ig-api-upload/v27.0/17981949872961837 -> 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+  posted https://www.instagram.com/reel/DgXsFVMgPfK/
+  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/DgXsFVMgPfK/
+    reason: Error reading storage state from /home/runner/work/clip-automation/clip-automation/state/cr_state.json.tmp:
+Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)
 
 == Arkheron - Early Access Live ==
   rules: {"min_seconds": 30, "max_seconds": 75, "required_hashtags": ["#Arkheron", "#PlayArkheron", "#GamingClips", "#PvP"], "required_mentions": [], "caption_must_include": ["The new Arkheron is FREE to play this weekend"], "caption_must_include_any": [], "banned_words": ["fuck", "shit", "bitch", "cunt", "nigga", "nigger", "porn", "nsfw"], "captions_required": false, "platforms": ["instagram", "tiktok"], "games": ["Arkheron"], "min_views_for_payout": 1000}
 
 == Nogla $5,000 Clipping Campaign ==
   rules: {"min_seconds": 30, "max_seconds": 90, "required_hashtags": ["#fortnitecreative", "#uefn"], "required_mentions": [], "caption_must_include": [], "caption_must_include_any": ["Nogla", "Pastaroniravioli", "Emerome", "MoomooClover"], "banned_words": ["fuck", "shit", "bitch", "cunt", "nigga", "nigger", "porn", "nsfw"], "captions_required": false, "platforms": ["instagram", "tiktok", "youtube", "x"], "games": ["Fortnite"], "min_views_for_payout": 10000}
-posting clip 33 (Arkheron - Early Access Live)
-  post failed: POST https://rupload.facebook.com/ig-api-upload/v27.0/17981949914961837 -> 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
-Traceback (most recent call last):
-  File "/home/runner/work/clip-automation/clip-automation/run.py", line 344, in post_ready
-    url = igapi.post_reel(path, caption, token)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 83, in post_reel
-    _call("POST", upload_uri, data=data, timeout=600,
-  File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 38, in _call
-    raise IGError(f"{method} {url.split('?')[0]} -> {e.code}: {body[:400]}") from None
-clipper.igapi.IGError: POST https://rupload.facebook.com/ig-api-upload/v27.0/17981949914961837 -> 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+next post allowed in 75 min (12 clip(s) waiting)
 
 ALERTS:
-  post failed: POST https://rupload.facebook.com/ig-api-upload/v27.0/17981949872961837 -> 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
-  post failed: POST https://rupload.facebook.com/ig-api-upload/v27.0/17981949914961837 -> 400: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}
+  submit failed for https://www.instagram.com/reel/DgXsFVMgPfK/: Error reading storage state from /home/runner/work/clip-automation/clip-automation/state/cr_state.json.tmp:
+Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)
