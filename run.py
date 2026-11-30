@@ -330,11 +330,21 @@ def post_ready(cfg, db: DB) -> None:
         # Rotate: the campaign that posted least recently goes next; Creative Commons (unpaid) clips last.
         last = db.last_post_by_campaign()
         queue.sort(key=lambda r: (r[1].startswith("CC - "), last.get(r[1], 0)))
+        force = os.environ.get("POST_NOW", "").strip().lower()
+        if force:
+            forced = [r for r in queue if force in r[1].lower()]
+            if not forced:
+                print(f"no ready clip for '{force}' yet")
+                break
+            queue = forced
         clip_id, campaign, path, caption = queue[0]
         if db.posts_since(86400) >= cfg["max_posts_per_day"]:
             print("daily post limit reached")
             break
         wait = cfg["min_minutes_between_posts"] * 60 - (time.time() - db.last_post_time())
+        if force:
+            wait = 0  # one-off "post now" request
+            os.environ["POST_NOW"] = ""  # only once per run
         if wait > 0:
             print(f"next post allowed in {wait/60:.0f} min ({len(queue)} clip(s) waiting)")
             break

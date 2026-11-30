@@ -10,6 +10,10 @@ on:
         default: dry_run
         type: choice
         options: [dry_run, auto, check]
+      post_now:
+        description: "Optional: post the next clip of this campaign right away (part of its name, e.g. SkiiMaskTimmy)"
+        default: ""
+        type: string
 permissions:
   contents: write
 concurrency:
@@ -29,6 +33,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       PYTHONIOENCODING: utf-8
       CLIP_MODE: ${{ github.event.inputs.mode || 'auto' }}
+      POST_NOW: ${{ github.event.inputs.post_now || '' }}
     steps:
       - uses: actions/checkout@v4
       - name: Load saved progress (state branch)
