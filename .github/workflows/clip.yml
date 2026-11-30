@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "auto = post for real, dry_run = make clips only, check = test logins only"
+        description: "auto = post for real, dry_run = make clips only, check = test logins, find = look for new campaigns now"
         default: dry_run
         type: choice
-        options: [dry_run, auto, check]
+        options: [dry_run, auto, check, find]
       post_now:
         description: "Optional: post the next clip of this campaign right away (part of its name, e.g. SkiiMaskTimmy)"
         default: ""

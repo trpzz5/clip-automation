@@ -1,0 +1,42 @@
+name: campaign-reply
+# When you reply "approve" or "skip" on a "New campaign" issue, join + set up the campaign (or close it).
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: campaign-reply
+  cancel-in-progress: false
+jobs:
+  reply:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'campaign') &&
+      github.event.comment.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      STATE_DIR: ${{ github.workspace }}/state
+      STATE_KEY: ${{ secrets.STATE_KEY }}
+      CR_STATE: ${{ secrets.CR_STATE }}
+      GH_TOKEN: ${{ github.token }}
+      PYTHONIOENCODING: utf-8
+      COMMENT_BODY: ${{ github.event.comment.body }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load saved progress (state branch)
+        uses: actions/checkout@v4
+        with:
+          ref: state
+          path: state
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Handle reply
+        run: python -u run.py campaign-reply "${{ github.event.issue.number }}"

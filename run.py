@@ -35,7 +35,7 @@ for _s in (sys.stdout, sys.stderr):  # emoji in titles/captions must not crash W
     except Exception:
         pass
 
-from clipper import captions, cloud, compliance, igapi, picker, poster, render, sources, submitter, viral  # noqa: E402
+from clipper import captions, cloud, compliance, finder, igapi, picker, poster, render, sources, submitter, viral  # noqa: E402
 from clipper.db import DB  # noqa: E402
 from clipper.rules import Rules, build_rules  # noqa: E402
 
@@ -502,6 +502,75 @@ def report(db: DB) -> None:
     print("\nsubmissions.csv written.")
 
 
+def daily_find(cfg) -> None:
+    """Once a day (first cloud run after 03:30 UTC / 9 AM India), check Content Rewards for new campaigns."""
+    if not cloud.IS_CLOUD or time.gmtime().tm_hour < 3:
+        return
+    marker = os.path.join(cloud.STATE_DIR, "last_find.txt")
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    if os.path.exists(marker) and open(marker).read().strip() == today:
+        return
+    print("\n== daily campaign finder ==")
+    try:
+        sf = cloud.rewards_storage_state_path()
+        finder.scan(ROOT, cloud.STATE_DIR, sf)
+        if sf:
+            cloud.save_rewards_storage_state(sf)
+            os.remove(sf)
+        open(marker, "w").write(today)
+    except Exception as e:
+        print(f"finder failed: {e}")
+
+
+def campaign_reply(issue: int, body: str) -> None:
+    """Handle 'approve' / 'skip' on a campaign issue (runs in the approve workflow)."""
+    import subprocess
+    gh = lambda *a, **k: subprocess.run(["gh", *a], capture_output=True, text=True, **k)
+    words = body.strip().lower()
+    issue_text = gh("issue", "view", str(issue), "--json", "body", "--jq", ".body").stdout
+    m = re.search(r"campaign-id:([0-9a-f-]{36})", issue_text)
+    if not m:
+        print("not a campaign issue")
+        return
+    cid = m.group(1)
+    if words.startswith("skip"):
+        gh("issue", "close", str(issue), "--comment", "Skipped 👍 I won't join this one.")
+        return
+    if not words.startswith("approve"):
+        return
+    gh("issue", "comment", str(issue), "--body", "On it ⏳ joining the campaign and reading its full rules…")
+    sf = cloud.rewards_storage_state_path()
+    try:
+        if not sf:
+            raise RuntimeError("no Content Rewards login available (CR_STATE)")
+        res = finder.approve(ROOT, cid, sf)
+    except Exception as e:
+        gh("issue", "comment", str(issue), "--body", f"❌ Couldn't set it up: {e}\n\nReply `approve` to try again.")
+        raise
+    camp = res["camp"]
+    rel = os.path.relpath(res["path"], ROOT).replace("\\", "/")
+    subprocess.run(["git", "add", rel], cwd=ROOT, check=True)
+    subprocess.run(["git", "-c", "user.name=clip-bot", "-c", "user.email=clip-bot@users.noreply.github.com",
+                    "commit", "-q", "-m", f"Add campaign: {camp['name']} (approved in #{issue})"], cwd=ROOT, check=True)
+    subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=ROOT, check=True)
+    subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=ROOT, check=True)
+    r = camp["rules"]
+    msg = [
+        f"✅ {'Already joined' if res['joined_before'] else 'Joined'} **{camp['name']}** and set it up (`{rel}`).", "",
+        f"- **Status:** {'ACTIVE — clips start in the next hourly run' if camp['active'] else 'saved but NOT active (see warnings)'}",
+        f"- **Sources:** {len(camp['sources'])} ({', '.join(camp['sources'][:3])}{'…' if len(camp['sources']) > 3 else ''})",
+        f"- **Clip length:** {r['min_seconds']}–{r['max_seconds']} s",
+        f"- **Required hashtags:** {' '.join(r['required_hashtags']) or 'none found'}",
+        f"- **Must mention:** {', '.join(r.get('caption_must_include_any', []) + r['required_mentions']) or 'none found'}",
+        f"- **Ends:** {camp.get('ends', 'not stated')}",
+        f"- **Rules documents read:** {len(res['rules_docs'])}",
+    ]
+    if res["warnings"]:
+        msg += ["", "⚠️ **Please check:**", *[f"- {w}" for w in res["warnings"]]]
+    msg += ["", "Reply here if something needs changing, or edit the file on GitHub."]
+    gh("issue", "close", str(issue), "--comment", "\n".join(msg))
+
+
 def main():
     args = sys.argv[1:]
     cmd = args[0] if args else "help"
@@ -519,6 +588,12 @@ def main():
         want = int(args[2]) if len(args) > 2 else (cfg.get("game_mode") or {}).get("clips_per_request", 3)
         game_mode(cfg, db, args[1], want)
         post_ready(cfg, db)
+    elif cmd == "run" and os.environ.get("CLIP_MODE") == "find":
+        sf = cloud.rewards_storage_state_path()
+        finder.scan(ROOT, cloud.STATE_DIR, sf)
+        if sf:
+            cloud.save_rewards_storage_state(sf)
+            os.remove(sf)
     elif cmd == "run" and os.environ.get("CLIP_MODE") == "check":
         # Cloud self-test: Instagram token + Content Rewards login, posts nothing.
         token = cloud.instagram_token()
@@ -534,11 +609,20 @@ def main():
         post_ready(cfg, db)      # post what's already waiting first (keeps the posting rhythm)
         campaign_mode(cfg, db)   # then make new clips
         post_ready(cfg, db)
+        daily_find(cfg)
         if cloud.IS_CLOUD and time.gmtime().tm_hour % 6 == 0:  # refresh view counts 4x a day
             try:
                 update_views(cfg, db)
             except Exception as e:
                 print(f"views update failed: {e}")
+    elif cmd == "find":  # look for new campaigns and open a GitHub issue for each good one
+        sf = cloud.rewards_storage_state_path() if cloud.IS_CLOUD else None
+        finder.scan(ROOT, cloud.STATE_DIR or ROOT, sf)
+        if sf:
+            cloud.save_rewards_storage_state(sf)
+            os.remove(sf)
+    elif cmd == "campaign-reply" and len(args) >= 2:  # owner replied on a campaign issue
+        campaign_reply(int(args[1]), os.environ.get("COMMENT_BODY", ""))
     elif cmd == "export-session":  # save local Content Rewards login for the cloud (CR_STATE secret)
         out = args[1] if len(args) > 1 else os.path.join(ROOT, "cr_state.json")
         submitter.export_session(os.path.join(ROOT, cfg["browser_profile_dir"]), out)
