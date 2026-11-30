@@ -16,6 +16,7 @@ on:
         type: string
 permissions:
   contents: write
+  actions: write   # lets a run schedule the next one (backup for GitHub's hourly timer)
 concurrency:
   group: clip-pipeline
   cancel-in-progress: false
@@ -24,7 +25,7 @@ jobs:
     # Hourly runs only start once the repo variable CLOUD_ENABLED is set to "true" (at switch-over).
     if: github.event_name == 'workflow_dispatch' || vars.CLOUD_ENABLED == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 75
     env:
       STATE_DIR: ${{ github.workspace }}/state
       STATE_KEY: ${{ secrets.STATE_KEY }}
@@ -35,6 +36,8 @@ jobs:
       CLIP_MODE: ${{ github.event.inputs.mode || 'auto' }}
       POST_NOW: ${{ github.event.inputs.post_now || '' }}
     steps:
+      - name: Note start time
+        run: echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - name: Load saved progress (state branch)
         uses: actions/checkout@v4
@@ -64,3 +67,17 @@ jobs:
           git add -A
           git commit -q -m "state $(date -u +%FT%TZ)" || echo "nothing to save"
           git push -q origin HEAD:state
+      - name: Schedule the next run (backup timer)
+        # Keeps the hourly rhythm even if GitHub's cron is late: wait until ~1 hour after this run started,
+        # then start the next run unless one is already waiting.
+        if: always() && env.CLIP_MODE == 'auto'
+        run: |
+          wait=$(( JOB_START + 3300 - $(date +%s) ))
+          if [ "$wait" -gt 0 ]; then echo "waiting ${wait}s"; sleep "$wait"; fi
+          others=$(gh run list --workflow clip-pipeline --repo "$GITHUB_REPOSITORY" --limit 20                    --json databaseId,status --jq "[.[] | select(.databaseId != ${GITHUB_RUN_ID}) |
+                   select(.status==\"queued\" or .status==\"pending\" or .status==\"waiting\" or .status==\"in_progress\")] | length")
+          if [ "$others" = "0" ]; then
+            gh workflow run clip-pipeline --repo "$GITHUB_REPOSITORY" -f mode=auto && echo "next run started"
+          else
+            echo "another run is already queued ($others); not starting one"
+          fi
