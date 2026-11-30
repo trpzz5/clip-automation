@@ -1,29 +1,51 @@
-daily post limit reached
-  stock plan: Arkheron - Early Access Live: 5 ready / target 5 (3 day(s) of posting left in the plan) -> make 0
-  stock plan: Nogla $5,000 Clipping Campaign: 14 ready / target 15 (10 day(s) of posting left in the plan) -> make 1
-  stock plan: $2,500 SkiiMaskTimmy Streamer Campaign: 7 ready / target 15 (10 day(s) of posting left in the plan) -> make 8
-  stock plan: YourRAGE $7,500 Pool Campaign: 8 ready / target 15 (10 day(s) of posting left in the plan) -> make 7
-
-== $2,500 SkiiMaskTimmy Streamer Campaign ==
-  clip 'Protect The Viewer Challenge 🛡️ | Can I Keep You Alive? | !r' 1441-1501s
-    -> ready
-  clip 'Protect The Viewer Challenge 🛡️ | Can I Keep You Alive? | !r' 2882-2942s
-    -> ready
-  clip 'Protect The Viewer Challenge 🛡️ | Can I Keep You Alive? | !r' 4323-4383s
-    -> ready
-  clip 'Protect The Viewer Challenge 🛡️ | Can I Keep You Alive? | !r' 5764-5824s
-    -> ready
-  clip 'Protect The Viewer Challenge 🛡️ | Can I Keep You Alive? | !r' 7206-7266s
-    -> ready
-  clip 'Protect The Viewer Challenge 🛡️ | Can I Keep You Alive? | !r' 8647-8707s
-    -> ready
-  clip 'Protect The Viewer Challenge 🛡️ | Can I Keep You Alive? | !r' 10088-10148s
-    -> ready
-  clip 'Protect The Viewer Challenge 🛡️ | Can I Keep You Alive? | !r' 11529-11589s
-    -> ready
-  stocked 8 new clip(s)
+posting clip 80 (YourRAGE $7,500 Pool Campaign)
+  [ig] direct upload failed (POST https://rupload.facebook.com/ig-api-upload/v27.0/17981991938961837 -> 400: {"debug_info":{"retriable":false,"type":); letting Instagram fetch the file instead
+  posted https://www.instagram.com/reel/DgYAX8jBWwJ/
+  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1796061928.png
+  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/DgYAX8jBWwJ/
+    reason: submission did not complete: Submit 29 min left @noirplayxd 😂 YourRAGE on stream: 🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMPLETION) #YourRAGE 6 posts can't be submitted  Posted from one of your linked accounts  Not already submitted to a campaign  Posted within the last 30 minutes  I've read the requirements and accept that non-c
+  stock plan: Arkheron - Early Access Live: 5 ready / target 8 (3 day(s) of posting left in the plan) -> make 3
+  stock plan: Nogla $5,000 Clipping Campaign: 14 ready / target 25 (10 day(s) of posting left in the plan) -> make 11
+  stock plan: $2,500 SkiiMaskTimmy Streamer Campaign: 15 ready / target 25 (10 day(s) of posting left in the plan) -> make 10
+  stock plan: YourRAGE $7,500 Pool Campaign: 7 ready / target 25 (10 day(s) of posting left in the plan) -> make 18
 
 == YourRAGE $7,500 Pool Campaign ==
 
+== Nogla $5,000 Clipping Campaign ==
+  [highlights] scanning audio 0-9734s of v2928889524…
+  [highlights] picked 20 loudest moment(s)
+  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 9322-9382s
+    -> ready
+  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 9186-9246s
+    -> ready
+  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 7502-7562s
+    -> ready
+  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 8825-8885s
+    -> ready
+  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 1129-1189s
+    -> ready
+  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 7557-7617s
+    -> ready
+  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 8244-8304s
+    -> ready
+  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 8163-8223s
+    -> ready
+
 made 8 new clip(s) this run (limit reached); the rest continue next run
-daily post limit reached
+next post allowed in 28 min (49 clip(s) waiting)
+
+== daily campaign finder ==
+[finder] first run: recorded 121 existing campaigns; new ones will be announced from now on
+[finder] 0 campaigns listed, 0 new to check
+
+Posted reels vs. campaign payout thresholds:
+  YourRAGE $7,500 Pool Campaign | 🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMP | ? / 500 views | views not checked yet | https://www.instagram.com/reel/DgYAX8jBWwJ/
+  $2,500 SkiiMaskTimmy Streamer Campaign | HUNGRY FOR MORE 🤤 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgX4OghCtVc/
+  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/DgX1C_BC_T0/
+  Arkheron - Early Access Live | !Arkheron Training Room with @DatModz an | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgXsFVMgPfK/
+  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/noirplayxd/reel/DgXhTpnBFUt/
+  Arkheron - Early Access Live | [DROPS ON] ARCHEAGE Chronicles New MMO E | ? / 1000 views | views not checked yet | https://www.instagram.com/noirplayxd/reel/DgXU2aVh8b5/
+  CC - Minecraft | Minecraft Parkour Gameplay No Copyright | ? / 0 views | no campaign (Creative Commons) | https://www.instagram.com/noirplayxd/reel/DgXQTuSBt1G/
+
+ALERTS:
+  submit failed for https://www.instagram.com/reel/DgYAX8jBWwJ/: submission did not complete: Submit 29 min left @noirplayxd 😂 YourRAGE on stream: 🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMPLETION) #YourRAGE 6 posts can't be submitted  Posted from one of your linked accounts  Not already submitted to a campaign  Posted within the last 30 minutes  I've read the requirements and accept that non-c
