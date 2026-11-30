@@ -44,3 +44,12 @@ caption_mention: ["Nogla", "Pastaroniravioli"]
 max_video_age_days: 0
 clips_per_video: 30          # up to 30 different moments per stream (~120 clips total)
 caption_template: "{title}"
+
+# Viral hooks (positive tone only; creators must be the focus).
+screen_hooks: ["THESE TWO ARE CHAOS", "FORTNITE CREATIVE BUT CHAOTIC", "THIS MAP IS WILD",
+               "BEST DUO IN FORTNITE", "THEIR REACTION THOUGH", "WATCH HOW THIS ENDS"]
+caption_hooks: ["These two together are pure chaos 😂", "This Fortnite map had them screaming 😭",
+                "Their reactions to this map 💀", "Best duo in Fortnite Creative? 👀"]
+ctas: ["Follow for daily Fortnite clips 🎮", "Which map should they play next? Comment 👇",
+       "Tag your Fortnite duo 👀", "Save this for later 🔁"]
+viral_hashtags: ["#fortnite", "#fortniteclips", "#gamingclips", "#reels", "#explorepage", "#funnymoments"]

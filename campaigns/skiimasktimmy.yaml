@@ -35,4 +35,14 @@ rules:
   banned_words: ["fuck", "shit", "bitch", "cunt", "nigga", "nigger", "porn", "nsfw"]
   min_views_for_payout: 1000
 
-caption_template: "🎮 SkiiMaskTimmy live on Twitch: {title}\n\nCatch him live 👇"
+caption_template: "🎮 SkiiMaskTimmy on stream: {title}"
+
+# Viral hooks (picked per clip; matched to the brief's approved formats: clutch plays, extraction tension,
+# funny moments, first impressions, genuine reactions). Never promise something the clip doesn't show.
+screen_hooks: ["TIMMY'S REACTION THOUGH", "THIS GOT TENSE", "PEAK TIMMY MOMENT", "CHAT WAS NOT READY",
+               "HIS HONEST TAKE", "WATCH HIS FACE", "THIS IS WHY YOU WATCH HIM LIVE"]
+caption_hooks: ["Timmy's reaction to this 😂", "The tension in this one 😮‍💨", "Peak SkiiMaskTimmy moment 🔥",
+                "His honest first impression 👀", "Chat was losing it here 😭"]
+ctas: ["Catch him live on Twitch 👇 twitch.tv/skiimasktimmy", "Follow for daily Timmy clips 🎮",
+       "Would you have survived this? Comment below 👇", "Tag your duo 👀"]
+viral_hashtags: ["#streamer", "#twitchstreamer", "#gamingclips", "#reels", "#explorepage", "#funnymoments"]

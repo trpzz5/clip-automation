@@ -61,3 +61,8 @@ rules:
 
 credit_streamer: true      # adds "🎙️ <streamer>" to the caption
 caption_template: "{title}"
+
+screen_hooks: ["THIS FIGHT GOT WILD", "ARKHERON PVP IS INTENSE", "HIS REACTION THOUGH", "THIS GOT CLOSE"]
+caption_hooks: ["This Arkheron fight got intense ⚔️", "His reaction to this fight 😂", "Arkheron PvP goes hard 🔥"]
+ctas: ["Try it free this weekend and tell us how it goes 👇", "Follow for more Arkheron clips ⚔️", "Tag your squad 👀"]
+viral_hashtags: ["#gamingclips", "#pvp", "#reels", "#explorepage", "#newgame"]

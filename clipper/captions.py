@@ -98,7 +98,9 @@ def build(game: str | None, info: dict, transcript: str, rules, campaign: dict |
     any_of = (campaign or {}).get("caption_mention") or (rules.caption_must_include_any[:1])
     if any_of and isinstance(any_of, str):
         any_of = [any_of]
-    parts = [body]
+    v = (campaign or {}).get("_viral") or {}
+    parts = [v["caption"]] if v.get("caption") else []   # hook first: the only line shown before "...more"
+    parts.append(body)
     if (campaign or {}).get("credit_streamer") and (info.get("uploader") or info.get("channel")):
         parts.append(f"🎙️ {info.get('uploader') or info.get('channel')}")
     if any_of and not any(x.lower() in body.lower() for x in rules.caption_must_include_any):
@@ -106,11 +108,19 @@ def build(game: str | None, info: dict, transcript: str, rules, campaign: dict |
     parts += rules.caption_must_include
     if credit:
         parts.append(credit)
-    # Required campaign tags always go in; then game tags, without duplicates, within IG's 30 limit.
+    if v.get("cta"):
+        parts.append(v["cta"])
+    # Required campaign tags always go in; then game + reach hashtags, no duplicates, ~15 total (IG allows 30,
+    # but a focused set performs better).
     req = rules.required_mentions + rules.required_hashtags
-    extra = [t for t in tags if t.lower() not in {r.lower() for r in req}]
+    seen = {r.lower() for r in req}
+    extra = []
+    for t in tags + list(v.get("hashtags") or []):
+        if t.lower() not in seen:
+            seen.add(t.lower())
+            extra.append(t)
     n_hash = sum(1 for t in req if t.startswith("#"))
-    extra = extra[: max(0, 30 - n_hash)]
+    extra = extra[: max(0, min(30, max(15, n_hash + 4)) - n_hash)]
     tag_line = " ".join(req + extra)
     if tag_line:
         parts.append(tag_line)

@@ -35,7 +35,7 @@ for _s in (sys.stdout, sys.stderr):  # emoji in titles/captions must not crash W
     except Exception:
         pass
 
-from clipper import captions, cloud, compliance, igapi, picker, poster, render, sources, submitter  # noqa: E402
+from clipper import captions, cloud, compliance, igapi, picker, poster, render, sources, submitter, viral  # noqa: E402
 from clipper.db import DB  # noqa: E402
 from clipper.rules import Rules, build_rules  # noqa: E402
 
@@ -109,9 +109,12 @@ def process_clip(cfg, db, *, label, rules: Rules, info, cues, start, end, game=N
             srt = "subs.srt" if transcript else None
         out = os.path.join(folder, "clip.mp4")
         overlay = (campaign or {}).get("overlay_image")
-        render.render(seg, out, srt, os.path.join(ROOT, overlay) if overlay else None)
+        hook = viral.choose(campaign, f"{info['id']}_{int(start)}")
+        has_hook = cfg.get("hook_text", True) and viral.prepare_text_files(folder, hook["screen"])
+        render.render(seg, out, srt, os.path.join(ROOT, overlay) if overlay else None, hook_text=has_hook)
         os.remove(seg)
-        caption = captions.build(game, info, transcript, rules, campaign, credit, cfg.get("claude_model"))
+        caption = captions.build(game, info, transcript, rules, dict(campaign or {}, _viral=hook), credit,
+                                 cfg.get("claude_model"))
         with open(os.path.join(folder, "caption.txt"), "w", encoding="utf-8") as f:
             f.write(caption)
         problems = compliance.check(out, caption, transcript, rules, has_captions=bool(srt))
@@ -176,6 +179,10 @@ def clip_video(cfg, db, info, *, label, rules, game=None, campaign=None, credit=
         if process_clip(cfg, db, label=label, rules=rules, info=info, cues=cues, start=start, end=end,
                         game=game, campaign=campaign, credit=credit) == "ready":
             made += 1
+            if "_camp_quota" in cfg:
+                cfg["_camp_made"] += 1
+                if cfg["_camp_made"] >= cfg["_camp_quota"]:
+                    raise CampaignStocked
     return made
 
 
@@ -262,19 +269,60 @@ def campaign_mode(cfg, db) -> None:
         print(f"\nmade {cfg['_made']} new clip(s) this run (limit reached); the rest continue next run")
 
 
+class CampaignStocked(Exception):
+    """This campaign has enough clips for its remaining posting slots."""
+
+
+def stock_targets(cfg, db, camps) -> dict:
+    """How many ready clips each campaign should have: its share of the daily posts x days it still runs
+    (capped at `stock_days`), so clips are never made for slots after a campaign's deadline."""
+    import datetime as _dt
+    import math
+    live = [c for c in camps if not campaign_ended(c) and c["_rules"].allows_instagram()]
+    per_day = cfg["max_posts_per_day"] / max(1, len(live))
+    horizon = cfg.get("stock_days", 10)
+    today = _dt.date.today()
+    out = {}
+    for c in live:
+        days = horizon
+        if c.get("ends"):
+            ends = c["ends"] if isinstance(c["ends"], _dt.date) else _dt.date.fromisoformat(str(c["ends"]))
+            days = min(horizon, (ends - today).days + 1)
+        waiting = sum(1 for r in db.ready() if r[1] == c["name"])
+        target = math.ceil(per_day * max(0, days))
+        out[c["name"]] = {"target": target, "waiting": waiting, "need": max(0, target - waiting), "days": days}
+    return out
+
+
 def _campaign_mode(cfg, db) -> None:
     camps = load_campaigns(cfg)
-    # Campaigns with the fewest waiting clips go first, so every campaign keeps a queue.
-    waiting = {c["name"]: sum(1 for r in db.ready() if r[1] == c["name"]) for c in camps}
-    for camp in sorted(camps, key=lambda c: waiting[c["name"]]):
+    targets = stock_targets(cfg, db, camps)
+    for name, t in targets.items():
+        print(f"  stock plan: {name[:40]}: {t['waiting']} ready / target {t['target']} "
+              f"({t['days']} day(s) of posting left in the plan) -> make {t['need']}")
+    # Campaigns that need the most clips go first.
+    for camp in sorted(camps, key=lambda c: -targets.get(c["name"], {}).get("need", 0)):
         rules = camp["_rules"]
-        print(f"\n== {camp['name']} ==\n  rules: {json.dumps(rules.to_dict())}")
+        print(f"\n== {camp['name']} ==")
         if not rules.allows_instagram():
             print("  skipped: campaign does not pay for Instagram posts")
             continue
         if campaign_ended(camp):
             print(f"  skipped: campaign ended {camp.get('ends')}")
             continue
+        need = targets.get(camp["name"], {}).get("need", 0)
+        if need <= 0:
+            print("  enough clips stored for its remaining slots")
+            continue
+        cfg["_camp_quota"], cfg["_camp_made"] = need, 0
+        try:
+            _stock_campaign(cfg, db, camp, rules)
+        except CampaignStocked:
+            print(f"  stocked {cfg['_camp_made']} new clip(s)")
+
+
+def _stock_campaign(cfg, db, camp, rules) -> None:
+    if True:
         game = rules.games[0] if rules.games else None
         for src in camp.get("sources") or []:
             window = src if isinstance(src, dict) else None

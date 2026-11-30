@@ -52,4 +52,5 @@ poster: browser
 # Settings that apply only when running on GitHub Actions.
 cloud:
   max_new_clips_per_run: 8      # new clips made per hourly run (each run stays well under its time limit)
-  ready_stock: 60               # keep about 10 days of clips (6/day) stored and ready; stop making more above this
+  ready_stock: 70               # overall cap on stored, ready clips
+  stock_days: 10                # each campaign keeps clips for its share of posts until its deadline, max 10 days ahead

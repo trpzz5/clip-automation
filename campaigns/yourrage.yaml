@@ -37,3 +37,12 @@ rules:
 
 caption_mention: ["YourRAGE"]
 caption_template: "😂 YourRAGE on stream: {title}"
+
+# Viral hooks (Rage is always the focus; positive tone only — no negative portrayal allowed).
+screen_hooks: ["RAGE'S REACTION THOUGH", "ONLY RAGE", "RAGE WAS NOT READY", "CHAT WENT CRAZY",
+               "PEAK RAGE MOMENT", "THIS IS WHY WE WATCH RAGE"]
+caption_hooks: ["Rage's reaction to this 😂", "Only YourRAGE 😭", "Peak YourRAGE moment 🔥",
+                "Chat was losing it here 😳", "Rage was not ready for this 💀"]
+ctas: ["Follow for daily YourRAGE clips 🔥", "Comment your favorite Rage moment 👇", "Tag someone who needs this 😂",
+       "Send this to your group chat 🔁"]
+viral_hashtags: ["#streamer", "#twitchclips", "#funnymoments", "#reels", "#explorepage", "#viral"]

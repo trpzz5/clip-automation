@@ -28,7 +28,8 @@ def write_srt(cues, start: float, end: float, path: str) -> str:
     return " ".join(texts)
 
 
-def render(src: str, out_path: str, srt_name: str | None, overlay_png: str | None = None) -> None:
+def render(src: str, out_path: str, srt_name: str | None, overlay_png: str | None = None,
+           hook_text: bool = False) -> None:
     """src is the downloaded segment; srt_name must live in the same folder as out_path.
     overlay_png: optional banner (e.g. a campaign's Twitch-handle overlay) placed just below the gameplay."""
     work = os.path.dirname(os.path.abspath(out_path))
@@ -40,6 +41,9 @@ def render(src: str, out_path: str, srt_name: str | None, overlay_png: str | Non
         parts.append("[1:v]scale=960:-1[ov]")
         # 16:9 gameplay fills y=656..1264 in a 1080x1920 frame; banner sits right under it.
         comp = "[bg][fg]overlay=(W-w)/2:(H-h)/2[base];[base][ov]overlay=(W-w)/2:1270,setsar=1"
+    if hook_text:  # hook.txt / hook.ttf were written into the clip folder; big text in the top area
+        comp += (",drawtext=textfile=hook.txt:fontfile=hook.ttf:fontsize=78:fontcolor=white:borderw=7:"
+                 "bordercolor=black:line_spacing=14:x=(w-text_w)/2:y=330-text_h/2")
     if srt_name:
         style = ("FontName=Arial,FontSize=13,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,"
                  "BorderStyle=1,Outline=2,Shadow=0,Alignment=2,MarginV=70")
