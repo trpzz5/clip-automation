@@ -92,7 +92,8 @@ def build(game: str | None, info: dict, transcript: str, rules, campaign: dict |
                 body += f"\n\n📺 From: {clean_title}"
         tags += prof.get("hashtags") or default_hashtags(game)
     else:
-        body = ((campaign or {}).get("caption_template") or "{title}").format(title=title)
+        clean_title = re.sub(r"\s+", " ", re.sub(r"[#@][\w.]+|!\w*", "", title)).strip(" |-") or "highlight"
+        body = ((campaign or {}).get("caption_template") or "{title}").format(title=clean_title)
 
     any_of = (campaign or {}).get("caption_mention") or (rules.caption_must_include_any[:1])
     if any_of and isinstance(any_of, str):

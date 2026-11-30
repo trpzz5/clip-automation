@@ -28,19 +28,26 @@ def write_srt(cues, start: float, end: float, path: str) -> str:
     return " ".join(texts)
 
 
-def render(src: str, out_path: str, srt_name: str | None) -> None:
-    """src is the downloaded segment; srt_name must live in the same folder as out_path."""
+def render(src: str, out_path: str, srt_name: str | None, overlay_png: str | None = None) -> None:
+    """src is the downloaded segment; srt_name must live in the same folder as out_path.
+    overlay_png: optional banner (e.g. a campaign's Twitch-handle overlay) placed just below the gameplay."""
     work = os.path.dirname(os.path.abspath(out_path))
     fg = "[0:v]scale=1080:-2:force_original_aspect_ratio=decrease[fg]"
     bg = "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=20:2[bg]"
+    parts = [fg, bg]
     comp = "[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1"
+    if overlay_png:
+        parts.append("[1:v]scale=960:-1[ov]")
+        # 16:9 gameplay fills y=656..1264 in a 1080x1920 frame; banner sits right under it.
+        comp = "[bg][fg]overlay=(W-w)/2:(H-h)/2[base];[base][ov]overlay=(W-w)/2:1270,setsar=1"
     if srt_name:
         style = ("FontName=Arial,FontSize=13,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,"
                  "BorderStyle=1,Outline=2,Shadow=0,Alignment=2,MarginV=70")
         comp += f",subtitles={srt_name}:force_style='{style}'"
     comp += "[v]"
-    cmd = [FFMPEG, "-y", "-hide_banner", "-loglevel", "error", "-i", os.path.abspath(src),
-           "-filter_complex", ";".join([fg, bg, comp]),
+    inputs = ["-i", os.path.abspath(src)] + (["-i", os.path.abspath(overlay_png)] if overlay_png else [])
+    cmd = [FFMPEG, "-y", "-hide_banner", "-loglevel", "error", *inputs,
+           "-filter_complex", ";".join(parts + [comp]),
            "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "4500k", "-bufsize", "9000k",
            "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
            "-movflags", "+faststart", os.path.basename(out_path)]

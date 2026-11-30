@@ -1,0 +1,38 @@
+# Joined 2026-11-30. Rules from the campaign page + official guidelines doc (ClippedIn).
+name: $2,500 SkiiMaskTimmy Streamer Campaign
+platform: Content Rewards (ClippedIn)
+campaign_url: https://contentrewards.com/c/campaigns/9a53cf91-e0ac-4157-bed0-81eb7095827d
+rules_url: https://docs.google.com/document/d/1arUhJb0mrIc9rr9f-ghRICfMu3oTFlv42EjtQ8KrTBQ
+active: true
+games: []                      # he plays many games; no game filter
+# Pays $2 per 1K views (min payout $2 = 1,000 views), max $150 per clip. Budget left ~$1,049 on 2026-11-30.
+
+rules_text: |
+  Footage from SkiiMaskTimmy's Twitch streams only, live or VODs. Timmy's facecam must be visible in every clip.
+  Use the twitch.tv/skiimasktimmy overlay on every clip. Caption must include "twitch.tv/skiimasktimmy".
+  Keep his stream audio clearly audible, do not cover his voice with music.
+  No other streamers, game trailers, reuploads of his own TikToks or Shorts, clips from his clipping channels,
+  or random viral footage. Minimum 7 seconds, vertical 9:16, comments and likes ON.
+  No collabs, no story boosting, no low quality content. English. 60%+ Tier 1 audience.
+  Hashtags: #skiimasktimmy #twitchclips #fps #gaming
+
+# His past broadcasts (newest first). New streams are picked up automatically.
+sources:
+  - https://www.twitch.tv/skiimasktimmy/videos?filter=archives&sort=time
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+
+overlay_image: assets/skiimasktimmy_overlay.png   # official overlay from the campaign's Drive folder
+
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms: ["instagram", "tiktok", "youtube"]
+  required_hashtags: ["#skiimasktimmy", "#twitchclips", "#fps", "#gaming"]
+  caption_must_include: ["twitch.tv/skiimasktimmy"]
+  captions_required: false
+  banned_words: ["fuck", "shit", "bitch", "cunt", "nigga", "nigger", "porn", "nsfw"]
+  min_views_for_payout: 1000
+
+caption_template: "🎮 SkiiMaskTimmy live on Twitch: {title}\n\nCatch him live 👇"

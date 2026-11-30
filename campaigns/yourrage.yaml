@@ -1,0 +1,39 @@
+# Joined 2026-11-30. Rules from https://reachclipping.com/YourRAGEPool and the campaign page.
+name: YourRAGE $7,500 Pool Campaign
+platform: Content Rewards (Reach)
+campaign_url: https://contentrewards.com/c/campaigns/2064cdb1-4357-4380-b99c-119c5b320d31
+rules_url: https://reachclipping.com/YourRAGEPool
+active: true
+ends: 2026-12-23              # "Campaign will run for 30 days", launched ~2026-11-23
+games: []
+# Pool: $7,500 split by approved views when the pool ends. Your clips need 250K total views to qualify;
+# each clip needs 500 views to count.
+
+rules_text: |
+  Content must only be sourced from YourRAGE's streams, social media posts, or other official content platforms.
+  Submitted videos must feature Rage as the primary focus of the video.
+  Videos can only be posted on TikTok, Instagram Reels, YouTube Shorts, and X.
+  Audience must be at least 50% native English-speaking countries.
+  Your caption/text overlay must mention Rage's name. Your captions must use the hashtag #YourRAGE.
+  No negative portrayal, no botting/reposts/collab posts, no logos of any kind, no hate farming,
+  no Japanese captions. Submit within 30 minutes of posting.
+
+# His Twitch past broadcasts (he is on camera the whole stream). Newest first; new streams picked up automatically.
+sources:
+  - https://www.twitch.tv/yourragegaming/videos?filter=archives&sort=time
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms: ["instagram", "tiktok", "youtube", "x"]
+  required_hashtags: ["#YourRAGE"]
+  caption_must_include_any: ["YourRAGE", "Rage"]
+  captions_required: false
+  banned_words: ["fuck", "shit", "bitch", "cunt", "nigga", "nigger", "porn", "nsfw"]
+  min_views_for_payout: 500
+
+caption_mention: ["YourRAGE"]
+caption_template: "😂 YourRAGE on stream: {title}"

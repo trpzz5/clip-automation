@@ -108,7 +108,8 @@ def process_clip(cfg, db, *, label, rules: Rules, info, cues, start, end, game=N
             transcript = render.write_srt(cues, start, end, os.path.join(folder, "subs.srt"))
             srt = "subs.srt" if transcript else None
         out = os.path.join(folder, "clip.mp4")
-        render.render(seg, out, srt)
+        overlay = (campaign or {}).get("overlay_image")
+        render.render(seg, out, srt, os.path.join(ROOT, overlay) if overlay else None)
         os.remove(seg)
         caption = captions.build(game, info, transcript, rules, campaign, credit, cfg.get("claude_model"))
         with open(os.path.join(folder, "caption.txt"), "w", encoding="utf-8") as f:
