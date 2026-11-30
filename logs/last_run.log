@@ -1,26 +1,29 @@
-posting clip 72 ($2,500 SkiiMaskTimmy Streamer Campaign)
-  [ig] direct upload failed (POST https://rupload.facebook.com/ig-api-upload/v27.0/17981974529961837 -> 400: {"debug_info":{"retriable":false,"type":); letting Instagram fetch the file instead
-  posted https://www.instagram.com/reel/DgX4OghCtVc/
-  submitted to campaign
+daily post limit reached
+  stock plan: Arkheron - Early Access Live: 5 ready / target 5 (3 day(s) of posting left in the plan) -> make 0
+  stock plan: Nogla $5,000 Clipping Campaign: 14 ready / target 15 (10 day(s) of posting left in the plan) -> make 1
+  stock plan: $2,500 SkiiMaskTimmy Streamer Campaign: 7 ready / target 15 (10 day(s) of posting left in the plan) -> make 8
+  stock plan: YourRAGE $7,500 Pool Campaign: 8 ready / target 15 (10 day(s) of posting left in the plan) -> make 7
+
+== $2,500 SkiiMaskTimmy Streamer Campaign ==
+  clip 'Protect The Viewer Challenge 🛡️ | Can I Keep You Alive? | !r' 1441-1501s
+    -> ready
+  clip 'Protect The Viewer Challenge 🛡️ | Can I Keep You Alive? | !r' 2882-2942s
+    -> ready
+  clip 'Protect The Viewer Challenge 🛡️ | Can I Keep You Alive? | !r' 4323-4383s
+    -> ready
+  clip 'Protect The Viewer Challenge 🛡️ | Can I Keep You Alive? | !r' 5764-5824s
+    -> ready
+  clip 'Protect The Viewer Challenge 🛡️ | Can I Keep You Alive? | !r' 7206-7266s
+    -> ready
+  clip 'Protect The Viewer Challenge 🛡️ | Can I Keep You Alive? | !r' 8647-8707s
+    -> ready
+  clip 'Protect The Viewer Challenge 🛡️ | Can I Keep You Alive? | !r' 10088-10148s
+    -> ready
+  clip 'Protect The Viewer Challenge 🛡️ | Can I Keep You Alive? | !r' 11529-11589s
+    -> ready
+  stocked 8 new clip(s)
 
 == YourRAGE $7,500 Pool Campaign ==
-  rules: {"min_seconds": 30, "max_seconds": 75, "required_hashtags": ["#YourRAGE"], "required_mentions": [], "caption_must_include": [], "caption_must_include_any": ["YourRAGE", "Rage"], "banned_words": ["fuck", "shit", "bitch", "cunt", "nigga", "nigger", "porn", "nsfw"], "captions_required": false, "platforms": ["instagram", "tiktok", "youtube", "x"], "games": [], "min_views_for_payout": 500}
-  clip '🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMPLETION)' 3327-3387s
-    -> ready
-  clip '🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMPLETION)' 6655-6715s
-    -> ready
-  clip '🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMPLETION)' 9982-10042s
-    -> ready
-  clip '🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMPLETION)' 13309-13369s
-    -> ready
-  clip '🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMPLETION)' 16637-16697s
-    -> ready
-  clip '🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMPLETION)' 19964-20024s
-    -> ready
-  clip '🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMPLETION)' 23291-23351s
-    -> ready
-  clip '🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMPLETION)' 26619-26679s
-    -> ready
 
 made 8 new clip(s) this run (limit reached); the rest continue next run
 daily post limit reached
