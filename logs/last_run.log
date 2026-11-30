@@ -1,0 +1,15 @@
+
+mode is dry_run: nothing posted. Review output/ then set mode: auto in config.yaml.
+
+== Arkheron - Early Access Live ==
+  rules: {"min_seconds": 30, "max_seconds": 75, "required_hashtags": ["#Arkheron", "#PlayArkheron", "#GamingClips", "#PvP"], "required_mentions": [], "caption_must_include": ["The new Arkheron is FREE to play this weekend"], "caption_must_include_any": [], "banned_words": ["fuck", "shit", "bitch", "cunt", "nigga", "nigger", "porn", "nsfw"], "captions_required": false, "platforms": ["instagram", "tiktok"], "games": ["Arkheron"], "min_views_for_payout": 1000}
+  clip '[DROPS ON] ARCHEAGE Chronicles New MMO EA Launch -> !Arkhero' 9293-9353s
+    -> ready
+  clip '!Arkheron Training Room with @DatModz and @Steelmage  #ad' 3951-4011s
+    -> ready
+  clip '✈️EXILECON HOTEL STREAM✈️!ARKHERON #SPONSORED STREAM W/ @ziz' 4686-4746s
+    -> ready
+
+made 3 new clip(s) this run (limit reached); the rest continue next run
+
+mode is dry_run: nothing posted. Review output/ then set mode: auto in config.yaml.
