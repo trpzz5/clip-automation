@@ -482,5 +482,82 @@
  "23022f84-5715-4ba5-a647-abc4baf4f0f8": {
   "baseline": true,
   "checked": "2026-11-30"
+ },
+ "7659f49e-0000-4910-9ab5-2a2b96c9f666": {
+  "title": "Dr. Deep Clipping",
+  "fits": false,
+  "checked": "2026-12-01"
+ },
+ "4698db6c-b2ab-4ba3-9d9d-51c948fccf71": {
+  "title": "REGROW UGC CAMPAIGN",
+  "fits": false,
+  "checked": "2026-12-01"
+ },
+ "a8a5759c-5527-49f6-a1be-2b1319aa4810": {
+  "title": "ApexHabits UGC - $2.50 per 1K views",
+  "fits": false,
+  "checked": "2026-12-01"
+ },
+ "1a4c73b9-2a34-4231-93f0-0c2385047c24": {
+  "title": "Sakoudo || Maghreb Song || Arabic Campaign",
+  "fits": false,
+  "checked": "2026-12-01"
+ },
+ "569a09cd-88ce-41f5-be7b-ea3899a9af89": {
+  "title": "The Body - Dev Lemons - \u201cBest Friend\u201d",
+  "fits": false,
+  "checked": "2026-12-01"
+ },
+ "4364a5bf-1109-4227-9543-0ab3980570b9": {
+  "title": "PREME Viral Reactions",
+  "fits": false,
+  "checked": "2026-12-01"
+ },
+ "80a0f942-b2fc-4560-b13b-b3be79e9f108": {
+  "title": "Use GTA Clips for 'White Basil' by Irys in Blue",
+  "fits": false,
+  "checked": "2026-12-01"
+ },
+ "206c3009-e2eb-4e9f-bfc8-9270efdd382c": {
+  "title": "Tyr Gameplay Clipping",
+  "fits": true,
+  "checked": "2026-12-01",
+  "issue": "https://github.com/trpzz5/clip-automation/issues/3"
+ },
+ "732d45d6-64cb-4fa9-8cf6-01b0dd481127": {
+  "title": "DreamMe [HEALTH]",
+  "fits": false,
+  "checked": "2026-12-01"
+ },
+ "8827b4d3-3bad-4c91-9058-ad5ca891d59b": {
+  "title": "[$$] TRENDING FNAF SONG - EASY MONEY",
+  "fits": false,
+  "checked": "2026-12-01"
+ },
+ "4a020ccc-dbc5-40d8-87f3-e5d9c2d58ba7": {
+  "title": "Make pancakes with Pan: your phone calls the flip",
+  "fits": false,
+  "checked": "2026-12-01"
+ },
+ "88d8a25a-aa32-4bf1-a7c5-9ff413dc4500": {
+  "title": "Tungle Launch Campaign",
+  "fits": true,
+  "checked": "2026-12-01",
+  "issue": "https://github.com/trpzz5/clip-automation/issues/4"
+ },
+ "2e7ca35e-4cff-4755-bae8-8f9f5d727c0b": {
+  "title": "Daise \u2014 Dollfaces + Charm Bracelets Clipping",
+  "fits": false,
+  "checked": "2026-12-01"
+ },
+ "6fe4c1aa-c8ca-4836-836b-01ab2540b337": {
+  "title": "It's Personal Podcast Clipping Campaign",
+  "fits": false,
+  "checked": "2026-12-01"
+ },
+ "2549ea0b-bead-4e60-aeab-78c351446dfc": {
+  "title": "Ziggy [Viral Slideshows]",
+  "fits": false,
+  "checked": "2026-12-01"
  }
 }
