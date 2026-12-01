@@ -1,5 +1,5 @@
 posting clip 99 (Nogla $5,000 Clipping Campaign)
-  post failed: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"A6nQZvO4Dz4sQmsVrU7M7kf"}}
+  post failed: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"ACZV4Dokuc9NUKujQxyS2Mr"}}
 Traceback (most recent call last):
   File "/home/runner/work/clip-automation/clip-automation/run.py", line 438, in post_ready
     url = igapi.post_reel(path, caption, token, video_url=public)
@@ -12,7 +12,7 @@ Traceback (most recent call last):
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 38, in _call
     raise IGError(f"{method} {url.split('?')[0]} -> {e.code}: {body[:400]}") from None
-clipper.igapi.IGError: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"A6nQZvO4Dz4sQmsVrU7M7kf"}}
+clipper.igapi.IGError: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"ACZV4Dokuc9NUKujQxyS2Mr"}}
   stock plan: Arkheron - Early Access Live: 5 ready / target 5 (2 day(s) of posting left in the plan) -> make 0
   stock plan: Nogla $5,000 Clipping Campaign: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
   stock plan: $2,500 SkiiMaskTimmy Streamer Campaign: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
@@ -30,7 +30,7 @@ clipper.igapi.IGError: GET https://graph.facebook.com/v23.0/17841458855107323 ->
 == YourRAGE $7,500 Pool Campaign ==
   enough clips stored for its remaining slots
 posting clip 99 (Nogla $5,000 Clipping Campaign)
-  post failed: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"Atj6qX_j0HhHoso-sjJ5_Z_"}}
+  post failed: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"A8FM76Fyve_hI43UI0Z1xC0"}}
 Traceback (most recent call last):
   File "/home/runner/work/clip-automation/clip-automation/run.py", line 438, in post_ready
     url = igapi.post_reel(path, caption, token, video_url=public)
@@ -43,9 +43,8 @@ Traceback (most recent call last):
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 38, in _call
     raise IGError(f"{method} {url.split('?')[0]} -> {e.code}: {body[:400]}") from None
-clipper.igapi.IGError: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"Atj6qX_j0HhHoso-sjJ5_Z_"}}
-views update failed: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"AeSQ2yQZVNkT-fRV1k-tf90"}}
+clipper.igapi.IGError: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"A8FM76Fyve_hI43UI0Z1xC0"}}
 
 ALERTS:
-  post failed: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"A6nQZvO4Dz4sQmsVrU7M7kf"}}
-  post failed: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"Atj6qX_j0HhHoso-sjJ5_Z_"}}
+  post failed: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"ACZV4Dokuc9NUKujQxyS2Mr"}}
+  post failed: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"A8FM76Fyve_hI43UI0Z1xC0"}}
