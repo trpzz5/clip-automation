@@ -1,0 +1,75 @@
+# Added automatically after you approved it on 2026-12-01. Review anytime.
+name: Tungle Launch Campaign
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/88d8a25a-aa32-4bf1-a7c5-9ff413dc4500
+active: false
+games: []
+rules_text: "\nIMPORANT: Videos just posting existing Tungle partnerships, or the reference videos, will be rejected. It needs\
+  \ to be unique content.\nPlay Tungle (tungle.app) live on screen using Green Screen or split-screen gameplay. Do not use\
+  \ static screenshots or pre-recorded stock footage.\nOpen within the first 2 seconds with a high-stakes hook on screen and\
+  \ in voiceover (e.g., \"WHO CAN FIND THE MOST WORDS?\", \"PAINFUL WATCH... Finding all 48 words\", or \"Can you beat my\
+  \ 60 - second Mini Tungle time?\").\nChoose one proven format: a 1v1 Live Multiplayer ego battle against a friend, a Solo\
+  \ Endurance challenge trying to clear every word on the daily grid, or a 60-second Mini Tungle speed run.\nShow the adjacent\
+  \ letter-swiping mechanic clearly while talking through your thought process out loud (root words, suffixes, starting-letter\
+  \ clues)\nInclude genuine panic, excitement, or \"blind spot\" moments where you miss obvious words to drive viewer comments.\n\
+  Mention \"Tungle\" or \"tungle.app\" by name within the first 5 seconds and explain that it is free to play directly in\
+  \ any browser with no app download required.\nFor further guidance, there is also a google doc here containing great examples\
+  \ of what we are looking for: docs.google.com/documen…=sharing\nContent requirements\nAdd link in bio\ntungle.app\nCopy\
+  \ link\nCreator requirements\nThe ideal creator is someone with an engaged audience that has a cosy vibe, or enjoys playing\
+  \ daily word games.\n0\nviews\n\uFEFFTungle Launch Campaign Brief\r\nCreator Content Guidelines, Submission Workflow & Payout\
+  \ Structure\r\nCampaign Overview\r\nTungle is a new, Boggle-inspired daily word puzzle game that can be played solo or solved\
+  \ with friends in real time. We are looking for genuine, high-energy UGC creators to record live gameplay, challenge their\
+  \ followers, and showcase how addicting daily word-solving can be.\r\nwww.tungle.app\r\nNO CLIPPING OR RE-UPLOADING: Submissions\
+  \ that simply re-edit existing Tungle marketing videos, clip official partner content, or re-upload reference videos will\
+  \ be immediately rejected.\r\n________________\r\nReference Examples & Inspiration\r\nTo help you structure your setup and\
+  \ pacing, review our curated reference videos and campaign documentation:\r\n* Reference Document: Good Tungle Example Videos\
+  \ Doc\r\n* Co-Op Gameplay Example 1: Watch Co-Op Video on TikTok\r\n* Co-Op Gameplay Example 2: Watch Co-Op Video 2 on TikTok\r\
+  \n* Solo Play Example 1: Watch Solo Gameplay on TikTok\r\n* Reference Video Example 1: Watch Video on TikTok\r\n* Reference\
+  \ Video Example 2: Watch Video on TikTok\r\n* Reference Video Example 3: Watch Video on TikTok\r\n* Reference Video Example\
+  \ 4: Watch Video on TikTok\r\nParameter\r\n\tDetails\r\n\tProduct\r\n\tTungle (Play free at tungle.app — no app download\
+  \ required)\r\n\tCampaign Type\r\n\tGaming - CPM\r\n\tTotal Available Budget\r\n\t$1,000.00 (Open to all eligible creators)\r\
+  \n\tEligible Platforms\r\n\tTikTok, YouTube Shorts, Instagram Reels, Facebook\r\n\tPayout Rate\r\n\t$2.50 per 1,000 views\
+  \ (across all supported platforms)\r\n\tPayout Range\r\n\tMinimum payout: $5.00\r\n\tRequirements\r\n\t• Link tungle.app\
+  \ in creator profile bio\r\n________________\r\nCRITICAL SUBMISSION RULE\r\n* Rule 1 — Original Content Only: Submissions\
+  \ that re-edit existing Tungle marketing videos, clip official partner content, or re-upload reference footage will be immediately\
+  \ rejected without review.\r\n* Rule 2 — Authentic Live Gameplay: Creators must record fresh gameplay live on screen, using\
+  \ vertical split-screen or Green Screen overlays that display both active gameplay and clear facial reactions.\r\n* Rule\
+  \ 3 — Target Audience Distribution: A minimum of 50% of total video views must originate from Tier 1 geographic regions\
+  \ (primary focus: United States; secondary focus: United Kingdom, Canada, Australia).\r\n________________\r\nTarget Creator\
+  \ Profile\r\nWe are seeking creators who match the following criteria:\r\n* Niche & Vibe: Cozy gaming, daily word puzzles,\
+  \ brain teasers, or casual competitive social content.\r\n* Creator Age: Ideally between 18 and 30 years old.\r\n* Audience\
+  \ Location: Primary focus on US-based viewers  (Secondary targets: UK, Canada, Australia). (50%+ tier 1 views required)\r\
+  \n* Format Focus: Engaging short-form video creators comfortable reacting out loud on camera.\r\n________________\r\nContent\
+  \ Blueprint & Blueprint Checklist\r\n1. The Hook (First 2 Seconds)\r\nOpen immediately with an engaging visual and voiceover\
+  \ hook that establishes tension or competition. Do not spend time introducing yourself.\r\n* Example Hooks:\r\n   * \"WHO\
+  \ CAN FIND THE MOST WORDS?\"\r\n   * \"PAINFUL WATCH... Finding all 48 words in today's grid.\"\r\n   * \"Can you beat my\
+  \ 60-second Mini Tungle time?\"\r\n2. Branding Callout (Within First 5 Seconds)\r\n* Branding Requirement: Creators must\
+  \ explicitly state \"Tungle\" or \"tungle.app\" verbally within the first 5 seconds of the video.\r\n* Accessibility Requirement:\
+  \ Clearly explain to viewers that the game is completely free to play in any mobile or desktop web browser, requiring no\
+  \ app store download.\r\n3. Proven Content Formats (Choose One)\r\n"
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags: []
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 Tungle Launch Campaign on stream: {title}'
+added_by: finder
