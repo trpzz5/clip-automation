@@ -16,3 +16,4 @@ daily post limit reached (10 today; resets at midnight India time)
 == YourRAGE $7,500 Pool Campaign ==
   enough clips stored for its remaining slots
 daily post limit reached (10 today; resets at midnight India time)
+views update failed: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"ARXMVnwUZ-IlwonPrFjY2Y_"}}
