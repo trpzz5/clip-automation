@@ -1,4 +1,18 @@
-daily post limit reached (10 today; resets at midnight India time)
+posting clip 99 (Nogla $5,000 Clipping Campaign)
+  post failed: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"A6nQZvO4Dz4sQmsVrU7M7kf"}}
+Traceback (most recent call last):
+  File "/home/runner/work/clip-automation/clip-automation/run.py", line 438, in post_ready
+    url = igapi.post_reel(path, caption, token, video_url=public)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 73, in post_reel
+    user_id = me(token)["user_id"]
+              ^^^^^^^^^
+  File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 45, in me
+    d = _call("GET", f"{GRAPH_FB}/{API_VERSION}/{IG_USER_ID}", {"fields": "id,username", "access_token": token})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 38, in _call
+    raise IGError(f"{method} {url.split('?')[0]} -> {e.code}: {body[:400]}") from None
+clipper.igapi.IGError: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"A6nQZvO4Dz4sQmsVrU7M7kf"}}
   stock plan: Arkheron - Early Access Live: 5 ready / target 5 (2 day(s) of posting left in the plan) -> make 0
   stock plan: Nogla $5,000 Clipping Campaign: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
   stock plan: $2,500 SkiiMaskTimmy Streamer Campaign: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
@@ -15,5 +29,23 @@ daily post limit reached (10 today; resets at midnight India time)
 
 == YourRAGE $7,500 Pool Campaign ==
   enough clips stored for its remaining slots
-daily post limit reached (10 today; resets at midnight India time)
-views update failed: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"ARXMVnwUZ-IlwonPrFjY2Y_"}}
+posting clip 99 (Nogla $5,000 Clipping Campaign)
+  post failed: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"Atj6qX_j0HhHoso-sjJ5_Z_"}}
+Traceback (most recent call last):
+  File "/home/runner/work/clip-automation/clip-automation/run.py", line 438, in post_ready
+    url = igapi.post_reel(path, caption, token, video_url=public)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 73, in post_reel
+    user_id = me(token)["user_id"]
+              ^^^^^^^^^
+  File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 45, in me
+    d = _call("GET", f"{GRAPH_FB}/{API_VERSION}/{IG_USER_ID}", {"fields": "id,username", "access_token": token})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 38, in _call
+    raise IGError(f"{method} {url.split('?')[0]} -> {e.code}: {body[:400]}") from None
+clipper.igapi.IGError: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"Atj6qX_j0HhHoso-sjJ5_Z_"}}
+views update failed: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"AeSQ2yQZVNkT-fRV1k-tf90"}}
+
+ALERTS:
+  post failed: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"A6nQZvO4Dz4sQmsVrU7M7kf"}}
+  post failed: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"Atj6qX_j0HhHoso-sjJ5_Z_"}}
