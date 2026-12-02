@@ -39,4 +39,7 @@ jobs:
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
       - name: Handle reply
-        run: python -u run.py campaign-reply "${{ github.event.issue.number }}"
+        run: |
+          git config user.name "clip-bot"
+          git config user.email "clip-bot@users.noreply.github.com"
+          python -u run.py campaign-reply "${{ github.event.issue.number }}"

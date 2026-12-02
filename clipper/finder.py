@@ -17,7 +17,9 @@ CAMPAIGN = "https://contentrewards.com/c/campaigns/{}"
 FIT_CATEGORIES = {"gaming", "streamer", "minecraft", "roblox", "fortnite", "esports", "gta", "valorant",
                   "call of duty", "league of legends", "twitch"}
 NOT_CLIPPING = ["ugc", "slideshow", "make original", "original short-form", "original videos", "create original", "sound campaign", "audio campaign", "use the sound", "song",
-                "original content", "film yourself", "on camera", "logo campaign", "your own video"]
+                "original content", "film yourself", "on camera", "green screen", "voiceover", "voice over",
+                "unique content", "split-screen gameplay", "play it live", "live on screen", "your own gameplay",
+                "record yourself", "screen record", "logo campaign", "your own video"]
 MIN_BUDGET_LEFT = 300
 
 
