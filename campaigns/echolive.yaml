@@ -1,0 +1,72 @@
+# Added automatically after you approved it on 2026-12-02. Review anytime.
+name: EchoLive
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/efe489c4-9c57-4edf-8c8b-552179be8037
+active: false
+games: []
+rules_text: '
+
+  Must be in the discord before submitting Clips.
+
+  Creator guide Carousal (things I wish I knew as a small a creator and then on slide showing echo live )
+
+  Content Requirements
+
+  Create engaging slideshow-style carousel posts focused on creator growth, content creation, online monetization, live streaming
+  and educational tips.
+
+  Include a strong opening hook on the first slide that encourages viewers to swipe through.
+
+  Display the official EchoLive logo within the first four slides.
+
+  Integrate EchoLive naturally into the slideshow rather than making the entire post feel like an advertisement.
+
+  Use clear, readable text, high-quality visuals and consistent formatting throughout.
+
+  All content must be in English and targeted toward a US audience aged 18 and older.
+
+  Include an advertising disclosure (#ad or the platform''s paid partnership label) on every post. The disclosure must be
+  clear and prominent.
+
+  Include a call to action encouraging viewers to download Echo-Live by Echo Live Inc.
+
+  Use only platform-licensed audio authorized for commercial use.
+
+  Remove any post within 24 hours if requested by EchoLive.
+
+  Creator requirements
+
+  We''re looking for creators who can produce engaging, high-quality carousel content focused on creator growth, online business,
+  monetization and live streaming. Ideal creators understand strong hooks, audience retention and natural brand integration.
+
+  0
+
+  views'
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  - x
+  required_hashtags:
+  - '#ad'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 EchoLive on stream: {title}'
+added_by: finder
