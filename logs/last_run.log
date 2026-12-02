@@ -1,23 +1,63 @@
-posting clip 100 (Nogla $5,000 Clipping Campaign)
-  posted https://www.instagram.com/reel/DgbqAN4P3wl/
-  submitted to campaign
+posting clip 108 ($2,500 SkiiMaskTimmy Streamer Campaign)
+  posted https://www.instagram.com/reel/DgbwRsoKSmH/
+  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1796187735.png
+  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/DgbwRsoKSmH/
+    reason: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="Submit clip", exact=True).first
+    - locator resolved to <button disabled type="button" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium tracking-display outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none text-white h-[var(--cr-height-control-lg)] flex-none px-[var(--cr-space-14)] text-[14px] leading-none tracking-display transition-transform duration-150 hover:scale-[1.02] hover:opacity-100 active:scale-[0.98] active:opacity-100">Submit clip</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 100ms
+    56 × waiting for element to be visible, enabled and stable
+       - element is not enabled
+     - retrying click action
+       - waiting 500ms
+
   stock plan: Arkheron - Early Access Live: 4 ready / target 3 (1 day(s) of posting left in the plan) -> make 0
-  stock plan: Nogla $5,000 Clipping Campaign: 24 ready / target 25 (10 day(s) of posting left in the plan) -> make 1
-  stock plan: $2,500 SkiiMaskTimmy Streamer Campaign: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
+  stock plan: Nogla $5,000 Clipping Campaign: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
+  stock plan: $2,500 SkiiMaskTimmy Streamer Campaign: 24 ready / target 25 (10 day(s) of posting left in the plan) -> make 1
   stock plan: YourRAGE $7,500 Pool Campaign: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
 
-== Nogla $5,000 Clipping Campaign ==
-  [highlights] picked 29 loudest moment(s)
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7087-7147s
+== $2,500 SkiiMaskTimmy Streamer Campaign ==
+  [highlights] scanning audio 0-14440s of v2946332644…
+  [highlights] picked 7 loudest moment(s)
+  clip 'ZERO CRASH challenge 💥 | BEST Driver EVER | !hostinger !iem ' 658-718s
     -> ready
   stocked 1 new clip(s)
 
 == Arkheron - Early Access Live ==
   enough clips stored for its remaining slots
 
-== $2,500 SkiiMaskTimmy Streamer Campaign ==
+== Nogla $5,000 Clipping Campaign ==
   enough clips stored for its remaining slots
 
 == YourRAGE $7,500 Pool Campaign ==
   enough clips stored for its remaining slots
-next post allowed in 47 min (79 clip(s) waiting)
+next post allowed in 36 min (79 clip(s) waiting)
+
+ALERTS:
+  submit failed for https://www.instagram.com/reel/DgbwRsoKSmH/: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="Submit clip", exact=True).first
+    - locator resolved to <button disabled type="button" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium tracking-display outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none text-white h-[var(--cr-height-control-lg)] flex-none px-[var(--cr-space-14)] text-[14px] leading-none tracking-display transition-transform duration-150 hover:scale-[1.02] hover:opacity-100 active:scale-[0.98] active:opacity-100">Submit clip</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 100ms
+    56 × waiting for element to be visible, enabled and stable
+       - element is not enabled
+     - retrying click action
+       - waiting 500ms
+
