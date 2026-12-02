@@ -1,0 +1,60 @@
+# Added automatically after you approved it on 2026-12-02. Review anytime.
+name: GATTOUZ0 — OFFICIAL CLIPPING CAMPAIGN
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/bc8f7d6a-3a31-4a4a-88ea-bb88245e418e
+active: false
+games: []
+rules_text: "\nBrief\nSee the Brief\n\uFEFFGATTOUZ0\r\nOFFICIAL CLIPPING CAMPAIGN  |  CREATOR BRIEF\r\nTurn the best moments\
+  \ from Gattouz0’s livestreams and YouTube videos into short-form content that people want to watch and share.\r\n01  THE\
+  \ MISSION\r\nFind standout moments from Gattouz0’s official livestreams and YouTube videos. Edit them into engaging, vertical\
+  \ videos and publish them on approved platforms. This campaign is open to all content categories—not only gaming.\r\n02\
+  \  WHAT YOU CAN CLIP\r\n* Funny reactions, unexpected moments and entertaining stories\r\n* Interesting discussions, podcast\
+  \ highlights and life advice\r\n* IRL livestreams, lifestyle content, vlogs and fitness\r\n* Gaming highlights, funny fails\
+  \ and epic reactions\r\nChoose moments that spark curiosity, laughter, conversation or shares.\r\n03  ENGLISH ONLY — MANDATORY\r\
+  \nIMPORTANT: The original spoken content must be entirely in English. This is a strict approval requirement.\r\n* English\
+  \ spoken dialogue only\r\n* English subtitles, on-screen text, titles and captions only\r\n* No French, Arabic or mixed-language\
+  \ dialogue\r\n* Adding English subtitles to French or Arabic speech does not make a clip eligible\r\nClips that break the\
+  \ language rule will be rejected, regardless of their performance.\r\n04  OFFICIAL CONTENT SOURCES\r\n* Kick: https://kick.com/gattouz0\r\
+  \n* YouTube: Videos, streams and VODs published on Gattouz0’s official YouTube channel\r\nUse only authorized footage from\
+  \ these sources. Do not reuse another clipper’s edits.\r\n05  VIDEO & EDITING GUIDELINES\r\n* Format: vertical 9:16 | Recommended\
+  \ length: 15–60 seconds\r\n* Start with a strong hook in the first 1–3 seconds\r\n* Use clear audio and sharp visuals\r\n\
+  * Accurate and readable English subtitles are recommended\r\n* Use cuts, zooms and pacing where they genuinely improve the\
+  \ clip\r\n* Preserve the original context; avoid misleading edits and unnecessary intros\r\n06  WHERE & HOW TO POST\r\n\
+  * Approved: TikTok, Instagram Reels, YouTube Shorts\r\n* Publish on an approved account and keep the post public for at\
+  \ least 30 days\r\n* Include #Gattouz0; tag the official account when available\r\n* Submit the direct public link to your\
+  \ published clip through Whop\r\n07  REWARDS & APPROVAL\r\nProposed reward settings — subject to the final configuration\
+  \ displayed on Whop:\r\nPayment model\r\n\tCPM — $0.20 per 1,000 eligible views\r\n\tMinimum threshold\r\n\t5,000 eligible\
+  \ views\r\n\tMaximum payout\r\n\t$20 per approved clip\r\n\tOnly authentic, verified views on approved submissions are eligible.\
+  \ Submission does not guarantee approval or payment.\r\n08  NOT ALLOWED\r\n* French, Arabic or mixed-language spoken content\r\
+  \n* Fake views, bots, purchased engagement or spam\r\n* Stolen edits, duplicates and unauthorized footage\r\n* Deceptive\
+  \ edits that change the original meaning\r\n* Explicit material or content that violates the posting platform’s policies\r\
+  \n09  FINAL CHECKLIST\r\n☐  Original spoken audio is 100% English\r\n☐  All subtitles and on-screen text are in English\r\
+  \n☐  Source is an official Gattouz0 stream or YouTube video\r\n☐  Edited in vertical format with engaging pacing\r\n☐  Posted\
+  \ publicly with #Gattouz0\r\n☐  Correct direct video link submitted through Whop\r\nCLIP IT. EDIT IT. POST IT. GET REWARDED.\r\
+  \nGATTOUZ0  •  OFFICIAL CLIPPING BRIEF"
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 60
+  platforms:
+  - instagram
+  - tiktok
+  required_hashtags:
+  - '#Gattouz0'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 GATTOUZ0 — OFFICIAL CLIPPING CAMPAIGN on stream: {title}'
+added_by: finder
