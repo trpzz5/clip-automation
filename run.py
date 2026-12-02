@@ -381,8 +381,17 @@ def post_ready(cfg, db: DB) -> None:
         print("\nmode is dry_run: nothing posted. Review output/ then set mode: auto in config.yaml.")
         return
     if cloud.IS_CLOUD and not cfg.get("post_in_cloud", True) and not cfg.get("_local_submit"):
-        print("\nposting is handled from the PC for now (post_in_cloud: false); clips are made and stored only")
-        return
+        marker = os.path.join(cloud.STATE_DIR, "cloud_posting.on")
+        if not os.path.exists(marker):
+            # Is Meta's API block over? If so, take posting back from the PC automatically.
+            try:
+                token = cloud.instagram_token()
+                igapi.me(token)
+                open(marker, "w").write(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+                print("\nInstagram API works again -> cloud posting resumed (the PC will stop posting by itself)")
+            except Exception as e:
+                print(f"\nInstagram API still blocked ({str(e)[:90]}); the PC keeps posting for now")
+                return
     posted = 0
     all_camps = {}
     for path in glob.glob(os.path.join(ROOT, "campaigns", "*.yaml")):  # include inactive/ended ones for lookup
@@ -566,6 +575,10 @@ def pc_post(cfg, catchup_gap_min: float | None = None, max_posts: int = 1) -> No
         subprocess.run(["git", "clone", "-q", "--branch", "state", repo, st], check=True)
     git("fetch", "-q", "origin", "state")
     git("reset", "-q", "--hard", "origin/state")
+    if os.path.exists(os.path.join(st, "cloud_posting.on")):
+        print("The cloud can post again (Meta's block is over). Turning off PC posting.")
+        subprocess.run(["schtasks", "/Change", "/TN", "ClipAutomation-PCPost", "/DISABLE"], capture_output=True)
+        return
     tmpdb = os.path.join(tempfile.mkdtemp(), "state.db")
     shutil.copy2(os.path.join(st, "state.db"), tmpdb)
     db = DB(tmpdb)
