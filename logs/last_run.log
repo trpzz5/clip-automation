@@ -1,50 +1,28 @@
-posting clip 99 (Nogla $5,000 Clipping Campaign)
-  post failed: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"A2Hhgn1KyMXlFcjc6GQxEVc"}}
-Traceback (most recent call last):
-  File "/home/runner/work/clip-automation/clip-automation/run.py", line 438, in post_ready
-    url = igapi.post_reel(path, caption, token, video_url=public)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 73, in post_reel
-    user_id = me(token)["user_id"]
-              ^^^^^^^^^
-  File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 45, in me
-    d = _call("GET", f"{GRAPH_FB}/{API_VERSION}/{IG_USER_ID}", {"fields": "id,username", "access_token": token})
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 38, in _call
-    raise IGError(f"{method} {url.split('?')[0]} -> {e.code}: {body[:400]}") from None
-clipper.igapi.IGError: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"A2Hhgn1KyMXlFcjc6GQxEVc"}}
+merged 3 reel(s) posted from the PC
+
+Instagram API works again -> cloud posting resumed (the PC will stop posting by itself)
+next post allowed in 47 min (77 clip(s) waiting)
   stock plan: Arkheron - Early Access Live: 5 ready / target 3 (1 day(s) of posting left in the plan) -> make 0
-  stock plan: Nogla $5,000 Clipping Campaign: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
-  stock plan: $2,500 SkiiMaskTimmy Streamer Campaign: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
-  stock plan: YourRAGE $7,500 Pool Campaign: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
+  stock plan: Nogla $5,000 Clipping Campaign: 24 ready / target 25 (10 day(s) of posting left in the plan) -> make 1
+  stock plan: $2,500 SkiiMaskTimmy Streamer Campaign: 24 ready / target 25 (10 day(s) of posting left in the plan) -> make 1
+  stock plan: YourRAGE $7,500 Pool Campaign: 24 ready / target 25 (10 day(s) of posting left in the plan) -> make 1
+
+== Nogla $5,000 Clipping Campaign ==
+  [highlights] scanning audio 898-8744s of v2928896805…
+  [highlights] picked 30 loudest moment(s)
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7330-7390s
+    -> ready
+  stocked 1 new clip(s)
+
+== $2,500 SkiiMaskTimmy Streamer Campaign ==
+  [highlights] scanning audio 0-14440s of v2946332644…
+  [highlights] picked 8 loudest moment(s)
+  clip 'ZERO CRASH challenge 💥 | BEST Driver EVER | !hostinger !iem ' 598-658s
+    -> ready
+  stocked 1 new clip(s)
+
+== YourRAGE $7,500 Pool Campaign ==
 
 == Arkheron - Early Access Live ==
   enough clips stored for its remaining slots
-
-== Nogla $5,000 Clipping Campaign ==
-  enough clips stored for its remaining slots
-
-== $2,500 SkiiMaskTimmy Streamer Campaign ==
-  enough clips stored for its remaining slots
-
-== YourRAGE $7,500 Pool Campaign ==
-  enough clips stored for its remaining slots
-posting clip 99 (Nogla $5,000 Clipping Campaign)
-  post failed: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"AaOBNaFRkyRPOesyChxaldg"}}
-Traceback (most recent call last):
-  File "/home/runner/work/clip-automation/clip-automation/run.py", line 438, in post_ready
-    url = igapi.post_reel(path, caption, token, video_url=public)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 73, in post_reel
-    user_id = me(token)["user_id"]
-              ^^^^^^^^^
-  File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 45, in me
-    d = _call("GET", f"{GRAPH_FB}/{API_VERSION}/{IG_USER_ID}", {"fields": "id,username", "access_token": token})
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/clip-automation/clip-automation/clipper/igapi.py", line 38, in _call
-    raise IGError(f"{method} {url.split('?')[0]} -> {e.code}: {body[:400]}") from None
-clipper.igapi.IGError: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"AaOBNaFRkyRPOesyChxaldg"}}
-
-ALERTS:
-  post failed: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"A2Hhgn1KyMXlFcjc6GQxEVc"}}
-  post failed: GET https://graph.facebook.com/v23.0/17841458855107323 -> 400: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"AaOBNaFRkyRPOesyChxaldg"}}
+next post allowed in 40 min (79 clip(s) waiting)
