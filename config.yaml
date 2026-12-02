@@ -51,6 +51,7 @@ poster: browser
 
 # Settings that apply only when running on GitHub Actions.
 cloud:
+  post_in_cloud: false          # TEMPORARY: Meta blocked the API on 2026-12-02; the PC posts (run.py pc-post) until fixed
   max_new_clips_per_run: 8      # new clips made per hourly run (each run stays well under its time limit)
   ready_stock: 100              # overall cap on stored, ready clips (~2 GB)
   stock_days: 10                # each campaign keeps clips for its share of posts until its deadline, max 10 days ahead

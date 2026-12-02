@@ -380,6 +380,9 @@ def post_ready(cfg, db: DB) -> None:
     if cfg.get("mode") != "auto":
         print("\nmode is dry_run: nothing posted. Review output/ then set mode: auto in config.yaml.")
         return
+    if cloud.IS_CLOUD and not cfg.get("post_in_cloud", True) and not cfg.get("_local_submit"):
+        print("\nposting is handled from the PC for now (post_in_cloud: false); clips are made and stored only")
+        return
     posted = 0
     all_camps = {}
     for path in glob.glob(os.path.join(ROOT, "campaigns", "*.yaml")):  # include inactive/ended ones for lookup
@@ -449,8 +452,9 @@ def post_ready(cfg, db: DB) -> None:
             camp = all_camps.get(campaign)
             if camp and camp.get("campaign_url") and cfg.get("auto_submit", True):
                 try:
-                    state_file = cloud.rewards_storage_state_path() if cloud.IS_CLOUD else None
-                    if cloud.IS_CLOUD and not state_file:
+                    use_saved = cloud.IS_CLOUD and not cfg.get("_local_submit")
+                    state_file = cloud.rewards_storage_state_path() if use_saved else None
+                    if use_saved and not state_file:
                         raise RuntimeError("No Content Rewards session (CR_STATE secret) available")
                     submitter.submit(os.path.join(ROOT, cfg["browser_profile_dir"]), cfg.get("headless", False),
                                      camp["campaign_url"], url or "", caption, os.path.join(ROOT, "logs"),
@@ -523,6 +527,83 @@ def report(db: DB) -> None:
                 w.writerow([camp, title, round(s), round(e), url or "", views if views is not None else "",
                             min_views or 0, "yes" if met else "no"])
     print("\nsubmissions.csv written.")
+
+
+def apply_pc_posts(db: DB, state_dir: str) -> int:
+    """Merge reels posted from the PC (pc_posts.jsonl, written by `run.py pc-post`) into the database."""
+    path = os.path.join(state_dir, "pc_posts.jsonl")
+    if not os.path.exists(path):
+        return 0
+    n = 0
+    for line in open(path, encoding="utf-8"):
+        try:
+            r = json.loads(line)
+        except Exception:
+            continue
+        row = db.con.execute("SELECT status FROM clips WHERE id=?", (r["clip_id"],)).fetchone()
+        if row and row[0] != "posted":
+            db.con.execute("UPDATE clips SET status='posted', post_url=?, posted=?, submitted=?, submit_error=? "
+                           "WHERE id=?", (r.get("post_url"), r["posted"], r.get("submitted"), r.get("submit_error"),
+                                          r["clip_id"]))
+            n += 1
+    db.con.commit()
+    if n:
+        print(f"merged {n} reel(s) posted from the PC")
+    return n
+
+
+def pc_post(cfg, catchup_gap_min: float | None = None, max_posts: int = 1) -> None:
+    """Post stored cloud clips from this PC (browser upload) when the cloud can't post, and record them in the
+    state branch so the cloud knows. Never changes state.db itself, so it can't clash with cloud runs."""
+    import shutil
+    import subprocess
+    import tempfile
+    os.environ["PATH"] = r"C:\Program Files\GitHub CLI" + os.pathsep + os.environ.get("PATH", "")
+    st = os.path.join(ROOT, "state_pc")
+    repo = "https://github.com/trpzz5/clip-automation.git"
+    git = lambda *a: subprocess.run(["git", "-C", st, *a], capture_output=True, text=True)
+    if not os.path.exists(os.path.join(st, ".git")):
+        subprocess.run(["git", "clone", "-q", "--branch", "state", repo, st], check=True)
+    git("fetch", "-q", "origin", "state")
+    git("reset", "-q", "--hard", "origin/state")
+    tmpdb = os.path.join(tempfile.mkdtemp(), "state.db")
+    shutil.copy2(os.path.join(st, "state.db"), tmpdb)
+    db = DB(tmpdb)
+    apply_pc_posts(db, st)
+    pcfg = dict(cfg, mode="auto", poster="browser", headless=False, max_posts_per_run=1, _local_submit=True)
+    if catchup_gap_min is not None:
+        pcfg["min_minutes_between_posts"] = catchup_gap_min
+    import time as _t
+    for i in range(max_posts):
+        before = {r[0] for r in db.con.execute("SELECT id FROM clips WHERE status='posted'")}
+        os.environ["GITHUB_REPOSITORY"] = ""  # browser upload uses the local file, not a public URL
+        cloud.IS_CLOUD = True                 # fetch clips from release storage, delete after posting
+        try:
+            post_ready(pcfg, db)
+        finally:
+            cloud.IS_CLOUD = False
+        new = db.con.execute("SELECT id, post_url, posted, submitted, submit_error FROM clips WHERE status='posted'"
+                             ).fetchall()
+        new = [r for r in new if r[0] not in before]
+        if not new:
+            break
+        with open(os.path.join(st, "pc_posts.jsonl"), "a", encoding="utf-8") as f:
+            for cid, url, posted, sub, err in new:
+                f.write(json.dumps({"clip_id": cid, "post_url": url, "posted": posted, "submitted": sub,
+                                    "submit_error": err}) + "\n")
+        git("add", "pc_posts.jsonl")
+        git("-c", "user.name=clip-bot-pc", "-c", "user.email=clip-bot@users.noreply.github.com",
+            "commit", "-q", "-m", f"posted from PC: clip {', '.join(str(r[0]) for r in new)}")
+        for _ in range(5):
+            if git("pull", "-q", "--rebase", "origin", "state").returncode == 0 and \
+               git("push", "-q", "origin", "HEAD:state").returncode == 0:
+                break
+            _t.sleep(10)
+        print(f"recorded {len(new)} PC post(s) in the cloud state")
+        if i + 1 < max_posts:
+            wait = (catchup_gap_min or cfg["min_minutes_between_posts"]) * 60
+            print(f"waiting {wait/60:.0f} min before the next catch-up post")
+            _t.sleep(wait)
 
 
 def replace_old_stock(cfg, db: DB) -> None:
@@ -660,7 +741,13 @@ def main():
             cloud.save_rewards_storage_state(sf)
             os.remove(sf)
             print("content rewards: signed in OK")
+    elif cmd == "pc-post":  # post stored cloud clips from this PC: pc-post [count] [gap-minutes]
+        n = int(args[1]) if len(args) > 1 else 1
+        gap = float(args[2]) if len(args) > 2 else None
+        pc_post(dict(cfg, _local_submit=True), catchup_gap_min=gap, max_posts=n)
     elif cmd == "run":
+        if cloud.IS_CLOUD:
+            apply_pc_posts(db, cloud.STATE_DIR)
         replace_old_stock(cfg, db)
         post_ready(cfg, db)      # post what's already waiting first (keeps the posting rhythm)
         campaign_mode(cfg, db)   # then make new clips
