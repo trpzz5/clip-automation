@@ -1,0 +1,102 @@
+# Added automatically after you approved it on 2026-12-03. Review anytime.
+name: ClutchPacks.io - Virtual Packs, Real Cards
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/e0f7cdd8-cd0a-4faa-aa60-7903e110dee4
+active: false
+games: []
+rules_text: '
+
+  OPTIONAL HASHTAGS: #clutchpacks #ripping #rippingpacks #packopening #cardpulls #bigpull #hit #pokemontcg #sportscards #onepiececards
+  #cardtok
+
+  Promo code: RIPS20 (live). 20% off the first pack, new customers only.
+
+  Use this link in Bio (CellXpert tracking): track.clutchpacks.io/visi…hpacks   Use this link
+
+  Code Goes on Screen and In the Caption of Every Clip
+
+  drive.google.com/drive/…=sharing (Edits)
+
+  drive.google.com/drive/…=sharing (Assets)
+
+  drive.google.com/drive/…=sharing (Live Rips)
+
+  drive.google.com/drive/…=sharing (Rip Footage)
+
+  Clip ClutchPacks.io — virtual packs, real cards (Pokémon, One Piece, sports) Hook in the first 2 seconds — open on the pull,
+  the hit, the reaction
+
+  Pick one lane per edit:
+
+  1) Custom Edits with Assets — Danny''s Livestream Assets (best material: 4+ hour stream of big rips + short highlights),
+  pack-opening UI footage, brand logos and pack art for lockups
+
+  2) Live Ripping Reposts — repost from the Live Rips and Rip Footage folders
+
+  3) Edit Repository Reposts — repost edits from the Drive repo
+
+  4) Genuine Reactions — film your real reaction to rip footage
+
+  REQUIRED ON EVERY CLIP:
+
+  Promo code RIPS20 on screen AND in the caption (20% off first pack, new customers only) Link in bio: track.clutchpacks.io/visi…hpacks
+
+  Tag @clutchpacks.io
+
+  NEVER call them "mystery packs" NEVER say every card is graded — approved line: "Every card is real and authentic" DO NOT
+  use the "AI Videos with Rips" footage
+
+  Posts with likes under 0.15% of views don''t count Do not reuse the same clip across accounts No unsafe, mean, NSFW or misleading
+  content
+
+  Content requirements
+
+  Add link in bio
+
+  https://track.clutchpacks.io/visit/?bta=35131&brand=clutchpacks
+
+  Copy link
+
+  Creator requirements
+
+  Anyone can participate in this campaign. CardTok, Pokémon TCG, One Piece, sports card and pack-opening pages. You''ll clip
+  big rips from ClutchPacks.io (virtual packs, real cards) using Danny''s livestream highlights, pack-opening footage and
+  our edit repo, or film your own genuine reactions. Every post needs code RIPS20 on screen and in the caption, the tracked
+  link in bio, and a tag of @clutchpacks.io. Never call them mystery packs. TikTok and IG.'
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  required_hashtags:
+  - '#bigpull'
+  - '#cardpulls'
+  - '#cardtok'
+  - '#clutchpacks'
+  - '#hit'
+  - '#onepiececards'
+  - '#packopening'
+  - '#pokemontcg'
+  - '#ripping'
+  - '#rippingpacks'
+  - '#sportscards'
+  required_mentions:
+  - '@clutchpacks.io'
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 ClutchPacks.io - Virtual Packs, Real Car on stream: {title}'
+added_by: finder
