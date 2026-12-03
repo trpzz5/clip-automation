@@ -1,0 +1,114 @@
+# Added automatically after you approved it on 2026-12-03. Review anytime.
+name: AutoFeed GTA 6 Clipping Campaign
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/c8a1a319-b1c9-4196-a6b4-e906df70f531
+active: false
+games: []
+rules_text: '
+
+  AutoFeed × GTA 6 Clipping Campaign
+
+  Join the AutoFeed GTA 6 Clipping Campaign and earn money by creating engaging short-form videos using GTA 6 gameplay, streamer
+  moments, reactions, and entertaining clips. Turn exciting GTA 6 moments into engaging content while helping AutoFeed reach
+  more creators and users.
+
+  1. Content Guidelines
+
+  Create videos using GTA 6 gameplay, GTA 6 streamer clips, reactions, funny moments, or other relevant GTA 6 content.
+
+  GTA 6-related content is mandatory. Videos without relevant GTA 6 content will not be approved.
+
+  You can choose your own footage, editing style, opening hook, and video duration. There is no fixed duration requirement.
+
+  Make your clips engaging, entertaining, and suitable for short-form platforms.
+
+  Vertical 9:16 format is recommended.
+
+  2. AutoFeed Watermark Requirements
+
+  Use the official AutoFeed watermark provided in the campaign assets.
+
+  The watermark must remain clearly visible throughout the entire GTA 6 portion of your video.
+
+  You can position the watermark at the top, middle, or bottom of the video.
+
+  Do not remove, hide, cover, or distort the watermark.
+
+  The watermark is required throughout the GTA 6 clip, not necessarily during the final promotional video.
+
+  3. Mandatory Ending Promotional Video
+
+  Every video must end with the complete AutoFeed product demonstration and branding video supplied in the campaign assets.
+
+  Attach it immediately after your GTA 6 content.
+
+  Include the entire promotional video without cutting, shortening, rearranging, or modifying it.
+
+  Keep the original video and its audio unchanged.
+
+  4. Social Media Bio Link
+
+  Add the official AutoFeed website link to your participating social media account''s bio: autofeed.ai
+
+  Keep the link accessible in your bio while participating in the campaign.
+
+  Make sure your published videos are publicly accessible for performance verification.
+
+  5. Audience Requirements
+
+  Your content should target a 40–50% Tier 1 audience, focusing on:
+
+  United States
+
+  United Kingdom
+
+  Canada
+
+  Australia
+
+  6. Payment & Rewards
+
+  CPM: $1 per 1,000 eligible verified views.
+
+  Minimum Payout: $2.
+
+  Maximum Payout: $150.
+
+  Total Campaign Budget: $1,000.
+
+  Earnings are calculated based on eligible verified views. They are subject to content approval, view verification, the maximum
+  payout, and the remaining campaign budget. Earnings are not guaranteed.
+
+  7. Official Campaign Assets
+
+  All required materials will be provided in one campaign folder, including:
+
+  Official AutoFeed watermark.
+
+  Complete AutoFeed product demonstration an'
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags: []
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 AutoFeed GTA 6 Clipping Campaign on stream: {title}'
+added_by: finder
