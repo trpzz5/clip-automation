@@ -1,4 +1,93 @@
-daily post limit reached (10 today; resets at midnight India time)
+posting clip 128 ($2,500 SkiiMaskTimmy Streamer Campaign)
+  posted https://www.instagram.com/reel/DgfzNc1u5yU/
+  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1796323489.png
+  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/DgfzNc1u5yU/
+    reason: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="Submit clip", exact=True).first
+    - locator resolved to <button disabled type="button" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium tracking-display outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none text-white h-[var(--cr-height-control-lg)] flex-none px-[var(--cr-space-14)] text-[14px] leading-none tracking-display transition-transform duration-150 hover:scale-[1.02] hover:opacity-100 active:scale-[0.98] active:opacity-100">Submit clip</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 100ms
+    56 × waiting for element to be visible, enabled and stable
+       - element is not enabled
+     - retrying click action
+       - waiting 500ms
 
-100 clips already stored and ready (target 100); not making more this run
-daily post limit reached (10 today; resets at midnight India time)
+  stock plan: Nogla $5,000 Clipping Campaign: 34 ready / target 34 (10 day(s) of posting left in the plan) -> make 0
+  stock plan: $2,500 SkiiMaskTimmy Streamer Campaign: 33 ready / target 34 (10 day(s) of posting left in the plan) -> make 1
+  stock plan: YourRAGE $7,500 Pool Campaign: 32 ready / target 34 (10 day(s) of posting left in the plan) -> make 2
+
+== YourRAGE $7,500 Pool Campaign ==
+  [highlights] picked 7 loudest moment(s)
+  clip 'DDG CASE  🔥YRG AWARD SHOW🔥 GTA STORY MODE (Every 5 gifted = ' 8831-8891s
+    -> ready
+
+made 1 new clip(s) this run (limit reached); the rest continue next run
+next post allowed in 47 min (100 clip(s) waiting)
+
+Posted reels vs. campaign payout thresholds:
+  $2,500 SkiiMaskTimmy Streamer Campaign | Masting Skyward 🐐 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgfzNc1u5yU/
+  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/DgeH89DBcBv/
+  YourRAGE $7,500 Pool Campaign | TWITTER REACTS🔥YOUTUBE REACTSSS🔥GTA 6 ST | ? / 500 views | views not checked yet | https://www.instagram.com/reel/DgeBjP7uDQL/
+  $2,500 SkiiMaskTimmy Streamer Campaign | Protect The Viewer Challenge 🛡️ | Can I  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/Dgd7OMyB7lo/
+  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/Dgd1BPcMyWB/
+  Arkheron - Early Access Live | WoW Forever Hyper later!!! Playing Arkhe | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/Dgdumx6COeP/
+  YourRAGE $7,500 Pool Campaign | 🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMP | ? / 500 views | views not checked yet | https://www.instagram.com/reel/DgdoU16qPnS/
+  $2,500 SkiiMaskTimmy Streamer Campaign | HUNGRY FOR MORE 🤤 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgdiFTPhm-l/
+  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/Dgdb0CihS1p/
+  Arkheron - Early Access Live | ✈️EXILECON HOTEL STREAM✈️!ARKHERON #SPON | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgdVYp2BUXL/
+  YourRAGE $7,500 Pool Campaign | 🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMP | ? / 500 views | views not checked yet | https://www.instagram.com/reel/DgdPC4WsZMF/
+  $2,500 SkiiMaskTimmy Streamer Campaign | HUNGRY FOR MORE 🤤 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgcJlO9RMux/
+  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/DgcDQwABoYY/
+  Arkheron - Early Access Live | ✈️EXILECON HOTEL STREAM✈️!ARKHERON #SPON | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/Dgb849KOoX9/
+  YourRAGE $7,500 Pool Campaign | 🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMP | ? / 500 views | views not checked yet | https://www.instagram.com/reel/Dgb2oPFM09y/
+  $2,500 SkiiMaskTimmy Streamer Campaign | HUNGRY FOR MORE 🤤 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgbwRsoKSmH/
+  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/DgbqAN4P3wl/
+  Arkheron - Early Access Live | !Arkheron Training Room with @DatModz an | ? / 1000 views | views not checked yet | https://www.instagram.com/noirplayxd/reel/DgbfdKHBu6w/
+  YourRAGE $7,500 Pool Campaign | 🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMP | ? / 500 views | views not checked yet | https://www.instagram.com/noirplayxd/reel/Dgbc79gB36J/
+  $2,500 SkiiMaskTimmy Streamer Campaign | HUNGRY FOR MORE 🤤 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/noirplayxd/reel/DgbaZZWh6lG/
+  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/noirplayxd/reel/DgbX5Zrh9kZ/
+  Arkheron - Early Access Live | [DROPS ON] ARCHEAGE Chronicles New MMO E | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgY_coXuKz6/
+  YourRAGE $7,500 Pool Campaign | 🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMP | ? / 500 views | views not checked yet | https://www.instagram.com/reel/DgY5IhUqFri/
+  $2,500 SkiiMaskTimmy Streamer Campaign | HUNGRY FOR MORE 🤤 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgYy0o6yVPh/
+  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/DgYsfu0P3Ii/
+  YourRAGE $7,500 Pool Campaign | 🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMP | ? / 500 views | views not checked yet | https://www.instagram.com/reel/DgYmLvITZxu/
+  $2,500 SkiiMaskTimmy Streamer Campaign | HUNGRY FOR MORE 🤤 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgYf3dpqFsu/
+  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/DgYZiWshztp/
+  YourRAGE $7,500 Pool Campaign | 🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMP | ? / 500 views | views not checked yet | https://www.instagram.com/reel/DgYTUHkxXUC/
+  $2,500 SkiiMaskTimmy Streamer Campaign | HUNGRY FOR MORE 🤤 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgYNBO5OnWO/
+  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/DgYGprox4wQ/
+  YourRAGE $7,500 Pool Campaign | 🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMP | ? / 500 views | views not checked yet | https://www.instagram.com/reel/DgYAX8jBWwJ/
+  $2,500 SkiiMaskTimmy Streamer Campaign | HUNGRY FOR MORE 🤤 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgX4OghCtVc/
+  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/DgX1C_BC_T0/
+  Arkheron - Early Access Live | !Arkheron Training Room with @DatModz an | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgXsFVMgPfK/
+  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/noirplayxd/reel/DgXhTpnBFUt/
+  Arkheron - Early Access Live | [DROPS ON] ARCHEAGE Chronicles New MMO E | ? / 1000 views | views not checked yet | https://www.instagram.com/noirplayxd/reel/DgXU2aVh8b5/
+  CC - Minecraft | Minecraft Parkour Gameplay No Copyright | ? / 0 views | no campaign (Creative Commons) | https://www.instagram.com/noirplayxd/reel/DgXQTuSBt1G/
+
+ALERTS:
+  submit failed for https://www.instagram.com/reel/DgfzNc1u5yU/: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="Submit clip", exact=True).first
+    - locator resolved to <button disabled type="button" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium tracking-display outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none text-white h-[var(--cr-height-control-lg)] flex-none px-[var(--cr-space-14)] text-[14px] leading-none tracking-display transition-transform duration-150 hover:scale-[1.02] hover:opacity-100 active:scale-[0.98] active:opacity-100">Submit clip</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 100ms
+    56 × waiting for element to be visible, enabled and stable
+       - element is not enabled
+     - retrying click action
+       - waiting 500ms
+
