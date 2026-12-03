@@ -1,61 +1,32 @@
-posting clip 111 ($2,500 SkiiMaskTimmy Streamer Campaign)
-  posted https://www.instagram.com/reel/Dgd7OMyB7lo/
-  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1796260572.png
-  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/Dgd7OMyB7lo/
-    reason: Locator.click: Timeout 30000ms exceeded.
-Call log:
-  - waiting for get_by_role("button", name="Submit clip", exact=True).first
-    - locator resolved to <button disabled type="button" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium tracking-display outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none text-white h-[var(--cr-height-control-lg)] flex-none px-[var(--cr-space-14)] text-[14px] leading-none tracking-display transition-transform duration-150 hover:scale-[1.02] hover:opacity-100 active:scale-[0.98] active:opacity-100">Submit clip</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not enabled
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not enabled
-    - retrying click action
-      - waiting 100ms
-    56 × waiting for element to be visible, enabled and stable
-       - element is not enabled
-     - retrying click action
-       - waiting 500ms
-
-  stock plan: Nogla $5,000 Clipping Campaign: 32 ready / target 34 (10 day(s) of posting left in the plan) -> make 2
+posting clip 119 (YourRAGE $7,500 Pool Campaign)
+  posted https://www.instagram.com/reel/DgeBjP7uDQL/
+  submitted to campaign
+  stock plan: Nogla $5,000 Clipping Campaign: 34 ready / target 34 (10 day(s) of posting left in the plan) -> make 0
   stock plan: $2,500 SkiiMaskTimmy Streamer Campaign: 24 ready / target 34 (10 day(s) of posting left in the plan) -> make 10
-  stock plan: YourRAGE $7,500 Pool Campaign: 25 ready / target 34 (10 day(s) of posting left in the plan) -> make 9
+  stock plan: YourRAGE $7,500 Pool Campaign: 24 ready / target 34 (10 day(s) of posting left in the plan) -> make 10
 
 == $2,500 SkiiMaskTimmy Streamer Campaign ==
-
-== YourRAGE $7,500 Pool Campaign ==
-
-== Nogla $5,000 Clipping Campaign ==
-  [highlights] picked 18 loudest moment(s)
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 3242-3302s
+  [highlights] scanning audio 0-14440s of v2946332644…
+  [highlights] picked 4 loudest moment(s)
+  clip 'ZERO CRASH challenge 💥 | BEST Driver EVER | !hostinger !iem ' 9785-9845s
     -> ready
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7720-7780s
+  clip 'ZERO CRASH challenge 💥 | BEST Driver EVER | !hostinger !iem ' 9891-9951s
     -> ready
-  stocked 2 new clip(s)
+  clip 'ZERO CRASH challenge 💥 | BEST Driver EVER | !hostinger !iem ' 8143-8203s
+    -> ready
+  clip 'ZERO CRASH challenge 💥 | BEST Driver EVER | !hostinger !iem ' 9978-10038s
+    -> ready
+  [highlights] picked 3 loudest moment(s)
+  clip 'WE EAT GOOD TODAY 🤤 | Open Beta Impressions | !razer !hostin' 8597-8657s
+    -> ready
+  clip 'WE EAT GOOD TODAY 🤤 | Open Beta Impressions | !razer !hostin' 9731-9791s
+    -> ready
+  clip 'WE EAT GOOD TODAY 🤤 | Open Beta Impressions | !razer !hostin' 8539-8599s
+    -> ready
+  [highlights] scanning audio 0-18670s of v2939552203…
+  [highlights] picked 8 loudest moment(s)
+  clip 'VC BABY CHAPTER 3 🌴 | DROPS ON ✅ | !razer !hostinger !iem' 10908-10968s
+    -> ready
 
-== Arkheron - Early Access Live ==
-  skipped: campaign ended 2026-12-02
-next post allowed in 44 min (83 clip(s) waiting)
-
-ALERTS:
-  submit failed for https://www.instagram.com/reel/Dgd7OMyB7lo/: Locator.click: Timeout 30000ms exceeded.
-Call log:
-  - waiting for get_by_role("button", name="Submit clip", exact=True).first
-    - locator resolved to <button disabled type="button" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium tracking-display outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none text-white h-[var(--cr-height-control-lg)] flex-none px-[var(--cr-space-14)] text-[14px] leading-none tracking-display transition-transform duration-150 hover:scale-[1.02] hover:opacity-100 active:scale-[0.98] active:opacity-100">Submit clip</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not enabled
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not enabled
-    - retrying click action
-      - waiting 100ms
-    56 × waiting for element to be visible, enabled and stable
-       - element is not enabled
-     - retrying click action
-       - waiting 500ms
-
+made 8 new clip(s) this run (limit reached); the rest continue next run
+next post allowed in 12 min (90 clip(s) waiting)
