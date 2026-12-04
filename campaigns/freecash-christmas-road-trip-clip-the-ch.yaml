@@ -1,0 +1,115 @@
+# Added automatically after you approved it on 2026-12-04. Review anytime.
+name: Freecash Christmas Road Trip – Clip the Chaos 🎅🚐
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/cd7530ed-5e39-4d58-b418-75a8206ba4ae
+active: true
+games: []
+rules_text: '
+
+  Freecash Christmas Road Trip: Clipper Brief 🎅🚐
+
+  The story
+
+  We bought an RV and turned into Santa. We’re driving 5,000+ miles from New York to Los Angeles and livestreaming 24/7 until
+  Christmas.
+
+  Every day:
+
+  🎁 1 surprise gift for a Freecash community member, delivered to their door
+
+  🔥 1 crazy challenge, e.g. Phaal curry (NYC’s spiciest dish), tank crushing a car (Orlando), shark cage dive (Florida Keys),
+  cowboy ranch (Texas)
+
+  ❤️ Live donations: viewers tip, Freecash matches every tip for earthquake relief in Panama, plus a bonus every time Benji
+  beats the challenge
+
+  On Christmas Eve, the RV goes to one of the people we meet in LA.
+
+  Where to find footage
+
+  Livestream (24/7): youtube.com/@official…sh/streams
+
+  Full VODs: every 12 hours a new full-length recording goes up on our YouTube channel → "Live" tab). Download and clip from
+  there.
+
+  What to clip ✅
+
+  Gift reactions: people screaming, crying, hugging Benji
+
+  Challenge moments: the win, the fail, the pain (spicy food faces = gold)
+
+  RV chaos: sleeping in the RV, breakdowns, road trip moments, funny chat interactions
+
+  Big moments: reveals, countdowns, final RV handover
+
+  Format
+
+  Vertical 9:16, 15–60 seconds
+
+  Captions or subtitles on screen
+
+  TikTok, Instagram Reels, YouTube Shorts
+
+  Required ⚠️
+
+  Mention or show “Freecash” in the caption, on-screen text or audio
+
+  Views should come mainly from the US
+
+  Would be nice: Show “LIVE 24/7 on YouTube: @[handle]” on screen or pin a comment with the stream link
+
+  Not allowed ❌
+
+  No earnings claims. Never say how much money people can make with Freecash (“make $500 a day”, “free money”, “get rich”).
+
+  No misleading clickbait about Freecash or the giveaway (don’t say “you can win the RV” or “free iPhones for everyone”).
+
+  No home addresses, house numbers or license plates of gift recipients.
+
+  No copyrighted music. Use stream audio or the platform’s commercial music library.
+
+  No reuploading other clippers’ edits.
+
+  No bought or botted views (= instant ban, no payout).
+
+  Content requirements
+
+  Add link in bio
+
+  https://www.youtube.com/watch?v=FZ-5r0WKXHs&t=1519s
+
+  Copy link
+
+  Creator requirements
+
+  Clippers with US audiences on TikTok, Reels or Shorts. You know how to spot the best moment in a long stream and turn it
+  into a punchy, captioned short with a strong hook. Reaction, challenge and IRL content experience is a plus.'
+sources:
+- https://www.youtube.com/@official.freecash/streams
+- https://www.youtube.com/watch?v=FZ-5r0WKXHs&t=1519s
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 60
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags: []
+  required_mentions:
+  - '@official'
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 Freecash Christmas Road Trip – Clip the  on stream: {title}'
+added_by: finder
