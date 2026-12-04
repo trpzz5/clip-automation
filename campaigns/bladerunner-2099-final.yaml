@@ -1,0 +1,53 @@
+# Added automatically after you approved it on 2026-12-04. Review anytime.
+name: Bladerunner 2099 - Final
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/a39c7043-5912-4ba3-a17a-254bbf4a22dc
+active: false
+games: []
+rules_text: "\nCaption must say “Blade Runner 2099 is now streaming on Prime Video”\nCaption must include #PrimeVideoPartner,\
+  \ #BladeRunner2099\nContent requirements\nUse caption\n\"Blade Runner 2099 is now streaming on Prime Video\"\nThe text goes\
+  \ in the caption, not a comment\nPut it in the caption itself. A comment does not count. It can sit anywhere in a longer\
+  \ caption, and the brand looks for it when reviewing your post.\n0\nviews\n\uFEFFBlade Runner 2099 — Episode Clips | Final\
+  \ Push\r\nCampaign Overview\r\nCreate engaging clips using approved episode footage from Blade Runner 2099 to drive awareness\
+  \ and encourage audiences to watch the series, now streaming on Prime Video.\r\nFocus on visually striking scenes, compelling\
+  \ character interactions, and suspenseful moments that generate curiosity and make viewers want to keep watching.\r\nContent\
+  \ Direction\r\n* Cinematic Visuals: Showcase the series’ striking cinematography, futuristic environments, and world-building.\r\
+  \n* Character Dynamics: Highlight compelling dialogue, character interactions, and emotional moments.\r\n* Suspense & Intrigue:\
+  \ Feature gripping scenes that build tension and leave audiences wanting more.\r\n* Organic Reactions: Create curiosity-driven\
+  \ captions and hooks that encourage viewers to discover the series.\r\n* Avoid Major Spoilers: Select engaging moments without\
+  \ revealing significant plot developments.\r\nApproved Assets\r\nContent Folder:\r\nhttps://drive.google.com/drive/folders/1deJk3QrdR-qAJv5huW1JSxV6YvO6-oin?usp=sharing\r\
+  \nCaption Requirements\r\n* Include #PrimeVideoPartner #BladeRunner2099 on all posts.\r\n* Mention that Blade Runner 2099\
+  \ is now streaming on Prime Video in every caption.\r\n* Captioning is open as long as it remains relevant to the featured\
+  \ footage and follows campaign guidelines.\r\nSuggested Caption\r\nTime to step back into the world of Blade Runner. Blade\
+  \ Runner 2099 is now streaming on Prime Video. #PrimeVideoPartner #BladeRunner2099\r\nContent Restrictions\r\n* Only use\
+  \ approved Blade Runner 2099 series footage and artwork, including thumbnails.\r\n* Do not use imagery or footage from other\
+  \ titles or earlier Blade Runner films.\r\n* Avoid major plot spoilers.\r\n* All posts must include the required sponsorship\
+  \ disclosure."
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags:
+  - '#BladeRunner2099'
+  - '#PrimeVideoPartner'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 Bladerunner 2099 - Final on stream: {title}'
+added_by: finder
