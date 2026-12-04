@@ -1,0 +1,51 @@
+# Added automatically after you approved it on 2026-12-04. Review anytime.
+name: The Man with the Bag
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/bf8a45b2-6881-49e7-aadd-e963fbd675cb
+active: false
+games: []
+rules_text: "\nCaption must include #TheManwiththeBag, #PrimeVideoPartner\n0\nviews\n\uFEFFThe Man with the Bag — Clipping\
+  \ Campaign\r\nCampaign Overview\r\nCreate engaging clips and organic reactions promoting The Man with the Bag, now streaming\
+  \ on Prime Video. Highlight the film’s Christmas heist premise, comedic moments, action sequences, and the dynamic between\
+  \ Arnold Schwarzenegger and Alan Ritchson.\r\nApproved Assets\r\nContent Folder:\r\nhttps://drive.google.com/drive/folders/1zA07_aR8_a1ILVPSc8Jecj9rk5eZPfzQ?usp=sharing\r\
+  \nContent Direction\r\n* Christmas Heist: Highlight the film’s unconventional holiday heist premise.\r\n* Comedy & Action:\
+  \ Showcase entertaining, funny, and action-packed moments that encourage viewers to watch the film.\r\n* Arnold Schwarzenegger\
+  \ as Santa: Lean into the unexpected casting and iconic character moments.\r\n* Character Dynamics: Highlight the chemistry\
+  \ and interactions between Arnold Schwarzenegger and Alan Ritchson.\r\n* Holiday Entertainment: Position the film as a fun,\
+  \ action-packed Christmas watch.\r\nCaption Requirements\r\n* Include #TheManwiththeBag #PrimeVideoPartner on all posts.\r\
+  \n* Mention that The Man with the Bag is now streaming on Prime Video.\r\n* Captioning is open as long as it remains relevant\
+  \ to the content and follows the playful tone of the campaign.\r\nSuggested Hooks & Captions\r\n* The most wonderful heist\
+  \ of the year.\r\n* Naughty, meet Nice.\r\n* ’Twas the heist before Christmas.\r\n* Arnold Schwarzenegger is Santa Claus\
+  \ in The Man with the Bag.\r\n* Arnold Schwarzenegger and Alan Ritchson star in The Man with the Bag.\r\nExample Caption:\r\
+  \nThe most wonderful heist of the year. Arnold Schwarzenegger and Alan Ritchson star in The Man with the Bag. Now streaming\
+  \ on Prime Video. #TheManwiththeBag #PrimeVideoPartner\r\nContent Guidelines\r\n* Only use approved footage and artwork\
+  \ from the supplied content folder, including thumbnails.\r\n* Ensure all posts contain the required hashtags and streaming\
+  \ CTA.\r\n* Keep content entertaining, relevant, and aligned with the film’s playful holiday tone."
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags:
+  - '#PrimeVideoPartner'
+  - '#TheManwiththeBag'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 The Man with the Bag on stream: {title}'
+added_by: finder
