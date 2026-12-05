@@ -1,29 +1,10 @@
-posting clip 134 ($2,500 SkiiMaskTimmy Streamer Campaign)
-  posted https://www.instagram.com/reel/DgjKCmNh6GG/
-  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1796436110.png
-  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/DgjKCmNh6GG/
-    reason: Locator.click: Timeout 30000ms exceeded.
-Call log:
-  - waiting for get_by_role("button", name="Submit clip", exact=True).first
-    - locator resolved to <button disabled type="button" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium tracking-display outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none text-white h-[var(--cr-height-control-lg)] flex-none px-[var(--cr-space-14)] text-[14px] leading-none tracking-display transition-transform duration-150 hover:scale-[1.02] hover:opacity-100 active:scale-[0.98] active:opacity-100">Submit clip</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not enabled
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not enabled
-    - retrying click action
-      - waiting 100ms
-    56 × waiting for element to be visible, enabled and stable
-       - element is not enabled
-     - retrying click action
-       - waiting 500ms
-
+posting clip 142 (YourRAGE $7,500 Pool Campaign)
+  posted https://www.instagram.com/reel/DgjQXP3gbbo/
+  submitted to campaign
   stock plan: Freecash Christmas Road Trip – Clip the : 0 ready / target 25 (10 day(s) of posting left in the plan) -> make 25
   stock plan: Nogla $5,000 Clipping Campaign: 31 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
   stock plan: $2,500 SkiiMaskTimmy Streamer Campaign: 30 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
-  stock plan: YourRAGE $7,500 Pool Campaign: 30 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
+  stock plan: YourRAGE $7,500 Pool Campaign: 29 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
 
 == Freecash Christmas Road Trip – Clip the Chaos 🎅🚐 ==
 ERROR: [youtube] m-MKAXaWHCI: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
@@ -52,24 +33,4 @@ ERROR: [youtube] FZ-5r0WKXHs: Sign in to confirm you’re not a bot. This helps 
 
 == YourRAGE $7,500 Pool Campaign ==
   enough clips stored for its remaining slots
-next post allowed in 49 min (91 clip(s) waiting)
-
-ALERTS:
-  submit failed for https://www.instagram.com/reel/DgjKCmNh6GG/: Locator.click: Timeout 30000ms exceeded.
-Call log:
-  - waiting for get_by_role("button", name="Submit clip", exact=True).first
-    - locator resolved to <button disabled type="button" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium tracking-display outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none text-white h-[var(--cr-height-control-lg)] flex-none px-[var(--cr-space-14)] text-[14px] leading-none tracking-display transition-transform duration-150 hover:scale-[1.02] hover:opacity-100 active:scale-[0.98] active:opacity-100">Submit clip</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not enabled
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not enabled
-    - retrying click action
-      - waiting 100ms
-    56 × waiting for element to be visible, enabled and stable
-       - element is not enabled
-     - retrying click action
-       - waiting 500ms
-
+daily post limit reached (10 today; resets at midnight India time)
