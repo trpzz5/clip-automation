@@ -66,4 +66,4 @@ cloud:
   stock_days: 10                # each campaign keeps clips for its share of posts until its deadline, max 10 days ahead
 
 # One-time: stored clips made before this moment were picked the old way and get replaced by smart picks.
-replace_stock_before: "2026-12-06T08:32:48Z"  # clips made before this use the old style and are replaced
+replace_stock_before: "2026-12-06T09:20:00Z"  # clips made before this use the old style and are replaced
