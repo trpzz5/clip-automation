@@ -1,0 +1,74 @@
+# Added automatically after you approved it on 2026-12-06. Review anytime.
+name: $7,500 Emiru Clipping Campaign
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/71fd4b6c-f7d6-457f-a18d-843e3f8cc620
+active: false
+games: []
+rules_text: "\nCaption must include #fortnitecreative, #uefn\n$7,500 Emiru Clipping Campaign — Reach Campaign\nReach\nCampaigns\n\
+  /\n$7,500 Emiru Clipping Campaign\nBack to Reach\nLive\nA Reach Campaign · Powered by Emiru\n$7,500 Emiru Clipping Campaign\n\
+  Min Views (MVR)\n10,000\nPlatforms\nAudience\nEnglish Speaking\nCreator\nEmiru\nJoin Campaign\nJoin Discord\nCampaign Budget\n\
+  Refresh\n$\n—\n/\n$\n—\n—\n%\n—\nSubmissions\n—\nApproved\n—\nTotal Views\n—\nPaid Out\nEarnings\nPer-platform payout rates\n\
+  TikTok\n$2\n/1K views\n$20\n Min\n$500\n Max\nInstagram\n$2\n/1K views\n$20\n Min\n$500\n Max\nYouTube\n$2\n/1K views\n\
+  $20\n Min\n$500\n Max\nX\n$2\n/1K views\n$20\n Min\n$500\n Max\nGuidelines\nRequirements\nResources\nHow To Earn\nGet paid\n\
+  Account creation\nTargeting USA\nRules\nFinal rules\nRequirements\nBefore you post your first clip, review these requirements.\
+  \ Videos that don't meet every requirement won't be approved for payout.\nContent must be sourced from Emiru or ExtraEmily's\
+  \ streams on November 29th. Footage from both streams is linked under \"Resources\".\nSubmitted videos must feature Emiru\
+  \ or ExtraEmily as the primary focus of the video.\nAccounts' usual audience must not be in a vastly different niche. For\
+  \ example, posting Emiru or ExtraEmily clips on an unrelated account (e.g. a bird-watching profile) may result in your video\
+  \ being rejected.\nVideos can only be posted on \nTikTok\n, \nInstagram Reels\n, \nYouTube Shorts\n, and \nX\n.\nAudience\
+  \ must be at least \n50% native English-speaking countries\n (USA, CA, AU, UK, NZ).\nYour caption/text overlay must mention\
+  \ at least one of the creators' names: Emiru or ExtraEmily.\nYour captions must use the hashtag: #fortnitecreative #uefn\n\
+  Payouts start once your video hits the Minimum View Requirement [10,000] views and is approved.\nVideos cannot portray Emiru,\
+  \ ExtraEmily, or any associated brands, platforms, or organisations in a negative light.\nViews and engagement cannot be\
+  \ manipulated in any way. (Botting, reposts, collab posts, etc.)\nNo non-English captions or text.\nAI-generated videos\
+  \ are not allowed.\nLogos of any kind are not allowed.\nVideos cannot \"hate farm\". Any videos creating a negative false\
+  \ narrative are subject to rejection and in some cases a ban.\nResources\nEmiru (5:34:02 - 7:39:02)\nExtraEmily (4:11:11\
+  \ - 6:18:36)\nGet paid\nAll payouts run through Whop's Content Rewards. Here's the flow from posting to cash-out.\nOpen\
+  \ The Content Rewards App\nYou'll find it inside the Whop Community. This is where you submit your clip links and track\
+  \ approval status.\nVerify Your Whop Account\nBefore you can be paid, you need to verify your account by connecting your\
+  \ socials. Go to Whop → Settings → Connected Accounts.\nSubmit Your Video Links\nOnce verified, head back to Content Rewards\
+  \ and paste the link to every Emiru clip you've posted. Submit within \n30 minutes\n of posting.\nHit MVR And Get Approved\n\
+  Once your video crosses the Minimum View Requirement and an approver signs off, your payout queues up automatically.\nQuestions?\
+  \ Open a support ticket in the Reach Discord. For Whop-specific issues such as payouts or account verification, contact\
+  \ Whop support.\nAccount creation\nIf you don't already have a relevant clipping page with 100+ followers, we strongly recommend\
+  \ setting up a dedicated Emiru clipping account.\nIf you have a pre-existing account in a relevant niche, you can skip account\
+  \ creation.\nCreate Fresh Accounts\nMake new accounts on TikTok, Instagram, YouTube, and X.\nPick a Campaign-Related Username\n\
+  Use a name related to Emiru. Examples: \nEmiruClips\n, \nEmiruDaily\n, \nEmiruMoments\n, or \nEmiruReels\n.\nSet a Profile\
+  \ Picture\nUse the campaign thumbnail or official Emiru artwork.\nTargeting USA\nTo help meet the audience requirement:\n\
+  Use English-language captions and on-screen text.\nAvoid country-specific slang from outside the target regions.\nTag US\
+  \ locations only when relevant to the content.\nIf you have access to audience insights, check whether your historical audience\
+  \ is primarily from the USA, UK, CA, AU, or NZ.\nFinal rules\nMeet every quality standard listed in the Requirements article.\n\
+  Submit Emiru clips within 30 minutes of posting.\nRead every section of this page before posting your first clip.\nOne strike\
+  \ and you're out.\n Botting views, AI-generated content, or any attempt to game the system removes you from every Reach\
+  \ campaign permanently.\nReach\n· A campaign hub for top creators\nHome\nDiscord\nWhop"
+sources:
+- https://www.twitch.tv/videos/2944650569
+- https://www.twitch.tv/videos/2944718982
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  - x
+  required_hashtags:
+  - '#fortnitecreative'
+  - '#uefn'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 $7,500 Emiru Clipping Campaign on stream: {title}'
+added_by: finder
