@@ -1,55 +1,41 @@
-daily post limit reached (10 today; resets at midnight India time)
-  stock plan: $8,000 Clixmas x JBL Clipping Campaign: 0 ready / target 15 (10 day(s) of posting left in the plan) -> make 15
-  stock plan: babyysel — Clipping: 0 ready / target 15 (10 day(s) of posting left in the plan) -> make 15
-  stock plan: Boethiah $1,000 Clipping Campaign: 0 ready / target 15 (10 day(s) of posting left in the plan) -> make 15
-  stock plan: Freecash Christmas Road Trip – Clip the : 0 ready / target 15 (10 day(s) of posting left in the plan) -> make 15
-  stock plan: Nogla $5,000 Clipping Campaign: 27 ready / target 15 (10 day(s) of posting left in the plan) -> make 0
-  stock plan: $2,500 SkiiMaskTimmy Streamer Campaign: 27 ready / target 15 (10 day(s) of posting left in the plan) -> make 0
-  stock plan: YourRAGE $7,500 Pool Campaign: 26 ready / target 15 (10 day(s) of posting left in the plan) -> make 0
+
+replacing 80 stored clip(s) made in an older style with 'standout' reels
+  stock plan: $8,000 Clixmas x JBL Clipping Campaign: 0 ready / target 25 (10 day(s) of posting left in the plan) -> make 25
+  stock plan: Nogla $5,000 Clipping Campaign: 0 ready / target 25 (10 day(s) of posting left in the plan) -> make 25
+  stock plan: $2,500 SkiiMaskTimmy Streamer Campaign: 0 ready / target 25 (10 day(s) of posting left in the plan) -> make 25
+  stock plan: YourRAGE $7,500 Pool Campaign: 0 ready / target 25 (10 day(s) of posting left in the plan) -> make 25
 
 == $8,000 Clixmas x JBL Clipping Campaign ==
+  [highlights] scanning audio 0-48881s of v2949876699…
+  [highlights] picked 8 loudest moment(s)
+  clip '🎄  (GOLD SKIN DROPS) FORTNITE LIVE EVENT & NEW INFINITE SEAS' 36261-36292s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-06 09:25:13.393001051 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+    style: facecam not found (classic layout), cold open yes, captions yes
+    -> ready
+  clip '🎄  (GOLD SKIN DROPS) FORTNITE LIVE EVENT & NEW INFINITE SEAS' 1071-1102s
+    style: facecam not found (classic layout), cold open yes, captions yes
+    -> ready
+  clip '🎄  (GOLD SKIN DROPS) FORTNITE LIVE EVENT & NEW INFINITE SEAS' 37723-37754s
+    style: facecam not found (classic layout), cold open yes, captions yes
+    -> ready
+  clip '🎄  (GOLD SKIN DROPS) FORTNITE LIVE EVENT & NEW INFINITE SEAS' 37674-37705s
+    style: facecam not found (classic layout), cold open yes, captions yes
+    -> ready
+  clip '🎄  (GOLD SKIN DROPS) FORTNITE LIVE EVENT & NEW INFINITE SEAS' 37199-37230s
+    style: facecam not found (classic layout), cold open yes, captions yes
+    -> ready
+  clip '🎄  (GOLD SKIN DROPS) FORTNITE LIVE EVENT & NEW INFINITE SEAS' 36481-36512s
+    style: facecam not found (classic layout), cold open yes, captions yes
+    -> ready
+  clip '🎄  (GOLD SKIN DROPS) FORTNITE LIVE EVENT & NEW INFINITE SEAS' 16770-16801s
+    style: facecam not found (classic layout), cold open yes, captions yes
+    -> ready
+  clip '🎄  (GOLD SKIN DROPS) FORTNITE LIVE EVENT & NEW INFINITE SEAS' 39539-39570s
+    style: facecam not found (classic layout), cold open yes, captions yes
+    -> ready
+  [highlights] scanning audio 0-17303s of v2949268813…
+  [highlights] picked 8 loudest moment(s)
 
-== babyysel — Clipping ==
-
-== Boethiah $1,000 Clipping Campaign ==
-ERROR: [youtube] WwCQG_jvBe8: Sign in to confirm you're human. This helps protect our community from bots. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-  video info failed https://www.youtube.com/watch?v=WwCQG_jvBe8: ERROR: [youtube] WwCQG_jvBe8: Sign in to confirm you're human. This helps protect our community from bots. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-ERROR: [youtube] mmICWSD4GiY: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-  video info failed https://www.youtube.com/watch?v=mmICWSD4GiY: ERROR: [youtube] mmICWSD4GiY: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-ERROR: [youtube] QN3U2pk3ylY: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-  video info failed https://www.youtube.com/watch?v=QN3U2pk3ylY: ERROR: [youtube] QN3U2pk3ylY: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-ERROR: [youtube] BF81zUbuZro: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-  video info failed https://www.youtube.com/watch?v=BF81zUbuZro: ERROR: [youtube] BF81zUbuZro: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-ERROR: [youtube] J46zeMQj_mM: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-  video info failed https://www.youtube.com/watch?v=J46zeMQj_mM: ERROR: [youtube] J46zeMQj_mM: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-ERROR: [youtube] 6rOcDGXlCiM: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-  video info failed https://www.youtube.com/watch?v=6rOcDGXlCiM: ERROR: [youtube] 6rOcDGXlCiM: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-
-== Freecash Christmas Road Trip – Clip the Chaos 🎅🚐 ==
-ERROR: [youtube] QzBhVVcffEc: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-  video info failed https://www.youtube.com/watch?v=QzBhVVcffEc: ERROR: [youtube] QzBhVVcffEc: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-ERROR: [youtube] gQamzNuy9sE: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-  video info failed https://www.youtube.com/watch?v=gQamzNuy9sE: ERROR: [youtube] gQamzNuy9sE: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-ERROR: [youtube] 8toDBVbUWOs: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-  video info failed https://www.youtube.com/watch?v=8toDBVbUWOs: ERROR: [youtube] 8toDBVbUWOs: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-ERROR: [youtube] m-MKAXaWHCI: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-  video info failed https://www.youtube.com/watch?v=m-MKAXaWHCI: ERROR: [youtube] m-MKAXaWHCI: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-ERROR: [youtube] sYV0Puap_r4: Sign in to confirm your age. This video may be inappropriate for some users. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-  video info failed https://www.youtube.com/watch?v=sYV0Puap_r4: ERROR: [youtube] sYV0Puap_r4: Sign in to confirm your age. This video may be inappropriate for some users. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-ERROR: [youtube] q0qakeRWNmo: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-  video info failed https://www.youtube.com/watch?v=q0qakeRWNmo: ERROR: [youtube] q0qakeRWNmo: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-ERROR: [youtube] FZ-5r0WKXHs: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-  source failed https://www.youtube.com/watch?v=FZ-5r0WKXHs&t=1519s: ERROR: [youtube] FZ-5r0WKXHs: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
-
-== Arkheron - Early Access Live ==
-  skipped: campaign ended 2026-12-02
-
-== Nogla $5,000 Clipping Campaign ==
-  enough clips stored for its remaining slots
-
-== $2,500 SkiiMaskTimmy Streamer Campaign ==
-  enough clips stored for its remaining slots
-
-== YourRAGE $7,500 Pool Campaign ==
-  enough clips stored for its remaining slots
-daily post limit reached (10 today; resets at midnight India time)
+made 8 new clip(s) this run (limit reached); the rest continue next run
+outside the posting hours (18:00-8:00 India time, US daytime); clips wait
