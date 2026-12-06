@@ -1,0 +1,58 @@
+# Added automatically after you approved it on 2026-12-06. Review anytime.
+name: Life Origins [STEAM]
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/c7b0737d-2062-473f-ace3-00d7f2d52aca
+active: false
+games: []
+rules_text: "\nPost from a gaming showcase account (Steam, horror or co-op games). Don't have one? Make a new one.\nVideos\
+  \ posted from a Roblox account get rejected.\nMake the video about Life Origins only.\nPresent the game as coming soon to\
+  \ Steam. Don't give a release date.\nTalking videos must say \"Wishlist Life Origins on Steam\" near the end.\nClip videos\
+  \ must show the game name on screen.\nEnglish only, with at least 30% Tier 1 audience.\nKeep at least a 1% engagement rate.\n\
+  No rants and no sloppy videos.\nCreator requirements\nGaming showcase creators (Steam, horror or co-op games)\nEnglish speaking,\
+  \ mostly Tier 1 audience\nFormats to follow\nNot sure what to post? Make one like these.\nPicked by BloxClips\nWatch all\
+  \ 3\n\uFEFFBLOXCLIPS CAMPAIGN\r\nLife Origins Clipping Guide\r\nMake short videos about Life Origins, an upcoming co-op\
+  \ dinosaur game on Steam, and get viewers to wishlist it.\r\nCPM\r\n$1.50\r\n\tMAX PER VIDEO\r\n$250\r\n\tBUDGET\r\n$3,000\r\
+  \n▶️Example: Example videos (Check these before continuing)\r\n\U0001F3ACFootage: Life Origins footage\r\n\U0001F3AEGame:\
+  \ Life Origins on Steam (send viewers here to wishlist)\r\n\tCampaign goal\r\nGet viewers to wishlist Life Origins on Steam\
+  \ and get them interested in the game. It's a co-op game where you and your friends sneak into dinosaur worlds, steal DNA\
+  \ from living dinosaurs, grab loot and try to get everyone out through the anomaly before something bigger finds you. \r\
+  \nThe game isn't out yet, so all CTAs must say game name or wishlist on steam\r\nYou're free to make the video in your own\
+  \ style. Just keep it dedicated to Life Origins: no rants, no unrelated hooks and no weird content.\r\nRequirements\r\n\
+  * Post from a gaming showcase account (Steam, horror or co-op games). Don't have one? Make a new one. \r\n* The video is\
+  \ about Life Origins only.\r\n* Present the game as coming soon to Steam. Don't say it's out already and don't give a release\
+  \ date.\r\n* Talking videos (voiceover, text-to-speech or you on camera): say \"Wishlist Life Origins on Steam\" near the\
+  \ end.\r\n* Clip videos (on-screen text hook over a gameplay moment): the game name must be shown on screen. See the examples.\r\
+  \n* No rants and no sloppy videos.\r\n* Keep at least a 1% engagement rate.\r\n* Posting the same video on TikTok, Shorts\
+  \ and Reels is encouraged.\r\n* English only content and 30% T1 required\r\nYour video will be rejected if\r\n* It's posted\
+  \ from a Roblox account.\r\n* It's poorly presented, misleading or off-topic.\r\n* It's a rant or engagement farming instead\
+  \ of a real video about the game, like the same trend rant everyone else is posting.\r\n* It’s AI slop\r\n* It makes up\
+  \ features, rewards or a release date that aren't real.\r\n* It's a talking video and the \"Wishlist Life Origins on Steam\"\
+  \ CTA is missing.\r\n* It's unrelated to the game, it isn't converting into Steam wishlists, or it has low engagement.\r\
+  \n* It's a paid promo or collab.\r\n* Views or engagement are bought, botted or boosted. Botters are banned for good.\r\n\
+  Discord: discord.gg/SGf2ADYjb8"
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags: []
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 Life Origins [STEAM] on stream: {title}'
+added_by: finder
