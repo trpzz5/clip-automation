@@ -1,6 +1,13 @@
+
+== campaign status on Content Rewards ==
+  Arkheron - Early Access Live: unknown (treated as live) - submit button unavailable, reason not shown
+  Freecash Christmas Road Trip – Clip the Chaos: live
+  Nogla $5,000 Clipping Campaign: live
+  $2,500 SkiiMaskTimmy Streamer Campaign: PAUSED - Out of budget since Dec 1
+  YourRAGE $7,500 Pool Campaign: live
 outside the posting hours (21:00-9:00 India time, US daytime); clips wait
-  stock plan: Nogla $5,000 Clipping Campaign: 16 ready / target 50 (10 day(s) of posting left in the plan) -> make 34
-  stock plan: YourRAGE $7,500 Pool Campaign: 16 ready / target 50 (10 day(s) of posting left in the plan) -> make 34
+  stock plan: Nogla $5,000 Clipping Campaign: 20 ready / target 50 (10 day(s) of posting left in the plan) -> make 30
+  stock plan: YourRAGE $7,500 Pool Campaign: 20 ready / target 50 (10 day(s) of posting left in the plan) -> make 30
 
 == Arkheron - Early Access Live ==
   skipped: campaign ended 2026-12-02
@@ -9,38 +16,39 @@ outside the posting hours (21:00-9:00 India time, US daytime); clips wait
   skipped: YouTube-only sources and YouTube blocks the cloud without a YT_COOKIES secret
 
 == $2,500 SkiiMaskTimmy Streamer Campaign ==
-  skipped: paused on Content Rewards (· Paused)
+  skipped: paused on Content Rewards (Out of budget since Dec 1)
 
 == Nogla $5,000 Clipping Campaign ==
-  [highlights] picked 23 loudest moment(s)
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 3431-3462s
+  [highlights] picked 19 loudest moment(s)
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7036-7067s
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[0;93m2026-12-06 13:35:46.474956780 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-06 14:32:04.363905823 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
     style: layout zoom (no facecam found), cold open yes, captions yes
     -> ready
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 6830-6861s
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 3246-3277s
     style: layout cam (facecam on top), cold open yes, captions yes
     -> ready
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 3486-3517s
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7705-7736s
     style: layout cam (facecam on top), cold open yes, captions yes
     -> ready
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 3541-3572s
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7877-7908s
     style: layout cam (facecam on top), cold open yes, captions yes
     -> ready
   stocked 4 new clip(s)
 
 == YourRAGE $7,500 Pool Campaign ==
-  [highlights] picked 5 loudest moment(s)
-  clip 'Claiming MASSIVE FREE REWARDS! | Marvel Rivals 2nd Anniversa' 5423-5454s
+  [highlights] picked 1 loudest moment(s)
+  clip 'Claiming MASSIVE FREE REWARDS! | Marvel Rivals 2nd Anniversa' 2966-2997s
     style: layout cam (facecam on top), cold open yes, captions yes
     -> ready
-  clip 'Claiming MASSIVE FREE REWARDS! | Marvel Rivals 2nd Anniversa' 6192-6223s
+  [highlights] picked 8 loudest moment(s)
+  clip 'IM LATE BACK +TWITTER IS MESSY TODAY+ON MAJOR REACTS TODAY +' 23299-23330s
     style: layout cam (facecam on top), cold open yes, captions yes
     -> ready
-  clip 'Claiming MASSIVE FREE REWARDS! | Marvel Rivals 2nd Anniversa' 5652-5683s
+  clip 'IM LATE BACK +TWITTER IS MESSY TODAY+ON MAJOR REACTS TODAY +' 20207-20238s
     style: layout cam (facecam on top), cold open yes, captions yes
     -> ready
-  clip 'Claiming MASSIVE FREE REWARDS! | Marvel Rivals 2nd Anniversa' 1488-1519s
+  clip 'IM LATE BACK +TWITTER IS MESSY TODAY+ON MAJOR REACTS TODAY +' 27217-27248s
     style: layout cam (facecam on top), cold open yes, captions yes
     -> ready
   stocked 4 new clip(s)
