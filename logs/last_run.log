@@ -1,46 +1,37 @@
-
-replacing 8 stored clip(s) made in an older style with 'standout-v2' reels
-
-== campaign status on Content Rewards ==
-  Arkheron - Early Access Live: unknown (treated as live) - submit button unavailable, reason not shown
-  Freecash Christmas Road Trip – Clip the Chaos: live
-  Nogla $5,000 Clipping Campaign: live
-  $2,500 SkiiMaskTimmy Streamer Campaign: PAUSED - · Paused
-  YourRAGE $7,500 Pool Campaign: live
-
-mode is dry_run: nothing posted. Review output/ then set mode: auto in config.yaml.
-  stock plan: Nogla $5,000 Clipping Campaign: 0 ready / target 50 (10 day(s) of posting left in the plan) -> make 50
+outside the posting hours (21:00-9:00 India time, US daytime); clips wait
+  stock plan: Nogla $5,000 Clipping Campaign: 8 ready / target 50 (10 day(s) of posting left in the plan) -> make 42
   stock plan: YourRAGE $7,500 Pool Campaign: 0 ready / target 50 (10 day(s) of posting left in the plan) -> make 50
 
-== Nogla $5,000 Clipping Campaign ==
-  [highlights] picked 9 loudest moment(s)
-  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 8506-8537s
+== YourRAGE $7,500 Pool Campaign ==
+  [highlights] picked 8 loudest moment(s)
+  clip 'DDG CASE  🔥YRG AWARD SHOW🔥 GTA STORY MODE (Every 5 gifted = ' 14936-14967s
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-    style: layout zoom (no facecam found), cold open yes, captions yes
-    -> ready
-  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 7853-7884s
-    style: layout zoom (no facecam found), cold open yes, captions yes
-    -> ready
-  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 3708-3739s
+[0;93m2026-12-06 11:06:38.196652118 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
     style: layout cam (facecam on top), cold open yes, captions yes
     -> ready
-  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 2705-2736s
+  clip 'DDG CASE  🔥YRG AWARD SHOW🔥 GTA STORY MODE (Every 5 gifted = ' 8835-8866s
     style: layout cam (facecam on top), cold open yes, captions yes
     -> ready
-  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 5075-5106s
+  clip 'DDG CASE  🔥YRG AWARD SHOW🔥 GTA STORY MODE (Every 5 gifted = ' 10463-10494s
     style: layout cam (facecam on top), cold open yes, captions yes
     -> ready
-  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 7083-7114s
+  clip 'DDG CASE  🔥YRG AWARD SHOW🔥 GTA STORY MODE (Every 5 gifted = ' 19854-19885s
+    style: layout cam (facecam on top), cold open yes, captions yes
+    -> ready
+  clip 'DDG CASE  🔥YRG AWARD SHOW🔥 GTA STORY MODE (Every 5 gifted = ' 9924-9955s
+    style: layout cam (facecam on top), cold open yes, captions yes
+    -> ready
+  clip 'DDG CASE  🔥YRG AWARD SHOW🔥 GTA STORY MODE (Every 5 gifted = ' 8458-8489s
     style: layout zoom (no facecam found), cold open yes, captions yes
     -> ready
-  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 6724-6755s
-    style: layout zoom (no facecam found), cold open yes, captions yes
-    -> ready
-  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 5174-5205s
+  clip 'DDG CASE  🔥YRG AWARD SHOW🔥 GTA STORY MODE (Every 5 gifted = ' 18593-18624s
     style: layout cam (facecam on top), cold open yes, captions yes
     -> ready
+  clip 'DDG CASE  🔥YRG AWARD SHOW🔥 GTA STORY MODE (Every 5 gifted = ' 22015-22046s
+    style: layout cam (facecam on top), cold open yes, captions yes
+    -> ready
+  [highlights] scanning audio 0-18468s of v2946767020…
+  [highlights] picked 8 loudest moment(s)
 
 made 8 new clip(s) this run (limit reached); the rest continue next run
-
-mode is dry_run: nothing posted. Review output/ then set mode: auto in config.yaml.
-daily report posted
+outside the posting hours (21:00-9:00 India time, US daytime); clips wait
