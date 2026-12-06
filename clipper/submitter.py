@@ -148,8 +148,11 @@ def campaign_states(urls: list[str], storage_state: str) -> dict[str, dict]:
                 if btn.count() and btn.first.is_enabled():
                     out[url] = {"live": True, "note": ""}
                     continue
-                m = _NOT_LIVE.search(page.inner_text("body"))
-                out[url] = {"live": False, "note": m.group(0).strip()[:160]} if m else \
+                body = page.inner_text("body")
+                # The most useful sentence first ("Out of budget since Dec 2.") over a bare "Paused" badge.
+                m = (re.search(r"[^.\n]*\b(out of budget|ended on|no longer accepting)\b[^.\n]*", body, re.I)
+                     or _NOT_LIVE.search(body))
+                out[url] = {"live": False, "note": m.group(0).strip(" ·")[:160]} if m else \
                     {"live": None, "note": "submit button unavailable, reason not shown"}
             except Exception as e:
                 out[url] = {"live": None, "note": f"check failed: {str(e)[:100]}"}

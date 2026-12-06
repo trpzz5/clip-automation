@@ -898,7 +898,7 @@ def daily_report(cfg, db: DB) -> None:
     vrows = db.con.execute("SELECT campaign, count(*), sum(views), max(views), sum(views IS NOT NULL) FROM clips "
                            "WHERE status='posted' GROUP BY campaign").fetchall()
     if not any(v[4] for v in vrows):
-        lines.append("- view counts not available from Instagram yet")
+        lines.append("- no view counts yet (read from Content Rewards 4x a day)")
     for camp, n, total, best, known in vrows:
         if known:
             lines.append(f"- {camp}: {total or 0:,} views over {n} reels (best reel {best or 0:,})")
