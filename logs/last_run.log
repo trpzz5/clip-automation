@@ -1,35 +1,6 @@
-  stock plan: Nogla $5,000 Clipping Campaign: 0 ready / target 34 (10 day(s) of posting left in the plan) -> make 34
-  stock plan: $2,500 SkiiMaskTimmy Streamer Campaign: 0 ready / target 34 (10 day(s) of posting left in the plan) -> make 34
-  stock plan: YourRAGE $7,500 Pool Campaign: 0 ready / target 34 (10 day(s) of posting left in the plan) -> make 34
-
-== Nogla $5,000 Clipping Campaign ==
-  [highlights] picked 9 loudest moment(s)
-  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 8506-8537s
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[0;93m2026-12-06 10:12:20.581943681 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-    style: facecam not found (classic layout), cold open yes, captions yes
-    -> ready
-  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 7853-7884s
-    style: facecam not found (classic layout), cold open yes, captions yes
-    -> ready
-  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 3708-3739s
-    style: facecam on top, cold open yes, captions yes
-    -> ready
-  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 2705-2736s
-    style: facecam on top, cold open yes, captions yes
-    -> ready
-  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 5075-5106s
-    style: facecam on top, cold open yes, captions yes
-    -> ready
-  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 7083-7114s
-    style: facecam not found (classic layout), cold open yes, captions yes
-    -> ready
-  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 6724-6755s
-    style: facecam not found (classic layout), cold open yes, captions yes
-    -> ready
-  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 5174-5205s
-    style: facecam on top, cold open yes, captions yes
-    -> ready
-
-made 8 new clip(s) this run (limit reached); the rest continue next run
-outside the posting hours (18:00-8:00 India time, US daytime); clips wait
+instagram: {'user_id': '17841458855107323', 'username': 'noirplayxd'}
+  [views] 10 recent posts listed, views read for 0
+  [views] Instagram refused the view counts, first error: views: GET https://graph.facebook.com/v23.0/18027882863947837/insights -> 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"A77aj4erPj8_ptx4vOi
+view counts from Instagram: {}
+content rewards session file: True
+content rewards: signed in OK
