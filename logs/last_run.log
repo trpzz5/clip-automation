@@ -1,6 +1,6 @@
 daily post limit reached (10 today; resets at midnight India time)
-  stock plan: Nogla $5,000 Clipping Campaign: 28 ready / target 50 (10 day(s) of posting left in the plan) -> make 22
-  stock plan: YourRAGE $7,500 Pool Campaign: 28 ready / target 50 (10 day(s) of posting left in the plan) -> make 22
+  stock plan: Nogla $5,000 Clipping Campaign: 35 ready / target 50 (10 day(s) of posting left in the plan) -> make 15
+  stock plan: YourRAGE $7,500 Pool Campaign: 29 ready / target 50 (10 day(s) of posting left in the plan) -> make 21
 
 == Arkheron - Early Access Live ==
   skipped: campaign ended 2026-12-02
@@ -11,40 +11,42 @@ daily post limit reached (10 today; resets at midnight India time)
 == $2,500 SkiiMaskTimmy Streamer Campaign ==
   skipped: paused on Content Rewards (Out of budget since Dec 1)
 
+== YourRAGE $7,500 Pool Campaign ==
+
 == Nogla $5,000 Clipping Campaign ==
-  [highlights] picked 11 loudest moment(s)
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 2182-2213s
+  [highlights] picked 4 loudest moment(s)
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 2232-2263s
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[0;93m2026-12-06 16:21:01.747490355 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-06 17:16:48.659960551 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
     style: layout cam (facecam on top), cold open yes, captions yes
     -> ready
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7832-7863s
-    style: layout cam (facecam on top), cold open yes, captions yes
-    -> ready
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7942-7973s
-    style: layout cam (facecam on top), cold open yes, captions yes
-    -> ready
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 3201-3232s
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7642-7673s
     style: layout zoom (no facecam found), cold open yes, captions yes
+    -> ready
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 4367-4398s
+    style: layout cam (facecam on top), cold open yes, captions yes
+    -> ready
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 4541-4572s
+    style: layout cam (facecam on top), cold open yes, captions yes
     -> ready
   stocked 4 new clip(s)
 
-== YourRAGE $7,500 Pool Campaign ==
-  [highlights] picked 1 loudest moment(s)
-  clip 'IM LATE BACK +TWITTER IS MESSY TODAY+ON MAJOR REACTS TODAY +' 11138-11169s
-    style: layout zoom (no facecam found), cold open yes, captions yes
-    -> ready
+== YourRAGE $7,500 Pool Campaign (leftover budget) ==
 
 == Nogla $5,000 Clipping Campaign (leftover budget) ==
-  [highlights] picked 7 loudest moment(s)
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 3587-3618s
-    style: layout cam (facecam on top), cold open yes, captions yes
+  [highlights] scanning audio 919-8349s of v2932512087…
+  [highlights] picked 30 loudest moment(s)
+  clip '⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & then miami ' 7845-7876s
+    style: layout zoom (no facecam found), cold open yes, captions yes
     -> ready
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 3382-3413s
-    style: layout cam (facecam on top), cold open yes, captions yes
+  clip '⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & then miami ' 7021-7052s
+    style: layout zoom (no facecam found), cold open yes, captions yes
     -> ready
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7497-7528s
-    style: layout cam (facecam on top), cold open yes, captions yes
+  clip '⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & then miami ' 5113-5144s
+    style: layout zoom (no facecam found), cold open yes, captions yes
+    -> ready
+  clip '⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & then miami ' 5329-5360s
+    style: layout zoom (no facecam found), cold open yes, captions yes
     -> ready
 
 made 8 new clip(s) this run (limit reached); the rest continue next run
