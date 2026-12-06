@@ -1,7 +1,73 @@
-instagram: {'user_id': '17841458855107323', 'username': 'noirplayxd'}
-  [views] 10 recent posts listed, views read for 0
-  [views] Instagram refused the view counts, first error: views: GET https://graph.facebook.com/v23.0/18027882863947837/insights -> 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"ACabuip2LqkfZLoDsp-
-view counts from Instagram: {}
-content rewards session file: True
-content rewards: signed in OK
-content rewards view counts: 37 reels, 2,833 views in total
+outside the posting hours (21:00-9:00 India time, US daytime); clips wait
+  stock plan: Nogla $5,000 Clipping Campaign: 8 ready / target 50 (10 day(s) of posting left in the plan) -> make 42
+  stock plan: YourRAGE $7,500 Pool Campaign: 8 ready / target 50 (10 day(s) of posting left in the plan) -> make 42
+
+== Arkheron - Early Access Live ==
+  skipped: campaign ended 2026-12-02
+
+== Freecash Christmas Road Trip – Clip the Chaos 🎅🚐 ==
+  skipped: YouTube-only sources and YouTube blocks the cloud without a YT_COOKIES secret
+
+== $2,500 SkiiMaskTimmy Streamer Campaign ==
+  skipped: paused on Content Rewards (· Paused)
+
+== Nogla $5,000 Clipping Campaign ==
+  [highlights] picked 1 loudest moment(s)
+  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 4989-5020s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-06 11:46:11.193749790 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+    style: layout cam (facecam on top), cold open yes, captions yes
+    -> ready
+  [highlights] picked 30 loudest moment(s)
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7334-7365s
+    style: layout zoom (no facecam found), cold open yes, captions yes
+    -> ready
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7091-7122s
+    style: layout cam (facecam on top), cold open yes, captions yes
+    -> ready
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7214-7245s
+    style: layout zoom (no facecam found), cold open yes, captions yes
+    -> ready
+  stocked 4 new clip(s)
+
+== YourRAGE $7,500 Pool Campaign ==
+  [highlights] scanning audio 0-18468s of v2946767020…
+  [highlights] picked 8 loudest moment(s)
+  clip 'MAJOR TWITTER REACTS🔥ELITE YOUTUBE REACTS🔥 GTA 6 STORY MODE ' 11883-11914s
+    style: layout cam (facecam on top), cold open yes, captions yes
+    -> ready
+  clip 'MAJOR TWITTER REACTS🔥ELITE YOUTUBE REACTS🔥 GTA 6 STORY MODE ' 11830-11861s
+    style: layout cam (facecam on top), cold open yes, captions yes
+    -> ready
+  clip 'MAJOR TWITTER REACTS🔥ELITE YOUTUBE REACTS🔥 GTA 6 STORY MODE ' 13866-13897s
+    style: layout cam (facecam on top), cold open yes, captions yes
+    -> ready
+  clip 'MAJOR TWITTER REACTS🔥ELITE YOUTUBE REACTS🔥 GTA 6 STORY MODE ' 4120-4151s
+    style: layout zoom (no facecam found), cold open yes, captions yes
+    -> ready
+  stocked 4 new clip(s)
+outside the posting hours (21:00-9:00 India time, US daytime); clips wait
+
+handling a reply that was never processed: issue #9 (Approve)
+  could not handle it: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="Join Campaign").last
+    - locator resolved to <button disabled type="button" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium tracking-display outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none text-white h-[var(--cr-height-control-lg)] flex-none px-[var(--cr-space-14)] text-[14px] leading-none tracking-display transition-transform duration-150 hover:scale-[1.02] hover:opacity-100 active:scale-[0.98] active:opacity-100">Join Campaign</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 100ms
+    56 × waiting for element to be visible, enabled and stable
+       - element is not enabled
+     - retrying click action
+       - waiting 500ms
+
+
+handling a reply that was never processed: issue #8 (Approve)
+
+handling a reply that was never processed: issue #7 (Approve)
