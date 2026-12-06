@@ -161,6 +161,46 @@ def campaign_states(urls: list[str], storage_state: str) -> dict[str, dict]:
     return out
 
 
+_CARD_JS = """els => els.map(a => {
+  const card = a.closest('div.glass') || a.parentElement;
+  const m = ((card && card.innerText) || '').match(/([\\d,]+)\\s+views/);
+  return [a.href, m ? parseInt(m[1].replace(/,/g, ''), 10) : null];
+})"""
+
+
+def submission_views(storage_state: str, max_scrolls: int = 60) -> dict[str, int]:
+    """{reel url: views} from Content Rewards' Submissions page - the view counts campaigns pay on.
+    The list is virtualised (only visible cards exist), so it scrolls and collects as it goes."""
+    out: dict[str, int] = {}
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        ctx = browser.new_context(storage_state=storage_state, viewport={"width": 1280, "height": 900})
+        page = ctx.new_page()
+        page.goto("https://contentrewards.com/c/submissions", wait_until="domcontentloaded")
+        page.wait_for_timeout(6000)
+        if "/login" in page.url:
+            browser.close()
+            raise RuntimeError("Content Rewards session expired")
+        still = 0
+        page.mouse.move(760, 600)          # over the list, so the wheel scrolls it (not the side menu)
+        for _ in range(max_scrolls):
+            before = len(out)
+            for href, views in page.eval_on_selector_all('a[href*="instagram.com/reel/"]', _CARD_JS):
+                if views is not None:
+                    out[href.rstrip("/")] = views
+            still = still + 1 if len(out) == before else 0
+            if still >= 4:
+                break
+            page.mouse.wheel(0, 1500)
+            page.wait_for_timeout(700)
+        try:
+            ctx.storage_state(path=storage_state)
+        except Exception:
+            pass
+        browser.close()
+    return out
+
+
 def check_session(storage_state: str) -> None:
     """Raise unless the saved Content Rewards login still works (cloud self-test)."""
     with sync_playwright() as p:

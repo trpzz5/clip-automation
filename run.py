@@ -601,7 +601,24 @@ def post_ready(cfg, db: DB) -> None:
 def update_views(cfg, db: DB) -> None:
     if cfg.get("poster") == "api":
         token = cloud.instagram_token() if cloud.IS_CLOUD else os.environ.get("IG_TOKEN")
-        counts = igapi.recent_media_views(token) if token else {}
+        try:
+            counts = igapi.recent_media_views(token) if token else {}
+        except Exception as e:
+            print(f"  [views] Instagram insights failed: {e}")
+            counts = {}
+        # Content Rewards' own counts are what campaigns pay on (and need no extra Instagram permission).
+        sf = cloud.rewards_storage_state_path() if cloud.IS_CLOUD else None
+        if sf:
+            try:
+                cr = submitter.submission_views(sf)
+                cloud.save_rewards_storage_state(sf)
+                print(f"  [views] Content Rewards: view counts for {len(cr)} submitted reel(s)")
+                counts.update(cr)
+            except Exception as e:
+                print(f"  [views] Content Rewards view counts failed: {e}")
+            finally:
+                if os.path.exists(sf):
+                    os.remove(sf)
     else:
         user = cfg.get("instagram_username")
         if not user:
@@ -1046,9 +1063,14 @@ def main():
         print("content rewards session file:", bool(sf))
         if sf:
             submitter.check_session(sf)
+            print("content rewards: signed in OK")
+            try:
+                v = submitter.submission_views(sf)
+                print(f"content rewards view counts: {len(v)} reels, {sum(v.values()):,} views in total")
+            except Exception as e:
+                print(f"content rewards view counts failed: {e}")
             cloud.save_rewards_storage_state(sf)
             os.remove(sf)
-            print("content rewards: signed in OK")
     elif cmd == "pc-clip":  # manual fallback: make clips for youtube_only campaigns here, upload them for the cloud: pc-clip [max]
         pc_clip(cfg, int(args[1]) if len(args) > 1 else 8)
     elif cmd == "pc-post":  # post stored cloud clips from this PC: pc-post [count] [gap-minutes]
