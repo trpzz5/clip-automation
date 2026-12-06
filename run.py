@@ -151,7 +151,8 @@ def process_clip(cfg, db, *, label, rules: Rules, info, cues, start, end, game=N
             asset = re.sub(r"[^A-Za-z0-9_.-]", "-", f"{slug(label)}_{info['id']}_{int(start)}.mp4")
             path = "release:" + cloud.store_clip(out, asset)
         db.add(campaign=label, video_url=url, video_title=info.get("title"), start=start, end=end, path=path,
-               caption=caption, status=status, problems="; ".join(problems), min_views=rules.min_views_for_payout)
+               caption=caption, status=status, problems="; ".join(problems), min_views=rules.min_views_for_payout,
+               style=cfg.get("reel_style", "standout"))
         cfg["_made"] += 1
         return status
     except Exception as e:
@@ -657,15 +658,21 @@ def pc_post(cfg, catchup_gap_min: float | None = None, max_posts: int = 1) -> No
 def replace_old_stock(cfg, db: DB) -> None:
     """One-time cleanup: drop stored clips made before `replace_stock_before` (picked the old, evenly spaced way)
     so the smart picker refills the stock with best moments. Safe to run repeatedly."""
-    cutoff = cfg.get("replace_stock_before")
-    if not cutoff:
-        return
-    import datetime as _dt
-    ts = _dt.datetime.fromisoformat(str(cutoff).replace("Z", "+00:00")).timestamp()
-    old = db.con.execute("SELECT id, path FROM clips WHERE status='ready' AND created < ?", (ts,)).fetchall()
+    style = cfg.get("reel_style", "standout")
+    if cfg.get("replace_other_styles", True):
+        # Any stored clip not made in the current reel style is replaced (labelled per clip, so it's exact).
+        old = db.con.execute("SELECT id, path FROM clips WHERE status='ready' AND coalesce(style,'') != ?",
+                             (style,)).fetchall()
+    else:
+        cutoff = cfg.get("replace_stock_before")
+        if not cutoff:
+            return
+        import datetime as _dt
+        ts = _dt.datetime.fromisoformat(str(cutoff).replace("Z", "+00:00")).timestamp()
+        old = db.con.execute("SELECT id, path FROM clips WHERE status='ready' AND created < ?", (ts,)).fetchall()
     if not old:
         return
-    print(f"\nreplacing {len(old)} old-style stored clip(s) with smart-picked ones")
+    print(f"\nreplacing {len(old)} stored clip(s) made in an older style with '{style}' reels")
     for cid, path in old:
         if path.startswith("release:") and cloud.IS_CLOUD:
             cloud.delete_clip(path[8:])

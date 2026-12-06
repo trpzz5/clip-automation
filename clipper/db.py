@@ -17,7 +17,7 @@ class DB:
         """)
         cols = {r[1] for r in self.con.execute("PRAGMA table_info(clips)")}
         for col, typ in (("views", "INTEGER"), ("min_views", "INTEGER"), ("views_checked", "REAL"),
-                         ("submitted", "REAL"), ("submit_error", "TEXT")):
+                         ("submitted", "REAL"), ("submit_error", "TEXT"), ("style", "TEXT")):
             if col not in cols:
                 self.con.execute(f"ALTER TABLE clips ADD COLUMN {col} {typ}")
         self.con.commit()
