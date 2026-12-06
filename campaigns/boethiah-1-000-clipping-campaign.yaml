@@ -1,0 +1,51 @@
+# Added automatically after you approved it on 2026-12-06. Review anytime.
+name: Boethiah $1,000 Clipping Campaign
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/205b530d-27cb-4efb-96c4-9f694283b9b1
+active: true
+games: []
+rules_text: "\nyoutube.com/@Boethiah/videos\nOnly clip Boethiah's BONELAB videos!\nYour account must be branded around Boethiah,\
+  \ including your @, display name, and profile picture.\nYour audience must be at least 50% native to qualify for payout.\
+  \ (USA, CA, AU, UK, NZ.)\nContent requirements\nAdd link in bio\nhttps://www.youtube.com/@Boethiah\nCopy link\n12.6K\nviews\n\
+  \uFEFFRULES & REQUIREMENTS\r\nBefore you post your first clip, review these requirements. Videos that don't meet every requirement\
+  \ won't be approved for payout.\r\nDO\r\n* Content must come only from the @Boethiah channel. Clips from any other source\
+  \ won't be approved.\r\n* Clips must be Bonelabs content only. Footage of any other game from his channel won't be approved.\r\
+  \n* Your account must be branded around Boethiah, including your @, display name, and profile picture.\r\n* Every clip must\
+  \ include #Boethiah.\r\n* Each video pays a $5 minimum and a $50 maximum.\r\n* Submit your video link to Content Rewards\
+  \ immediately after posting.\r\n* Your audience must be at least 50% native to qualify for payout.\r\n* The campaign starts\
+  \ 12/4 and has a total budget of $1,000.\r\nDON'T\r\n* Clips cannot use footage from any channel other than @Boethiah.\r\
+  \n* Clips cannot feature any game other than Bonelabs.\r\n* Accounts that aren't branded around Boethiah will not be approved.\r\
+  \n* Clips without #Boethiah will not be approved.\r\n* Videos with less than 50% native audience will not be paid out.\r\
+  \n* Views and engagement cannot be manipulated in any way, including botting, reposts, or other attempts to game the system.\r\
+  \nMessage Kobin in the Bloxi Studios Clipping Discord for any concerns: https://discord.gg/wYe4eTkbh"
+sources:
+- https://www.youtube.com/@Boethiah
+- https://www.youtube.com/@Boethiah/videos
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  - x
+  required_hashtags:
+  - '#Boethiah'
+  required_mentions:
+  - '@Boethiah'
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 Boethiah $1,000 Clipping Campaign on stream: {title}'
+added_by: finder
