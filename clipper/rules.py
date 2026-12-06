@@ -63,7 +63,8 @@ def parse_with_patterns(text: str, default_min: int, default_max: int) -> Rules:
         if mx:
             r.max_seconds = _seconds(mx.group(1), mx.group(2))
 
-    r.required_hashtags = sorted(set(re.findall(r"#[A-Za-z0-9_]+", text)))
+    # Real hashtags start with a letter: "#39" etc. are leftover web codes (&#39; = apostrophe), not hashtags.
+    r.required_hashtags = sorted(set(re.findall(r"(?<![&\w])#[A-Za-z][A-Za-z0-9_]*", text)))
     r.required_mentions = sorted(set(m.rstrip(".") for m in re.findall(r"(?<![\w.])@[A-Za-z0-9_.]+", text)
                                      if len(m.rstrip(".")) > 1))
     # Only burned-in subtitles count here; "caption" on its own means the post text.

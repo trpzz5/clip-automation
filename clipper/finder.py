@@ -237,7 +237,8 @@ def _doc_text(url: str) -> str:
         if "<html" in raw[:500].lower():
             raw = re.sub(r"<script.*?</script>|<style.*?</style>", " ", raw, flags=re.S | re.I)
             raw = re.sub(r"<[^>]+>", "\n", raw)
-        raw = re.sub(r"\n\s*\n+", "\n", raw)
+        import html
+        raw = html.unescape(re.sub(r"\n\s*\n+", "\n", raw))
         return raw.strip()[:6000]
     except Exception as e:
         return f"(could not read {url}: {e})"
@@ -288,6 +289,9 @@ def approve(root: str, cid: str, storage_state: str) -> dict:
 
     from .rules import parse_with_patterns
     r = parse_with_patterns(all_text, 30, 75)
+    low = all_text.lower()
+    needs_overlay = any(k in low for k in ("overlay", "watermark"))
+    needs_specific = bool(re.search(r"(must|only) be sourced from|from when the stream starts|event stream", low))
     name = c["title"]
     slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40] or cid[:8]
     handle_names = sorted({re.sub(r".*twitch\.tv/([A-Za-z0-9_]+).*", r"\1", l) for l in c["twitch"] + extra_links
@@ -297,7 +301,9 @@ def approve(root: str, cid: str, storage_state: str) -> dict:
         "platform": "Content Rewards",
         "campaign_url": CAMPAIGN.format(cid),
         # Only Twitch sources can be clipped in the cloud (YouTube blocks GitHub's servers).
-        "active": bool(twitch) and "Instagram" in (c["platforms"] or ["Instagram"]),
+        # Stays off if the rules need an overlay/watermark image (it must be added first) — otherwise every clip
+        # would be rejected.
+        "active": bool(twitch) and "Instagram" in (c["platforms"] or ["Instagram"]) and not needs_overlay,
         "games": [],
         "rules_text": all_text[:5000],
         "sources": sources,
@@ -323,4 +329,7 @@ def approve(root: str, cid: str, storage_state: str) -> dict:
         yaml.safe_dump(camp, f, sort_keys=False, allow_unicode=True, width=120)
     return {"path": path, "camp": camp, "joined_before": joined_before, "rules_docs": list(rules_docs),
             "warnings": ([] if twitch else ["No Twitch sources found" + (" (only YouTube, which needs your PC)" if youtube else "")])
-                        + (["Needs an overlay image: check the rules doc"] if "overlay" in all_text.lower() else [])}
+                        + (["Needs an overlay/logo watermark on every clip — kept OFF until it's added (ask Claude)"]
+                           if needs_overlay else [])
+                        + (["Rules limit footage to a specific stream/event — check the sources before turning it on"]
+                           if needs_specific else [])}

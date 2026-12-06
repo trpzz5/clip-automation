@@ -2,7 +2,7 @@
 name: $8,000 Clixmas x JBL Clipping Campaign
 platform: Content Rewards
 campaign_url: https://contentrewards.com/c/campaigns/8919a588-b5d7-41a8-8073-e0eabb1773e8
-active: true
+active: false  # paused 2026-12-06: needs the JBL logo watermark on every clip + only the Clixmas x JBL event stream (not set up yet)
 games: []
 rules_text: "\nCaption must include #Clix\n0\nviews\n$8,000 Clixmas x JBL Clipping Campaign — Reach Campaign\nReach\nCampaigns\n\
   /\n$8,000 Clixmas x JBL Clipping Campaign\nBack to Reach\nLive\nA Reach Campaign · Powered by Clix\n$8,000 Clixmas x JBL\
@@ -56,7 +56,6 @@ rules:
   - youtube
   - x
   required_hashtags:
-  - '#39'
   - '#Clix'
   required_mentions: []
   captions_required: false
