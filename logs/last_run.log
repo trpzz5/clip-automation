@@ -1,13 +1,6 @@
-
-== campaign status on Content Rewards ==
-  Arkheron - Early Access Live: unknown (treated as live) - submit button unavailable, reason not shown
-  Freecash Christmas Road Trip – Clip the Chaos: live
-  Nogla $5,000 Clipping Campaign: live
-  $2,500 SkiiMaskTimmy Streamer Campaign: PAUSED - Out of budget since Dec 1
-  YourRAGE $7,500 Pool Campaign: live
 outside the posting hours (21:00-9:00 India time, US daytime); clips wait
-  stock plan: Nogla $5,000 Clipping Campaign: 20 ready / target 50 (10 day(s) of posting left in the plan) -> make 30
-  stock plan: YourRAGE $7,500 Pool Campaign: 20 ready / target 50 (10 day(s) of posting left in the plan) -> make 30
+  stock plan: Nogla $5,000 Clipping Campaign: 24 ready / target 50 (10 day(s) of posting left in the plan) -> make 26
+  stock plan: YourRAGE $7,500 Pool Campaign: 24 ready / target 50 (10 day(s) of posting left in the plan) -> make 26
 
 == Arkheron - Early Access Live ==
   skipped: campaign ended 2026-12-02
@@ -19,37 +12,36 @@ outside the posting hours (21:00-9:00 India time, US daytime); clips wait
   skipped: paused on Content Rewards (Out of budget since Dec 1)
 
 == Nogla $5,000 Clipping Campaign ==
-  [highlights] picked 19 loudest moment(s)
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7036-7067s
+  [highlights] picked 15 loudest moment(s)
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7395-7426s
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[0;93m2026-12-06 14:32:04.363905823 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-06 15:26:49.706422799 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
     style: layout zoom (no facecam found), cold open yes, captions yes
     -> ready
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 3246-3277s
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 8026-8057s
+    style: layout zoom (no facecam found), cold open yes, captions yes
+    -> ready
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7767-7798s
     style: layout cam (facecam on top), cold open yes, captions yes
     -> ready
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7705-7736s
-    style: layout cam (facecam on top), cold open yes, captions yes
-    -> ready
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7877-7908s
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 6775-6806s
     style: layout cam (facecam on top), cold open yes, captions yes
     -> ready
   stocked 4 new clip(s)
 
 == YourRAGE $7,500 Pool Campaign ==
-  [highlights] picked 1 loudest moment(s)
-  clip 'Claiming MASSIVE FREE REWARDS! | Marvel Rivals 2nd Anniversa' 2966-2997s
+  [highlights] picked 5 loudest moment(s)
+  clip 'IM LATE BACK +TWITTER IS MESSY TODAY+ON MAJOR REACTS TODAY +' 2144-2175s
     style: layout cam (facecam on top), cold open yes, captions yes
     -> ready
-  [highlights] picked 8 loudest moment(s)
-  clip 'IM LATE BACK +TWITTER IS MESSY TODAY+ON MAJOR REACTS TODAY +' 23299-23330s
+  clip 'IM LATE BACK +TWITTER IS MESSY TODAY+ON MAJOR REACTS TODAY +' 2355-2386s
     style: layout cam (facecam on top), cold open yes, captions yes
     -> ready
-  clip 'IM LATE BACK +TWITTER IS MESSY TODAY+ON MAJOR REACTS TODAY +' 20207-20238s
-    style: layout cam (facecam on top), cold open yes, captions yes
+  clip 'IM LATE BACK +TWITTER IS MESSY TODAY+ON MAJOR REACTS TODAY +' 28533-28564s
+    style: layout zoom (no facecam found), cold open yes, captions yes
     -> ready
-  clip 'IM LATE BACK +TWITTER IS MESSY TODAY+ON MAJOR REACTS TODAY +' 27217-27248s
+  clip 'IM LATE BACK +TWITTER IS MESSY TODAY+ON MAJOR REACTS TODAY +' 27262-27293s
     style: layout cam (facecam on top), cold open yes, captions yes
     -> ready
   stocked 4 new clip(s)
-outside the posting hours (21:00-9:00 India time, US daytime); clips wait
+daily post limit reached (10 today; resets at midnight India time)
