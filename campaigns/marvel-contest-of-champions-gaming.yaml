@@ -1,0 +1,78 @@
+# Added automatically after you approved it on 2026-12-06. Review anytime.
+name: Marvel Contest of Champions [GAMING]
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/a6a8334d-0430-4f01-bf53-cc6abef7068d
+active: false
+games: []
+rules_text: "\nEvergreen campaign: show what makes MCOC fun and get new people to try it.\nPost memes, MCOC fun facts, stream\
+  \ highlights or creator reposts.\nUse only clips from the MCOC Approved Content Drive (linked in the guide).\nRead the full\
+  \ guide (Google Doc below) before you post.\nCreator requirements\nEnglish content only.\nGaming accounts only. No Roblox-dedicated\
+  \ or random accounts. A new gaming account is fine.\nOnly clips from the MCOC Approved Content Drive.\nOn-screen text hook\
+  \ on every video, reposts too.\nSay \"MCOC\" or \"Marvel Contest of Champions\" in the text or caption.\nAdd #mcoc or #marvelcontestofchampions.\
+  \ Don't tag @marvelchampions.\nOriginal audio. Music OK only if quieter than the original audio. No voiceover or AI voice.\n\
+  No PvP angles, no profanity, no made-up facts.\nVertical 9:16, 15s+ (30s+ on YouTube Shorts).\n1%+ engagement rate.\n0\n\
+  views\n\uFEFFNEW FOOTAGE ADDED\r\nBLOXCLIPS CAMPAIGN\r\nMarvel Contest of Champions Clipping Guide\r\nMake short videos\
+  \ about Marvel Contest of Champions (MCOC) from the approved clips, and get new people interested in the game.\r\nCPM\r\n\
+  $2.00\r\n\tMAX PER VIDEO\r\n$500\r\n\tBUDGET\r\n$6,000\r\n\U0001F3ACFootage: MCOC Approved Content Drive\r\n\U0001F3AEGame:\
+  \ playcontestofchampions.com\r\n\tCampaign goal\r\nIntroduce new people to Marvel Contest of Champions (MCOC), Kabam's Marvel\
+  \ fighting game for mobile, and get them interested in playing it. This campaign is about the game as a whole, not one update:\
+  \ show what makes MCOC fun.\r\nYou're free to make the video in your own style. Just keep it dedicated to MCOC: no rants,\
+  \ no unrelated hooks and no weird content.\r\nWhat to post\r\nEverything comes from the MCOC Approved Content Drive. Pick\
+  \ clips that show new viewers something about the game.\r\n* Memes: relatable gaming moments, MCOC community jokes, funny\
+  \ gameplay and player experiences.\r\n* MCOC fun facts: facts about champions, their abilities, game mechanics and lesser-known\
+  \ features. Only real facts.\r\n* Stream highlights: big fights, funny reactions and satisfying moments from the approved\
+  \ streams.\r\n* Creator reposts: the creator videos in the Drive. Add your own text hook. You don't need to tag the creator.\r\
+  \nHOOK IDEAS\r\nUse these or come up with your own\r\n* Memes: \"Every MCOC player knows this feeling.\"\r\n* Memes: \"\
+  POV: You're playing Marvel Contest of Champions.\"\r\n* Memes: \"The MCOC experience in a nutshell.\"\r\n* Fun facts: \"\
+  Did you know this about MCOC?\"\r\n* Fun facts: \"Here's something you might not know about Marvel Contest of Champions.\"\
+  \r\n* Fun facts: \"How many of these MCOC facts did you already know?\"\r\n* Stream highlights: \"This fight got intense\
+  \ real quick.\"\r\n* Stream highlights: \"You have to see how this one ends.\"\r\n* Stream highlights: \"One of the most\
+  \ satisfying moments in MCOC.\"\r\n\tCaption ideas: \"Every player knows the struggle \U0001F480 #mcoc\" / \"Bet you didn't\
+  \ know this about MCOC #mcoc\" / \"That fight was way too close \U0001F62D #marvelcontestofchampions\"\r\nRequirements\r\
+  \n* Videos must be in English.\r\n* Post from a gaming account: most of your recent posts should be about games. New accounts\
+  \ are fine. No Roblox-dedicated accounts, and no random or non-gaming accounts (personal, meme, lifestyle or post-anything\
+  \ clip pages). Make a separate gaming account if you need one.\r\n* Use only the clips in the MCOC Approved Content Drive.\
+  \ No outside gameplay, images or videos.\r\n* The video is about MCOC only. Put \"Marvel Contest of Champions\" or \"MCOC\"\
+  \ in the on-screen text or the caption.\r\n* Every video needs an on-screen text hook, creator reposts too.\r\n* Keep the\
+  \ original audio. Trending music is OK if it's quieter than the original audio. No voiceover or AI voice.\r\n* No PvP angles.\
+  \ MCOC is a PvE game.\r\n* No profanity, and no misleading claims about champions or gameplay. Keep it right for gaming\
+  \ audiences.\r\n* Add #mcoc or #marvelcontestofchampions to the caption.\r\n* Don't tag @marvelchampions. It makes the post\
+  \ look less organic.\r\n* Vertical 9:16. At least 15 seconds on TikTok and Instagram, 30 seconds on YouTube Shorts.\r\n\
+  * No rants and no sloppy videos.\r\n* Keep at least a 1% engagement rate.\r\n* Posting the same video on TikTok, Shorts\
+  \ and Reels is encouraged.\r\nYour video will be rejected if\r\n* It's poorly presented, misleading or off-topic.\r\n* It's\
+  \ a rant or engagement farming instead of a real video about the game, like the same trend rant everyone else is posting.\r\
+  \n* It's sloppy, or it baits viewers into watching longer, like a fake reveal or a hook the video never pays off.\r\n* It\
+  \ uses clips, gameplay, images or videos that aren't from the MCOC Approved Content Drive.\r\n* It has no on-screen text\
+  \ hook.\r\n* Its audio is unclear: music louder than the original audio, a voiceover or an AI voice.\r\n* It isn't in English,\
+  \ it's shorter than 15 seconds (30 seconds on Shorts), or it isn't vertical.\r\n* It has a PvP angle or profanity, or it\
+  \ makes up champions, abilities, features or dates.\r\n* MCOC isn't named in the text or caption, the caption has no #mcoc\
+  \ or #marvelcontestofchampions, or it tags @marvelchampions.\r\n* It's posted from a Roblox-dedicat"
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 35
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags:
+  - '#marvelcontestofchampions'
+  - '#mcoc'
+  required_mentions:
+  - '@marvelchampions'
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 Marvel Contest of Champions [GAMING] on stream: {title}'
+added_by: finder
