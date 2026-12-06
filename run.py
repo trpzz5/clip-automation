@@ -695,12 +695,25 @@ def campaign_reply(issue: int, body: str) -> None:
     subprocess.run(["git", "add", rel], cwd=ROOT, check=True)
     subprocess.run(["git", "-c", "user.name=clip-bot", "-c", "user.email=clip-bot@users.noreply.github.com",
                     "commit", "-q", "-m", f"Add campaign: {camp['name']} (approved in #{issue})"], cwd=ROOT, check=True)
-    subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=ROOT, check=True)
-    subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=ROOT, check=True)
+    # Several approvals can finish at the same moment: retry the merge + push a few times.
+    for attempt in range(6):
+        pulled = subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=ROOT).returncode == 0
+        if pulled and subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=ROOT).returncode == 0:
+            break
+        subprocess.run(["git", "rebase", "--abort"], cwd=ROOT, capture_output=True)
+        time.sleep(5 + attempt * 5)
+    else:
+        raise RuntimeError("could not save the campaign file to GitHub after several tries")
+    started = False
+    if camp["active"]:
+        # Start clip-making for it now instead of waiting for the next hourly run (makes clips, posts nothing).
+        started = gh("workflow", "run", "clip-pipeline", "-f", "mode=dry_run").returncode == 0
     r = camp["rules"]
+    when = "clip-making started now; its first reel posts in the normal rotation" if started else \
+        "clips start in the next hourly run"
     msg = [
         f"✅ {'Already joined' if res['joined_before'] else 'Joined'} **{camp['name']}** and set it up (`{rel}`).", "",
-        f"- **Status:** {'ACTIVE — clips start in the next hourly run' if camp['active'] else 'saved but NOT active (see warnings)'}",
+        f"- **Status:** {('ACTIVE — ' + when) if camp['active'] else 'saved but NOT active (see warnings)'}",
         f"- **Sources:** {len(camp['sources'])} ({', '.join(camp['sources'][:3])}{'…' if len(camp['sources']) > 3 else ''})",
         f"- **Clip length:** {r['min_seconds']}–{r['max_seconds']} s",
         f"- **Required hashtags:** {' '.join(r['required_hashtags']) or 'none found'}",

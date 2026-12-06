@@ -19,13 +19,16 @@ permissions:
   contents: write
   issues: write    # failure alerts reach your phone/email as an issue
   actions: write   # lets a run schedule the next one (backup for GitHub's hourly timer)
-concurrency:
-  group: clip-pipeline
-  cancel-in-progress: false
 jobs:
   run:
     # Hourly runs only start once the repo variable CLOUD_ENABLED is set to "true" (at switch-over).
     if: github.event_name == 'workflow_dispatch' || vars.CLOUD_ENABLED == 'true'
+    # Only the working part takes turns; the hour-long wait lives in the separate "timer" job below.
+    concurrency:
+      group: clip-pipeline
+      cancel-in-progress: false
+    outputs:
+      start: ${{ steps.t0.outputs.start }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     env:
@@ -39,7 +42,8 @@ jobs:
       POST_NOW: ${{ github.event.inputs.post_now || '' }}
     steps:
       - name: Note start time
-        run: echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
+        id: t0
+        run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
       - name: Load saved progress (state branch)
         uses: actions/checkout@v4
@@ -88,11 +92,20 @@ jobs:
           elif [ -n "$open" ]; then
             gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "✅ Working again — this run succeeded: $url"
           fi
-      - name: Schedule the next run (backup timer)
-        # Keeps the hourly rhythm even if GitHub's cron is late: wait until ~1 hour after this run started,
-        # then start the next run unless one is already waiting.
-        if: always() && env.CLIP_MODE == 'auto'
+  timer:
+    # Backup for GitHub's hourly cron: about an hour after a normal run started, start the next one
+    # unless one is already waiting. Runs as its own job so its wait doesn't hold up other runs.
+    needs: run
+    if: always() && vars.CLOUD_ENABLED == 'true' && (github.event_name == 'schedule' || github.event.inputs.mode == 'auto')
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    env:
+      GH_TOKEN: ${{ github.token }}
+      JOB_START: ${{ needs.run.outputs.start }}
+    steps:
+      - name: Schedule the next run
         run: |
+          [ -z "$JOB_START" ] && JOB_START=$(date +%s)
           wait=$(( JOB_START + 3300 - $(date +%s) ))
           if [ "$wait" -gt 0 ]; then echo "waiting ${wait}s"; sleep "$wait"; fi
           others=$(gh run list --workflow clip-pipeline --repo "$GITHUB_REPOSITORY" --limit 20                    --json databaseId,status,displayTitle --jq "[.[] | select(.databaseId != ${GITHUB_RUN_ID}) |

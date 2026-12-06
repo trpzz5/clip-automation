@@ -6,8 +6,10 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write   # start clip-making right after an approval
+# One group per issue: replies on different issues run side by side (approving several at once never drops one).
 concurrency:
-  group: campaign-reply
+  group: campaign-reply-${{ github.event.issue.number }}
   cancel-in-progress: false
 jobs:
   reply:
