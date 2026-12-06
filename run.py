@@ -937,6 +937,41 @@ def daily_report(cfg, db: DB) -> None:
         print(f"daily report failed: {r.stderr[:200]}")
 
 
+def catch_missed_replies() -> None:
+    """Safety net: if the owner's approve/skip reply on a campaign issue never got handled (GitHub cancelled the
+    campaign-reply run - this happened to #7-#9 on 2026-12-02), handle it here. Only replies older than 30 min
+    with no later answer, so it never races the normal campaign-reply workflow."""
+    import datetime as _dt
+    import subprocess
+    if not cloud.IS_CLOUD:
+        return
+    owner = os.environ.get("GITHUB_REPOSITORY_OWNER", "")
+    r = subprocess.run(["gh", "issue", "list", "--label", "campaign", "--state", "open", "--limit", "50",
+                        "--json", "number,comments"], capture_output=True, text=True)
+    try:
+        issues = json.loads(r.stdout or "[]")
+    except Exception:
+        return
+    for iss in issues:
+        reply, answered = None, False
+        for c in iss.get("comments") or []:
+            who = (c.get("author") or {}).get("login", "")
+            if who == owner and re.match(r"\s*(approve|skip)", c.get("body") or "", re.I):
+                reply, answered = c, False
+            elif reply is not None and who != owner:
+                answered = True
+        if reply is None or answered:
+            continue
+        ts = _dt.datetime.fromisoformat(reply["createdAt"].replace("Z", "+00:00")).timestamp()
+        if time.time() - ts < 1800:
+            continue
+        print(f"\nhandling a reply that was never processed: issue #{iss['number']} ({reply['body'].strip()[:20]})")
+        try:
+            campaign_reply(iss["number"], reply["body"])
+        except Exception as e:
+            print(f"  could not handle it: {e}")
+
+
 def daily_find(cfg) -> None:
     """Once a day (first cloud run after 03:30 UTC / 9 AM India), check Content Rewards for new campaigns."""
     if not cloud.IS_CLOUD or time.gmtime().tm_hour < 3:
@@ -1087,6 +1122,10 @@ def main():
         campaign_mode(cfg, db)   # then make new clips
         post_ready(cfg, db)
         daily_find(cfg)
+        try:
+            catch_missed_replies()
+        except Exception as e:
+            print(f"missed-reply check failed: {e}")
         if cloud.IS_CLOUD and time.gmtime().tm_hour % 6 == 0:  # refresh view counts 4x a day
             try:
                 update_views(cfg, db)
