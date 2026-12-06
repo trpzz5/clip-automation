@@ -7,12 +7,17 @@ mode: auto
 # Posting limits. New/automated accounts that post too fast get restricted by Instagram.
 max_posts_per_run: 1
 max_posts_per_day: 10
-min_minutes_between_posts: 50
-# Post only in US daytime (campaigns pay for US/UK views): 6 PM to 8 AM India time.
-posting_hours_ist: [18, 8]
+min_minutes_between_posts: 70
+# Post only while the US is awake (campaigns pay for US/UK views): 9 PM to 9 AM India time
+# = 10:30 AM to 10:30 PM New York / 7:30 AM to 7:30 PM Los Angeles. With 70 min between posts the 10 daily
+# reels are spread over lunch, afternoon and the evening peak instead of all landing in the US morning.
+posting_hours_ist: [21, 9]
 
-# Stand-out reel style: cold open on the peak, facecam large on top, word-by-word captions, ~30 s reels.
+# Stand-out reel style: cold open on the peak, facecam large on top (or zoomed gameplay), word-by-word captions
+# with the spoken word highlighted, loudness-normalised audio, ~30 s reels.
 reel_style: standout
+# Label stored with each clip; ready clips made in any other style are replaced by the cloud automatically.
+style_label: standout-v2
 target_seconds: 30
 cold_open: true
 facecam_layout: true

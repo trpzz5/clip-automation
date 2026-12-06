@@ -14,6 +14,24 @@ from .ffmpeg import FFMPEG
 BASE_OPTS = {"quiet": True, "no_warnings": True, "noprogress": True, "ffmpeg_location": FFMPEG}
 
 
+def _cookie_file() -> str | None:
+    """Optional YouTube login for yt-dlp (repo secret YT_COOKIES = a Netscape cookies.txt). YouTube refuses
+    GitHub's servers without one ("Sign in to confirm you're not a bot")."""
+    text = os.environ.get("YT_COOKIES", "").strip()
+    if not text:
+        return None
+    import tempfile
+    path = os.path.join(tempfile.gettempdir(), "yt_cookies.txt")
+    if not os.path.exists(path):
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text + "\n")
+    return path
+
+
+if _cookie_file():
+    BASE_OPTS["cookiefile"] = _cookie_file()
+
+
 def list_videos(source_url: str, limit: int) -> list[str]:
     """Return video URLs for a channel/playlist/video link (newest first for channels)."""
     opts = dict(BASE_OPTS, extract_flat="in_playlist", playlistend=limit)

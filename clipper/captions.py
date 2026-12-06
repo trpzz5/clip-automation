@@ -52,7 +52,42 @@ def wiki_summary(game: str) -> str:
 
 def default_hashtags(game: str) -> list[str]:
     tag = "#" + re.sub(r"[^A-Za-z0-9]", "", game)
-    return [tag, "#gaming", "#gamingclips", "#gameplay", "#reels"]
+    return [tag, "#gaming", "#gamingclips", "#gameplay"]
+
+
+# Instagram allows at most 5 hashtags per post (since Dec 2025), and a few precise topic tags reach the right
+# viewers better than catch-all ones, which only signal "spam" (they're dropped even if a campaign lists them).
+MAX_HASHTAGS = 5
+GENERIC_TAGS = {"#reels", "#viral", "#explorepage", "#explore", "#fyp", "#foryou", "#foryoupage", "#trending",
+                "#reelsinstagram", "#instagood", "#reelitfeelit", "#viralreels", "#instareels"}
+_SMALL = {"a", "an", "and", "as", "at", "but", "by", "for", "in", "of", "on", "or", "the", "to", "vs", "with"}
+_SPAM = re.compile(r"\b(come now|live now|now live|join now|drops? (are )?on|giveaway|24/7|day \d+ of \d+)\b", re.I)
+
+
+def tidy_title(title: str, limit: int = 70) -> str:
+    """Stream titles are made for Twitch ("🎄 (GOLD SKIN DROPS) FORTNITE LIVE EVENT 🎄 COME NOW !discord"); turn
+    them into one short readable line: no emoji walls, brackets, !commands, tags or shouting."""
+    t = re.sub(r"[\(\[\{][^\)\]\}]*[\)\]\}]", " ", title or "")          # (GOLD SKIN DROPS), [EN]
+    t = re.sub(r"[#@!][\w.]+", " ", t)                                     # #tags @handles !commands
+    segs = [s.strip(" -:,.") for s in re.split(r"[^\w\s'&:,.?$%+-]+|\s[|/]\s|\s-\s", t) if s.strip(" -:,.")]
+    segs = [s for s in (_SPAM.sub(" ", s).strip(" -:,.") for s in segs) if len(s) > 3]
+    out = ""
+    for s in segs:
+        nxt = f"{out} · {s}" if out else s
+        if len(nxt) > limit:
+            break
+        out = nxt
+    if not out and segs:
+        out = segs[0][:limit].rsplit(" ", 1)[0]
+    out = re.sub(r"\s+", " ", out).strip()
+    letters = [c for c in out if c.isalpha()]
+    if letters and sum(c.isupper() for c in letters) / len(letters) > 0.7:   # ALL CAPS -> Title Case
+        words = []
+        for i, w in enumerate(out.split(" ")):
+            lw = w.lower()
+            words.append(lw if i and lw in _SMALL else (w if len(w) <= 3 and w.isalpha() else w.capitalize()))
+        out = " ".join(words)
+    return out
 
 
 def _claude_caption(game, about, title, transcript, model) -> str:
@@ -92,7 +127,7 @@ def build(game: str | None, info: dict, transcript: str, rules, campaign: dict |
                 body += f"\n\n📺 From: {clean_title}"
         tags += prof.get("hashtags") or default_hashtags(game)
     else:
-        clean_title = re.sub(r"\s+", " ", re.sub(r"[#@][\w.]+|!\w*", "", title)).strip(" |-") or "highlight"
+        clean_title = tidy_title(title) or "highlight"
         body = ((campaign or {}).get("caption_template") or "{title}").format(title=clean_title)
 
     any_of = (campaign or {}).get("caption_mention") or (rules.caption_must_include_any[:1])
@@ -110,17 +145,17 @@ def build(game: str | None, info: dict, transcript: str, rules, campaign: dict |
         parts.append(credit)
     if v.get("cta"):
         parts.append(v["cta"])
-    # Required campaign tags always go in; then game + reach hashtags, no duplicates, ~15 total (IG allows 30,
-    # but a focused set performs better).
+    # Required campaign tags always go in first; then the campaign's own topic tags, then game tags - no
+    # duplicates, no catch-all tags, at most MAX_HASHTAGS hashtags in total.
     req = rules.required_mentions + rules.required_hashtags
     seen = {r.lower() for r in req}
     extra = []
-    for t in tags + list(v.get("hashtags") or []):
-        if t.lower() not in seen:
+    for t in list(v.get("hashtags") or []) + tags:
+        if t.lower() not in seen and t.lower() not in GENERIC_TAGS:
             seen.add(t.lower())
             extra.append(t)
     n_hash = sum(1 for t in req if t.startswith("#"))
-    extra = extra[: max(0, min(30, max(15, n_hash + 4)) - n_hash)]
+    extra = extra[: max(0, MAX_HASHTAGS - n_hash)]
     tag_line = " ".join(req + extra)
     if tag_line:
         parts.append(tag_line)

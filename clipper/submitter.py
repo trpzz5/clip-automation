@@ -124,6 +124,43 @@ def export_session(profile_dir: str, out_path: str) -> None:
         ctx.close()
 
 
+_NOT_LIVE = re.compile(r"[^.\n]*\b(out of budget|paused|campaign (has )?ended|ended on|no longer accepting)\b[^.\n]*",
+                       re.I)
+
+
+def campaign_states(urls: list[str], storage_state: str) -> dict[str, dict]:
+    """Read each campaign page: {url: {"live": True | False | None, "note": str}}.
+    live=True: its Submit button works. live=False: the page says it is paused / out of budget / ended.
+    None: couldn't tell (treated as live, so a page change never stops posting by mistake)."""
+    out = {}
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        ctx = browser.new_context(storage_state=storage_state, viewport={"width": 1280, "height": 900})
+        page = ctx.new_page()
+        for url in urls:
+            try:
+                page.goto(url, wait_until="domcontentloaded")
+                page.wait_for_timeout(5000)
+                if "/login" in page.url:
+                    out[url] = {"live": None, "note": "not signed in"}
+                    continue
+                btn = page.get_by_role("button", name="Submit clip", exact=True)
+                if btn.count() and btn.first.is_enabled():
+                    out[url] = {"live": True, "note": ""}
+                    continue
+                m = _NOT_LIVE.search(page.inner_text("body"))
+                out[url] = {"live": False, "note": m.group(0).strip()[:160]} if m else \
+                    {"live": None, "note": "submit button unavailable, reason not shown"}
+            except Exception as e:
+                out[url] = {"live": None, "note": f"check failed: {str(e)[:100]}"}
+        try:
+            ctx.storage_state(path=storage_state)
+        except Exception:
+            pass
+        browser.close()
+    return out
+
+
 def check_session(storage_state: str) -> None:
     """Raise unless the saved Content Rewards login still works (cloud self-test)."""
     with sync_playwright() as p:

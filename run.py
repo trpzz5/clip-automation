@@ -110,30 +110,34 @@ def process_clip(cfg, db, *, label, rules: Rules, info, cues, start, end, game=N
         overlay = (campaign or {}).get("overlay_image")
         overlay_path = os.path.join(ROOT, overlay) if overlay else None
         hook = viral.choose(campaign, f"{info['id']}_{int(start)}")
-        has_hook = cfg.get("hook_text", True) and viral.prepare_text_files(folder, hook["screen"])
         if cfg.get("reel_style", "standout") == "standout":
-            # Stand-out format: cold open on the peak, facecam on top, word-by-word captions.
+            # Stand-out format: cold open on the peak, facecam on top (or zoomed gameplay), word-by-word captions.
             info_m = compliance.media_info(seg)
             src_w, src_h = info_m.get("width") or 1920, info_m.get("height") or 1080
             cam = facecam.find(seg, end - start, src_w, src_h) if cfg.get("facecam_layout", True) else None
+            # A campaign that requires the facecam on screen never gets the zoomed crop (it could cut the cam off).
+            full_frame = bool(re.search(r"face ?cam", (campaign or {}).get("rules_text") or "", re.I))
+            lay = render.layout(bool(cam), full_frame)
             cold = peak_at if (cfg.get("cold_open", True) and peak_at is not None and peak_at + 2 <= end - start) \
                 else None
+            words = subtitles.transcribe(seg) if cfg.get("word_captions", True) else []
+            if words and cold is not None:
+                words = subtitles.shift_for_cold_open(words, cold)
+            hook_txt = viral.wrap(hook["screen"].upper()) if cfg.get("hook_text", True) and hook["screen"] else None
             ass = None
-            if cfg.get("word_captions", True):
-                words = subtitles.transcribe(seg)
-                if words:
-                    if cold is not None:
-                        words = subtitles.shift_for_cold_open(words, cold)
-                    font = "Arial Black" if os.name == "nt" else "DejaVu Sans"
-                    transcript = subtitles.write_ass(words, os.path.join(folder, "caps.ass"),
-                                                     y=1450 if cam else 1500, banned=rules.banned_words, font=font)
-                    ass = "caps.ass"
-            print(f"    style: facecam {'on top' if cam else 'not found (classic layout)'}, "
-                  f"cold open {'yes' if cold is not None else 'no'}, captions {'yes' if ass else 'no speech'}")
+            if words or hook_txt:
+                font = "Arial Black" if os.name == "nt" else "DejaVu Sans"
+                transcript = subtitles.write_ass(words, os.path.join(folder, "caps.ass"), y=lay["cap_y"],
+                                                 banned=rules.banned_words, font=font, hook=hook_txt,
+                                                 hook_y=lay["hook_y"])
+                ass = "caps.ass"
+            print(f"    style: layout {lay['mode']} ({'facecam on top' if cam else 'no facecam found'}), "
+                  f"cold open {'yes' if cold is not None else 'no'}, captions {'yes' if words else 'no speech'}")
             render.render_reel(seg, out, facecam=cam, cold_open_at=cold, ass_name=ass,
-                               overlay_png=overlay_path, hook_text=has_hook)
-            srt = ass
+                               overlay_png=overlay_path, lay=lay)
+            srt = ass if words else None
         else:
+            has_hook = cfg.get("hook_text", True) and viral.prepare_text_files(folder, hook["screen"])
             if cues and (cfg.get("burn_captions") or rules.captions_required):
                 transcript = render.write_srt(cues, start, end, os.path.join(folder, "subs.srt"))
                 srt = "subs.srt" if transcript else None
@@ -152,7 +156,7 @@ def process_clip(cfg, db, *, label, rules: Rules, info, cues, start, end, game=N
             path = "release:" + cloud.store_clip(out, asset)
         db.add(campaign=label, video_url=url, video_title=info.get("title"), start=start, end=end, path=path,
                caption=caption, status=status, problems="; ".join(problems), min_views=rules.min_views_for_payout,
-               style=cfg.get("reel_style", "standout"))
+               style=cfg.get("style_label") or cfg.get("reel_style", "standout"))
         cfg["_made"] += 1
         return status
     except Exception as e:
@@ -197,7 +201,7 @@ def clip_video(cfg, db, info, *, label, rules, game=None, campaign=None, credit=
     cues = sources.fetch_subtitles(info) if (cfg.get("burn_captions") or rules.captions_required) else []
     made = 0
     picks = None
-    if cfg.get("smart_picking", True) and str(info.get("extractor_key", "")).lower().startswith("twitch"):
+    if cfg.get("smart_picking", True):  # any source: Twitch and YouTube VODs alike
         # Best moments from the stream's audio (loud reactions / fights / hype), analysed once per stream.
         try:
             wins = windows or [(0.0, float(info.get("duration") or 0))]
@@ -324,12 +328,75 @@ class CampaignStocked(Exception):
     """This campaign has enough clips for its remaining posting slots."""
 
 
+def can_make_here(cfg, camp: dict) -> bool:
+    """YouTube refuses GitHub's servers ("confirm you're not a bot") unless yt-dlp has a YouTube login (the
+    optional YT_COOKIES secret). Campaigns marked youtube_only can only be clipped in the cloud with it."""
+    if not camp.get("youtube_only") or not cloud.IS_CLOUD or cfg.get("_pc_clip"):
+        return True
+    return bool(os.environ.get("YT_COOKIES"))
+
+
+# ---------------- campaign live/paused status (read from Content Rewards) ----------------
+
+def _status_path() -> str:
+    return os.path.join(cloud.STATE_DIR or ROOT, "campaign_status.json")
+
+
+def _status() -> dict:
+    try:
+        with open(_status_path(), encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def campaign_paused(name: str) -> bool:
+    """True only when Content Rewards itself says the campaign is paused / out of budget / ended."""
+    return _status().get(name, {}).get("live") is False
+
+
+def refresh_campaign_status(cfg, camps: list[dict]) -> None:
+    """Every few hours, open each active campaign's page and note whether it can take submissions. A paused
+    (e.g. out-of-budget) campaign gets no posts and no new clips until it is live again - posting there earns
+    nothing. Its stored clips are kept for when it resumes."""
+    if not cloud.IS_CLOUD:
+        return
+    st = _status()
+    if time.time() - st.get("_checked", 0) < cfg.get("status_check_hours", 3) * 3600:
+        return
+    sf = cloud.rewards_storage_state_path()
+    if not sf:
+        return
+    by_url = {c["campaign_url"]: c["name"] for c in camps if c.get("campaign_url")}
+    try:
+        res = submitter.campaign_states(list(by_url), sf)
+        cloud.save_rewards_storage_state(sf)
+    except Exception as e:
+        print(f"campaign status check failed: {e}")
+        return
+    finally:
+        if os.path.exists(sf):
+            os.remove(sf)
+    print("\n== campaign status on Content Rewards ==")
+    for url, name in by_url.items():
+        r = res.get(url) or {"live": None, "note": "not checked"}
+        before = st.get(name, {}).get("live")
+        st[name] = {"live": r["live"], "note": r["note"], "checked": time.time()}
+        word = {True: "live", False: "PAUSED", None: "unknown (treated as live)"}[r["live"]]
+        changed = "  <- changed" if before is not None and before != r["live"] else ""
+        print(f"  {name[:45]}: {word}{(' - ' + r['note']) if r['note'] else ''}{changed}")
+    st["_checked"] = time.time()
+    with open(_status_path(), "w", encoding="utf-8") as f:
+        json.dump(st, f, indent=1)
+
+
 def stock_targets(cfg, db, camps) -> dict:
     """How many ready clips each campaign should have: its share of the daily posts x days it still runs
     (capped at `stock_days`), so clips are never made for slots after a campaign's deadline."""
     import datetime as _dt
     import math
-    live = [c for c in camps if not campaign_ended(c) and c["_rules"].allows_instagram()]
+    live = [c for c in camps if not campaign_ended(c) and c["_rules"].allows_instagram()
+            and not campaign_paused(c["name"]) and can_make_here(cfg, c)]
     per_day = cfg["max_posts_per_day"] / max(1, len(live))
     horizon = cfg.get("stock_days", 10)
     today = _dt.date.today()
@@ -360,6 +427,14 @@ def _campaign_mode(cfg, db) -> None:
             continue
         if campaign_ended(camp):
             print(f"  skipped: campaign ended {camp.get('ends')}")
+            continue
+        if campaign_paused(camp["name"]):
+            print(f"  skipped: paused on Content Rewards ({_status().get(camp['name'], {}).get('note', '')})")
+            continue
+        if not can_make_here(cfg, camp):
+            print("  skipped: YouTube-only sources and YouTube blocks the cloud without a YT_COOKIES secret")
+            continue
+        if cfg.get("_only_camp") and camp["name"] != cfg["_only_camp"]:
             continue
         need = targets.get(camp["name"], {}).get("need", 0)
         if need <= 0:
@@ -435,6 +510,8 @@ def post_ready(cfg, db: DB) -> None:
                 if path.startswith("release:") and cloud.IS_CLOUD:
                     cloud.delete_clip(path[8:])
                 continue
+            if campaign_paused(campaign):
+                continue  # paused on Content Rewards (e.g. out of budget): keep the clip for when it resumes
             queue.append((clip_id, campaign, path, caption))
         if not queue:
             break
@@ -597,6 +674,103 @@ def apply_pc_posts(db: DB, state_dir: str) -> int:
     return n
 
 
+PC_CLIP_FIELDS = ("campaign", "video_url", "video_title", "start", "end", "path", "caption", "status", "problems",
+                  "min_views", "style", "created")
+
+
+def apply_pc_clips(db: DB, state_dir: str) -> int:
+    """Add clips made on the PC (pc_clips.jsonl, written by `run.py pc-clip`) to the database. Rows already
+    known (same campaign + video + start) are left alone, so a posted clip is never reset to ready."""
+    path = os.path.join(state_dir, "pc_clips.jsonl")
+    if not os.path.exists(path):
+        return 0
+    n = 0
+    for line in open(path, encoding="utf-8"):
+        try:
+            r = json.loads(line)
+        except Exception:
+            continue
+        if db.con.execute("SELECT 1 FROM clips WHERE campaign=? AND video_url=? AND start=?",
+                          (r.get("campaign"), r.get("video_url"), r.get("start"))).fetchone():
+            continue
+        db.add(**{k: r[k] for k in PC_CLIP_FIELDS if k in r})
+        n += 1
+    if n:
+        print(f"added {n} clip(s) made on the PC")
+    return n
+
+
+def _state_clone(st: str):
+    """Fresh copy of the cloud's state branch in `st`; returns a git helper for it."""
+    import subprocess
+    os.environ["PATH"] = r"C:\Program Files\GitHub CLI" + os.pathsep + os.environ.get("PATH", "")
+    repo = "https://github.com/trpzz5/clip-automation.git"
+    git = lambda *a: subprocess.run(["git", "-C", st, *a], capture_output=True, text=True)
+    if not os.path.exists(os.path.join(st, ".git")):
+        subprocess.run(["git", "clone", "-q", "--branch", "state", repo, st], check=True)
+    git("fetch", "-q", "origin", "state")
+    git("reset", "-q", "--hard", "origin/state")
+    return git
+
+
+def pc_clip(cfg, max_new: int = 8) -> None:
+    """Make clips on this PC for campaigns marked `youtube_only` (manual fallback when the cloud has no YT_COOKIES),
+    upload them to the cloud's clip storage and record them in the state branch. The cloud posts them."""
+    import shutil
+    import tempfile
+    st = os.path.join(ROOT, "state_pc")
+    git = _state_clone(st)
+    tmpdb = os.path.join(tempfile.mkdtemp(), "state.db")
+    shutil.copy2(os.path.join(st, "state.db"), tmpdb)
+    db = DB(tmpdb)
+    apply_pc_posts(db, st)
+    apply_pc_clips(db, st)
+    known = {r[0] for r in db.con.execute("SELECT id FROM clips")}
+    camps = [c for c in load_campaigns(cfg) if c.get("youtube_only")]
+    if not camps:
+        print("no active campaign is marked youtube_only; nothing to do")
+        return
+    cloud.STATE_DIR = ""
+    pcfg = dict(cfg, max_new_clips_per_run=max_new, max_minutes_making=cfg.get("pc_clip_minutes", 90),
+                ready_stock=None, _pc_clip=True, _made=0, _t0=time.time())
+    cloud.IS_CLOUD = True   # store finished clips in the release, exactly like a cloud run
+    try:
+        for c in camps:
+            print(f"\n== making clips on the PC for {c['name']} ==")
+            pcfg["_only_camp"] = c["name"]
+            try:
+                _campaign_mode(pcfg, db)
+            except StopMaking:
+                print("  limit for this run reached; the rest next run")
+    finally:
+        cloud.IS_CLOUD = False
+    cols = ", ".join(f'"{k}"' for k in PC_CLIP_FIELDS)
+    new = []
+    for r in db.con.execute(f"SELECT id, {cols} FROM clips").fetchall():
+        row = dict(zip(PC_CLIP_FIELDS, r[1:]))
+        if r[0] not in known and row["status"] in ("ready", "rejected"):
+            new.append(row)
+    if not new:
+        print("\nno new clips this run")
+        return
+    for _ in range(5):
+        with open(os.path.join(st, "pc_clips.jsonl"), "a", encoding="utf-8") as f:
+            for r in new:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        git("add", "pc_clips.jsonl")
+        git("-c", "user.name=clip-bot-pc", "-c", "user.email=clip-bot@users.noreply.github.com",
+            "commit", "-q", "-m", f"clips made on PC: {len(new)}")
+        if git("pull", "-q", "--rebase", "origin", "state").returncode == 0 and \
+           git("push", "-q", "origin", "HEAD:state").returncode == 0:
+            ready = sum(1 for r in new if r["status"] == "ready")
+            print(f"\nrecorded {len(new)} PC clip(s) ({ready} ready to post) in the cloud state")
+            return
+        git("rebase", "--abort")
+        _state_clone(st)
+        time.sleep(10)
+    raise RuntimeError("could not save the PC clips to the cloud state after several tries")
+
+
 def pc_post(cfg, catchup_gap_min: float | None = None, max_posts: int = 1) -> None:
     """Post stored cloud clips from this PC (browser upload) when the cloud can't post, and record them in the
     state branch so the cloud knows. Never changes state.db itself, so it can't clash with cloud runs."""
@@ -658,7 +832,7 @@ def pc_post(cfg, catchup_gap_min: float | None = None, max_posts: int = 1) -> No
 def replace_old_stock(cfg, db: DB) -> None:
     """One-time cleanup: drop stored clips made before `replace_stock_before` (picked the old, evenly spaced way)
     so the smart picker refills the stock with best moments. Safe to run repeatedly."""
-    style = cfg.get("reel_style", "standout")
+    style = cfg.get("style_label") or cfg.get("reel_style", "standout")
     if cfg.get("replace_other_styles", True):
         # Any stored clip not made in the current reel style is replaced (labelled per clip, so it's exact).
         old = db.con.execute("SELECT id, path FROM clips WHERE status='ready' AND coalesce(style,'') != ?",
@@ -678,6 +852,72 @@ def replace_old_stock(cfg, db: DB) -> None:
             cloud.delete_clip(path[8:])
         db.con.execute("UPDATE clips SET status='replaced' WHERE id=?", (cid,))
     db.con.commit()
+
+
+def daily_report(cfg, db: DB) -> None:
+    """Once a day (first cloud run after 9 AM India time) post a plain-language report as a comment on the
+    "📊 Daily clip report" GitHub issue, so the owner sees it in the GitHub app."""
+    import subprocess
+    if not cloud.IS_CLOUD or time.gmtime().tm_hour < 3:
+        return
+    marker = os.path.join(cloud.STATE_DIR, "last_report.txt")
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    if os.path.exists(marker) and open(marker).read().strip() == today:
+        return
+    since = time.time() - 86400
+    rows = db.con.execute("SELECT campaign, post_url, views, submitted, submit_error FROM clips "
+                          "WHERE status='posted' AND posted>=?", (since,)).fetchall()
+    st = _status()
+    lines = [f"## 📊 Last 24 hours ({time.strftime('%d %b', time.gmtime())})", ""]
+    lines.append(f"**Reels posted:** {len(rows)} (limit {cfg['max_posts_per_day']} a day)")
+    per: dict[str, list] = {}
+    for r in rows:
+        per.setdefault(r[0], []).append(r)
+    for camp, rs in sorted(per.items()):
+        sub = sum(1 for r in rs if r[3] and not r[4])
+        lines.append(f"- {camp}: {len(rs)} posted, {sub} submitted to the campaign"
+                     + (f" ⚠️ {len(rs) - sub} not submitted" if sub < len(rs) else ""))
+    lines += ["", "**Views so far (all reels):**"]
+    vrows = db.con.execute("SELECT campaign, count(*), sum(views), max(views), sum(views IS NOT NULL) FROM clips "
+                           "WHERE status='posted' GROUP BY campaign").fetchall()
+    if not any(v[4] for v in vrows):
+        lines.append("- view counts not available from Instagram yet")
+    for camp, n, total, best, known in vrows:
+        if known:
+            lines.append(f"- {camp}: {total or 0:,} views over {n} reels (best reel {best or 0:,})")
+    lines += ["", "**Campaigns:**"]
+    for c in load_campaigns(cfg):
+        s = st.get(c["name"], {})
+        if campaign_ended(c):
+            word = f"ended {c.get('ends')}"
+        elif s.get("live") is False:
+            word = f"⏸️ paused on Content Rewards ({s.get('note', '')}) - not posting it until it's live again"
+        elif not can_make_here(cfg, c):
+            word = "⏸️ needs YouTube access (YT_COOKIES secret) to make clips"
+        else:
+            word = "✅ live"
+        ready = sum(1 for r in db.ready() if r[1] == c["name"])
+        lines.append(f"- {c['name']}: {word} · {ready} clips ready")
+    lines += ["", "_Nothing to do unless something above says ⚠️. This comment is posted automatically every "
+              "morning._"]
+    body = "\n".join(lines)
+    gh = lambda *a: subprocess.run(["gh", *a], capture_output=True, text=True)
+    num = gh("issue", "list", "--label", "report", "--state", "open", "--json", "number", "--jq", ".[0].number"
+             ).stdout.strip()
+    path = os.path.join(cloud.STATE_DIR, "report.md")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(body)
+    if not num:
+        gh("label", "create", "report", "--color", "0E8A16", "--description", "Daily clip report", "--force")
+        r = gh("issue", "create", "--title", "📊 Daily clip report", "--label", "report", "--body-file", path)
+    else:
+        gh("issue", "edit", num, "--body-file", path)
+        r = gh("issue", "comment", num, "--body-file", path)
+    if r.returncode == 0:
+        open(marker, "w").write(today)
+        print("daily report posted")
+    else:
+        print(f"daily report failed: {r.stderr[:200]}")
 
 
 def daily_find(cfg) -> None:
@@ -809,6 +1049,8 @@ def main():
             cloud.save_rewards_storage_state(sf)
             os.remove(sf)
             print("content rewards: signed in OK")
+    elif cmd == "pc-clip":  # manual fallback: make clips for youtube_only campaigns here, upload them for the cloud: pc-clip [max]
+        pc_clip(cfg, int(args[1]) if len(args) > 1 else 8)
     elif cmd == "pc-post":  # post stored cloud clips from this PC: pc-post [count] [gap-minutes]
         n = int(args[1]) if len(args) > 1 else 1
         gap = float(args[2]) if len(args) > 2 else None
@@ -816,7 +1058,9 @@ def main():
     elif cmd == "run":
         if cloud.IS_CLOUD:
             apply_pc_posts(db, cloud.STATE_DIR)
+            apply_pc_clips(db, cloud.STATE_DIR)
         replace_old_stock(cfg, db)
+        refresh_campaign_status(cfg, load_campaigns(cfg))   # skip campaigns that are paused / out of budget
         post_ready(cfg, db)      # post what's already waiting first (keeps the posting rhythm)
         campaign_mode(cfg, db)   # then make new clips
         post_ready(cfg, db)
@@ -826,6 +1070,10 @@ def main():
                 update_views(cfg, db)
             except Exception as e:
                 print(f"views update failed: {e}")
+        try:
+            daily_report(cfg, db)
+        except Exception as e:
+            print(f"daily report failed: {e}")
     elif cmd == "find":  # look for new campaigns and open a GitHub issue for each good one
         sf = cloud.rewards_storage_state_path() if cloud.IS_CLOUD else None
         finder.scan(ROOT, cloud.STATE_DIR or ROOT, sf)

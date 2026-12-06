@@ -33,9 +33,14 @@ def _ts(t: float) -> str:
     return f"{int(h)}:{int(m):02d}:{s:05.2f}"
 
 
+YELLOW = "&H0000FFFF&"   # ASS colours are &HBBGGRR
+
+
 def write_ass(words: list[tuple[float, float, str]], path: str, y: int, banned: list[str] = (),
-              font: str = "Arial Black") -> str:
-    """Chunks of up to 3 words (short pauses split chunks), big white text with a thick black outline at height y.
+              font: str = "Arial Black", hook: str | None = None, hook_y: int = 300, hook_secs: float = 3.5) -> str:
+    """Chunks of up to 3 words (short pauses split chunks), big white text with a thick black outline at height y;
+    the word being spoken right now is yellow and slightly bigger (the style that keeps people reading).
+    hook: optional on-screen hook (lines separated by \\n) shown centred at hook_y for the first hook_secs.
     Returns the plain transcript (used by the rule checker)."""
     chunks, cur = [], []
     for w in words:
@@ -52,13 +57,24 @@ def write_ass(words: list[tuple[float, float, str]], path: str, y: int, banned: 
         return text
 
     lines = []
+    if hook:
+        text = "\\N".join(mask(x) for x in hook.upper().splitlines() if x.strip())
+        lines.append(f"Dialogue: 1,{_ts(0)},{_ts(hook_secs)},Hook,,0,0,0,,{{\\pos(540,{hook_y})}}{text}")
     for i, ch in enumerate(chunks):
         start = ch[0][0]
         end = max(ch[-1][1], start + 0.25)
         if i + 1 < len(chunks):
             end = min(end + 0.15, chunks[i + 1][0][0])
-        text = mask(" ".join(x[2] for x in ch).upper())
-        lines.append(f"Dialogue: 0,{_ts(start)},{_ts(end)},Cap,,0,0,0,,{{\\pos(540,{y})}}{text}")
+        toks = [mask(x[2].upper()) for x in ch]
+        # One event per word: same chunk on screen, the current word highlighted.
+        for k in range(len(ch)):
+            ws = start if k == 0 else ch[k][0]
+            we = end if k + 1 == len(ch) else ch[k + 1][0]
+            if we - ws < 0.04:
+                continue
+            text = " ".join(f"{{\\c{YELLOW}\\fscx112\\fscy112}}{t}{{\\r}}" if j == k else t
+                            for j, t in enumerate(toks))
+            lines.append(f"Dialogue: 0,{_ts(ws)},{_ts(we)},Cap,,0,0,0,,{{\\pos(540,{y})}}{text}")
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -68,6 +84,7 @@ WrapStyle: 2
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,{font},84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,3,5,40,40,0,1
+Style: Hook,{font},76,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,8,3,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

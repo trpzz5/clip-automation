@@ -5,26 +5,41 @@ submits each reel to its campaign on **Content Rewards**. It runs **in the cloud
 can be off.
 
 ## What happens every hour (on GitHub)
-1. **Post** the next ready clip, up to **10 a day** (resets at midnight India time), at least 50 minutes apart,
-   rotating through the campaigns. Clips from ended campaigns are dropped, never posted.
+1. **Post** the next ready clip, up to **10 a day** (resets at midnight India time), at least 70 minutes apart,
+   only between **9 PM and 9 AM India time** (10:30 AM–10:30 PM New York, when the US audience the campaigns pay
+   for is awake), rotating through the campaigns. Clips from ended campaigns are dropped, never posted.
+   Every 3 hours it reads each campaign's Content Rewards page: a campaign that is **paused / out of budget** gets
+   no posts and no new clips until it is live again (posting there would earn nothing).
 2. **Submit** it to its campaign on Content Rewards straight away (some campaigns require it within 30 minutes).
 3. **Make new clips** until each campaign has enough for its remaining slots: its deadline, or 10 days ahead.
    Moments are picked from each stream's **loudest spikes** (reactions, fights, hype), with the big moment about 12 s in.
-   Each clip gets an on-screen hook, a caption hook, a call-to-action, and the campaign's required hashtags and mentions.
+   **Reel style:** 2-second cold open on the peak moment; the **streamer's facecam large on top** with the game below
+   (or, with no facecam, the gameplay zoomed to fill the middle of the screen); big **word-by-word captions with the
+   spoken word in yellow**; an on-screen hook; audio levelled to Instagram's loudness; everything kept clear of
+   Instagram's buttons and caption area. The cover image is the peak moment with the hook on it.
+   **Caption:** a hook line, a short clean title, the creator credit / required mentions, a call-to-action, and at
+   most **5 hashtags** (Instagram's limit) — required ones first, then topic tags; no catch-all tags like #viral.
 4. **Save progress** to the `state` branch, then start the next run about an hour later (a backup for GitHub's timer).
-5. **Once a day** (~9 AM India time): look for **new campaigns** on Content Rewards, and 4× a day: update view counts.
+5. **Once a day** (~9 AM India time): post the **daily report** and look for **new campaigns** on Content Rewards;
+   4× a day: update view counts.
 
 ## What you do (from your phone)
 | You get | What it means | What to do |
 |---|---|---|
 | Issue **"New campaign: …"** (label `campaign`) | A new gaming/streamer campaign that pays for Instagram | Reply **`approve`** to auto-join it and start clipping, or **`skip`** |
 | Issue **"⚠️ Clip system needs attention"** (label `alert`) | A run failed (usually an expired login) | Ask Claude to fix it; the issue closes by itself once runs work again |
+| A comment on **"📊 Daily clip report"** (label `report`) | Every morning: reels posted, views, which campaigns are live/paused, clips in stock | Nothing, unless it shows ⚠️ |
 
 Turn on GitHub notifications: GitHub app → Profile → Settings → Notifications, and **Watch → All Activity** on this repo.
 
 ## Campaigns (`campaigns/*.yaml`)
 One file per joined campaign: sources (approved streams), rules, caption parts, hooks, deadline.
 Set `active: false` to pause one. Campaigns approved from an issue are added here automatically.
+
+**YouTube-only campaigns (`youtube_only: true`, e.g. Freecash):** YouTube refuses GitHub's servers ("Sign in to
+confirm you're not a bot") unless the repo has a **`YT_COOKIES`** secret (a YouTube login for the downloader,
+best from a spare Google account). Without it the cloud simply skips making clips for these campaigns (they get no
+share of the daily posts); add the secret and they're clipped like the others, fully in the cloud.
 
 ## Settings (`config.yaml`)
 `max_posts_per_day`, `min_minutes_between_posts`, and under `cloud:` → `max_new_clips_per_run`, `ready_stock`, `stock_days`.
@@ -34,6 +49,7 @@ Set `active: false` to pause one. Campaigns approved from an issue are added her
 - `CR_STATE`: saved Content Rewards login (refreshed by each run). If it expires, sign in again on the PC
   (`python run.py login-rewards`) and re-save it (`.\set_cloud_secrets.ps1 rewards`).
 - `STATE_KEY`: encryption key for saved progress.
+- `YT_COOKIES` (optional): YouTube cookies.txt so YouTube-only campaigns work in the cloud (see Campaigns).
 
 ## Manual controls (GitHub → Actions → clip-pipeline → Run workflow)
 - **mode = auto**: a normal run. **dry_run**: make clips only. **check**: test logins and view tracking.

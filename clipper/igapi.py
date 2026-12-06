@@ -68,10 +68,15 @@ def _wait_ready(container_id: str, token: str, timeout_s: int = 900) -> None:
     raise IGError("Instagram took too long to process the video")
 
 
-def post_reel(video_path: str, caption: str, token: str, video_url: str | None = None) -> str:
-    """Upload a vertical video as a Reel and publish it. Returns the reel permalink."""
+def post_reel(video_path: str, caption: str, token: str, video_url: str | None = None,
+              thumb_offset_ms: int | None = 1000) -> str:
+    """Upload a vertical video as a Reel and publish it. Returns the reel permalink.
+    thumb_offset_ms: the frame used as the cover - 1 s in = the peak moment (cold open) with the hook text on it,
+    which is what shows on the profile grid and in shares."""
     user_id = me(token)["user_id"]
     base = {"media_type": "REELS", "caption": caption, "share_to_feed": "true", "access_token": token}
+    if thumb_offset_ms is not None:
+        base["thumb_offset"] = str(int(thumb_offset_ms))
     media_url = f"{_graph(token)}/{API_VERSION}/{user_id}/media"
     c = None
     if video_url:  # 1) Instagram downloads the clip from public storage itself (works reliably)
@@ -102,15 +107,20 @@ def recent_media_views(token: str, limit: int = 50) -> dict[str, int]:
     user_id = me(token)["user_id"]
     d = _call("GET", f"{_graph(token)}/{API_VERSION}/{user_id}/media",
               {"fields": "id,permalink,media_product_type", "limit": limit, "access_token": token})
-    out = {}
-    for m in d.get("data", []):
-        for metric in ("views", "plays"):
+    out, errors = {}, []
+    items = d.get("data", [])
+    for m in items:
+        for metric in ("views", "plays", "ig_reels_aggregated_all_plays_count"):
             try:
                 ins = _call("GET", f"{_graph(token)}/{API_VERSION}/{m['id']}/insights", {"metric": metric, "access_token": token})
                 val = ins["data"][0]["values"][0]["value"] if ins.get("data") else None
                 if val is not None:
                     out[m["permalink"].rstrip("/")] = int(val)
                     break
-            except Exception:
+            except Exception as e:
+                errors.append(f"{metric}: {str(e)[:220]}")
                 continue
+    print(f"  [views] {len(items)} recent posts listed, views read for {len(out)}")
+    if items and not out and errors:
+        print(f"  [views] Instagram refused the view counts, first error: {errors[0]}")
     return out

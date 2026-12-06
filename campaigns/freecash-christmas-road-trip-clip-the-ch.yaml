@@ -2,7 +2,12 @@
 name: Freecash Christmas Road Trip – Clip the Chaos 🎅🚐
 platform: Content Rewards
 campaign_url: https://contentrewards.com/c/campaigns/cd7530ed-5e39-4d58-b418-75a8206ba4ae
-active: false  # paused 2026-12-06: YouTube-only sources, which YouTube blocks in the cloud
+active: true
+# Its footage is only on YouTube, and YouTube blocks GitHub's servers ("confirm you're not a bot") unless the
+# repo has a YT_COOKIES secret (a YouTube login for yt-dlp). Without it the cloud doesn't try to make clips for
+# it (no failed downloads, no share of the daily posts); with it, it is clipped like any other campaign.
+youtube_only: true
+ends: 2026-12-25               # road trip streams 24/7 "until Christmas"
 games: []
 rules_text: '
 
@@ -85,8 +90,7 @@ rules_text: '
   Clippers with US audiences on TikTok, Reels or Shorts. You know how to spot the best moment in a long stream and turn it
   into a punchy, captioned short with a strong hook. Reaction, challenge and IRL content experience is a plus.'
 sources:
-- https://www.youtube.com/@official.freecash/streams
-- https://www.youtube.com/watch?v=FZ-5r0WKXHs&t=1519s
+- https://www.youtube.com/@official.freecash/streams   # full VODs (Day N / Night N), newest first
 videos_per_source: 6
 clips_per_video: 8
 max_video_age_days: 30
@@ -98,8 +102,8 @@ rules:
   - tiktok
   - youtube
   required_hashtags: []
-  required_mentions:
-  - '@official'
+  required_mentions: []        # '@official' was a cut-off handle; the real rule is to mention "Freecash"
+  caption_must_include_any: ["Freecash"]
   captions_required: false
   banned_words:
   - fuck
@@ -111,5 +115,14 @@ rules:
   - porn
   - nsfw
   min_views_for_payout: 1000
-caption_template: '🎮 Freecash Christmas Road Trip – Clip the  on stream: {title}'
+# No stream title in the caption (titles carry "$100K in Gifts"; the brief bans money talk).
+caption_template: "🎅🚐 Freecash Christmas Road Trip: New York to LA in an RV, live until Christmas"
+# Hooks match the brief's "what to clip" list. No earnings claims, no "you can win" promises.
+screen_hooks: ["HIS REACTION THOUGH", "THEY DID NOT EXPECT THIS", "THIS GOT CHAOTIC", "RV LIFE IS NOT EASY",
+               "WAIT FOR IT", "THE PAIN IS REAL"]
+caption_hooks: ["Their reaction to this 😭", "Day on the road in a Freecash RV 🚐", "This challenge got out of hand 🔥",
+                "Road trip chaos, live 🎅", "You have to see this reaction 😳"]
+ctas: ["LIVE 24/7 on YouTube: @official.freecash 🎥", "Follow for more road trip moments 🚐",
+       "Would you have done this? Comment below 👇"]
+viral_hashtags: ["#freecash", "#roadtrip", "#christmas", "#rvlife", "#irl", "#reels", "#explorepage"]
 added_by: finder

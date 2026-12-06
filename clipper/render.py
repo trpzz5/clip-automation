@@ -28,14 +28,30 @@ def write_srt(cues, start: float, end: float, path: str) -> str:
     return " ".join(texts)
 
 
+def layout(has_facecam: bool, full_frame: bool) -> dict:
+    """Where things go on the 1080x1920 reel. Everything important stays out of Instagram's own UI:
+    the top ~200 px (Reels header) and the bottom ~320 px (name, caption, audio) plus the right-hand buttons.
+    - "cam":  streamer's face large on top (0-700), gameplay below (700-1920)
+    - "zoom": no facecam found -> gameplay zoomed to fill a 1080x1000 panel in the middle (440-1440), so it is
+              big on a phone instead of a thin strip; blurred copy behind
+    - "full": the whole frame letterboxed (656-1264) - used when a campaign requires something that might sit at
+              the edge of the screen (e.g. "facecam must be visible") and we couldn't find it to put it on top."""
+    if has_facecam:
+        return {"mode": "cam", "hook_y": 700, "cap_y": 1290, "overlay_y": 1420}
+    if full_frame:
+        return {"mode": "full", "hook_y": 420, "cap_y": 1150, "overlay_y": 1272}
+    return {"mode": "zoom", "hook_y": 290, "cap_y": 1320, "overlay_y": 1445}
+
+
 def render_reel(src: str, out_path: str, *, facecam: dict | None, cold_open_at: float | None,
-                ass_name: str | None, overlay_png: str | None, hook_text: bool) -> None:
+                ass_name: str | None, overlay_png: str | None, lay: dict) -> None:
     """The stand-out reel format:
     - cold open: 2 s of the peak moment first, then the whole clip (cold_open_at = peak time in the segment)
-    - facecam found: streamer's face large on top (1080x700), gameplay centre-cropped below (1080x1220);
-      otherwise gameplay letterboxed on a blurred background
-    - hook text shown for the first 3.5 s, word-by-word captions (ASS file), campaign overlay at the bottom."""
+    - layout from layout(): facecam on top, zoomed gameplay, or full frame
+    - hook + word-by-word captions come from one ASS file; campaign overlay where the layout puts it
+    - audio normalised to -14 LUFS (Instagram's loudness), so quiet streams aren't skipped and loud ones don't clip."""
     work = os.path.dirname(os.path.abspath(out_path))
+    loud = "loudnorm=I=-14:TP=-1.5:LRA=11"
     parts = []
     if cold_open_at is not None:
         p0, p1 = max(0.0, cold_open_at), max(0.0, cold_open_at) + 2.0
@@ -46,42 +62,38 @@ def render_reel(src: str, out_path: str, *, facecam: dict | None, cold_open_at: 
                   "[0:a]asplit=2[aa][ab]",
                   f"[aa]atrim=start={p0:.2f}:end={p1:.2f},asetpts=PTS-STARTPTS[a1]",
                   "[ab]asetpts=PTS-STARTPTS[a2]",
-                  "[a1][a2]concat=n=2:v=0:a=1[aout]"]
-        vin, amap = "[vin]", "[aout]"
+                  f"[a1][a2]concat=n=2:v=0:a=1,{loud}[aout]"]
     else:
-        parts.append("[0:v]fps=30[vin]")
-        vin, amap = "[vin]", "0:a?"
-    if facecam:
+        parts += ["[0:v]fps=30[vin]", f"[0:a]{loud}[aout]"]
+    vin = "[vin]"
+    mode = lay["mode"]
+    if mode == "cam":
         f = facecam
         parts += [f"{vin}split=2[s1][s2]",
                   f"[s1]crop={f['w']}:{f['h']}:{f['x']}:{f['y']},scale=1080:700:force_original_aspect_ratio=increase,"
                   "crop=1080:700[top]",
                   "[s2]crop='min(iw,ih*1080/1220)':ih,scale=1080:1220[bot]",
                   "[top][bot]vstack=inputs=2,setsar=1[base]"]
-        hook_y, overlay_y = 700, 1740      # hook sits on the seam between face and gameplay
+    elif mode == "zoom":
+        parts += [f"{vin}split=2[s1][s2]",
+                  "[s1]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=20:2[bg]",
+                  "[s2]scale=1080:1000:force_original_aspect_ratio=increase,crop=1080:1000[fg]",
+                  "[bg][fg]overlay=0:440,setsar=1[base]"]
     else:
         parts += [f"{vin}split=2[s1][s2]",
                   "[s1]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=20:2[bg]",
                   "[s2]scale=1080:-2:force_original_aspect_ratio=decrease[fg]",
                   "[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1[base]"]
-        hook_y, overlay_y = 330, 1270
     cur = "[base]"
     if overlay_png:
-        parts += ["[1:v]scale=960:-1[ov]", f"{cur}[ov]overlay=(W-w)/2:{overlay_y}[wov]"]
+        parts += ["[1:v]scale=960:-1[ov]", f"{cur}[ov]overlay=(W-w)/2:{lay['overlay_y']}[wov]"]
         cur = "[wov]"
-    chain = []
-    if hook_text:
-        chain.append("drawtext=textfile=hook.txt:fontfile=hook.ttf:fontsize=76:fontcolor=white:borderw=7:"
-                     f"bordercolor=black:line_spacing=12:x=(w-text_w)/2:y={hook_y}-text_h/2:enable='lt(t,3.5)'")
-    if ass_name:
-        chain.append(f"subtitles={ass_name}")
-    parts.append(f"{cur}{',' + ','.join(chain) if chain else 'null'}[v]".replace("[wov],", "[wov]").replace(
-        "[base],", "[base]"))
+    parts.append(f"{cur}subtitles={ass_name}[v]" if ass_name else f"{cur}null[v]")
     inputs = ["-i", os.path.abspath(src)] + (["-i", os.path.abspath(overlay_png)] if overlay_png else [])
     cmd = [FFMPEG, "-y", "-hide_banner", "-loglevel", "error", *inputs,
            "-filter_complex", ";".join(parts),
-           "-map", "[v]", "-map", amap, "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
-           "-maxrate", "4500k", "-bufsize", "9000k", "-pix_fmt", "yuv420p", "-r", "30",
+           "-map", "[v]", "-map", "[aout]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+           "-maxrate", "6000k", "-bufsize", "12000k", "-pix_fmt", "yuv420p", "-r", "30",
            "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-movflags", "+faststart", os.path.basename(out_path)]
     subprocess.run(cmd, cwd=work, check=True)
 

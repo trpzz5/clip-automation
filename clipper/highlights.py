@@ -22,6 +22,9 @@ def _download_audio(url: str, start: float, end: float, out_dir: str) -> str:
     opts = {"quiet": True, "no_warnings": True, "noprogress": True, "ffmpeg_location": FFMPEG,
             "format": "audio_only/bestaudio/worst", "outtmpl": os.path.join(out_dir, "audio.%(ext)s"),
             "download_ranges": download_range_func(None, [(start, end)]), "overwrites": True}
+    from .sources import BASE_OPTS
+    if BASE_OPTS.get("cookiefile"):
+        opts["cookiefile"] = BASE_OPTS["cookiefile"]
     with yt_dlp.YoutubeDL(opts) as y:
         y.download([url])
     return next(os.path.join(out_dir, f) for f in os.listdir(out_dir) if f.startswith("audio."))

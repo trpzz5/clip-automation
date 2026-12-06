@@ -36,6 +36,7 @@ jobs:
       STATE_KEY: ${{ secrets.STATE_KEY }}
       IG_TOKEN: ${{ secrets.IG_TOKEN }}
       CR_STATE: ${{ secrets.CR_STATE }}
+      YT_COOKIES: ${{ secrets.YT_COOKIES }}
       GH_TOKEN: ${{ github.token }}
       PYTHONIOENCODING: utf-8
       CLIP_MODE: ${{ github.event.inputs.mode || 'auto' }}
