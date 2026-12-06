@@ -1,0 +1,123 @@
+# Added automatically after you approved it on 2026-12-06. Review anytime.
+name: babyysel — Clipping
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/4de95d72-d3d8-4d0f-969a-d3a330e69ed0
+active: true
+games: []
+rules_text: '
+
+  WHERE TO CLIP FROM (in priority order):
+
+  1. INSTAGRAM STORY HIGHLIGHTS on @_babyy_sel. This is the #1 source, start here.
+
+  2. YouTube @_babyy_sel
+
+  3. Everything else: Instagram posts/Reels, TikTok @babyysel, etc.
+
+  Deliverables
+
+  Short vertical clips of babyysel. Under 60 seconds.
+
+  babyysel must be the main focus. Not just the intro.
+
+  Streamer-style edits. Fast cuts. Hook in the first second. No dead air.
+
+  Edit in your own style. Trends and captions are welcome.
+
+  Personality first: blunt, sarcastic, deadpan, ridiculous, bro jokes.
+
+  Aesthetic moments: outfits, glam, good lighting.
+
+  Bonus for Vancouver or Canada moments.
+
+  What to look for
+
+  Bro humor
+
+  Iconic, main character energy
+
+  Funny camera angles
+
+  Funny reactions
+
+  Safe thirst traps
+
+  Mild roasts
+
+  Rules
+
+  Post only on TikTok, Reels (Instagram and Facebook), YouTube Shorts and X.
+
+  Say "babyysel" in the caption or on-screen text.
+
+  Use #babyysel in every caption.
+
+  Tag babyysel everywhere.
+
+  Most of your audience must be in the US, Canada, the UK or Australia.
+
+  Use English captions and on-screen text.
+
+  No fake or botted views.
+
+  No unedited reuploads of full videos.
+
+  No politics.
+
+  Good to know
+
+  babyysel has a stutter, feel free to highlight that.
+
+  Tips
+
+  Start a fan page like babyyselClips or babyyselDaily.
+
+  Tag US or Canada locations when it fits.
+
+  Get creative and write your own storyline!
+
+  IMPORTANT: mention other streamers (RayAsianBoy, Sophie Rain, etc)
+
+  Example captions
+
+  Female RayAsianBoy?
+
+  Asian Sophie Rain? (for thirst traps)
+
+  Asian Wendy Ortiz? Petite and says everything w zero emotion💀
+
+  why she holding her drink like that💀
+
+  shorty thought she ate'
+sources:
+- https://www.youtube.com/@_babyy_sel
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 60
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  - x
+  required_hashtags:
+  - '#1'
+  - '#babyysel'
+  required_mentions:
+  - '@_babyy_sel'
+  - '@babyysel'
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 babyysel — Clipping on stream: {title}'
+added_by: finder
