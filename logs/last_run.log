@@ -1,41 +1,35 @@
+  stock plan: Nogla $5,000 Clipping Campaign: 0 ready / target 34 (10 day(s) of posting left in the plan) -> make 34
+  stock plan: $2,500 SkiiMaskTimmy Streamer Campaign: 0 ready / target 34 (10 day(s) of posting left in the plan) -> make 34
+  stock plan: YourRAGE $7,500 Pool Campaign: 0 ready / target 34 (10 day(s) of posting left in the plan) -> make 34
 
-replacing 80 stored clip(s) made in an older style with 'standout' reels
-  stock plan: $8,000 Clixmas x JBL Clipping Campaign: 0 ready / target 25 (10 day(s) of posting left in the plan) -> make 25
-  stock plan: Nogla $5,000 Clipping Campaign: 0 ready / target 25 (10 day(s) of posting left in the plan) -> make 25
-  stock plan: $2,500 SkiiMaskTimmy Streamer Campaign: 0 ready / target 25 (10 day(s) of posting left in the plan) -> make 25
-  stock plan: YourRAGE $7,500 Pool Campaign: 0 ready / target 25 (10 day(s) of posting left in the plan) -> make 25
-
-== $8,000 Clixmas x JBL Clipping Campaign ==
-  [highlights] scanning audio 0-48881s of v2949876699…
-  [highlights] picked 8 loudest moment(s)
-  clip '🎄  (GOLD SKIN DROPS) FORTNITE LIVE EVENT & NEW INFINITE SEAS' 36261-36292s
+== Nogla $5,000 Clipping Campaign ==
+  [highlights] picked 9 loudest moment(s)
+  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 8506-8537s
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[0;93m2026-12-06 09:25:13.393001051 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-06 10:12:20.581943681 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
     style: facecam not found (classic layout), cold open yes, captions yes
     -> ready
-  clip '🎄  (GOLD SKIN DROPS) FORTNITE LIVE EVENT & NEW INFINITE SEAS' 1071-1102s
+  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 7853-7884s
     style: facecam not found (classic layout), cold open yes, captions yes
     -> ready
-  clip '🎄  (GOLD SKIN DROPS) FORTNITE LIVE EVENT & NEW INFINITE SEAS' 37723-37754s
+  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 3708-3739s
+    style: facecam on top, cold open yes, captions yes
+    -> ready
+  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 2705-2736s
+    style: facecam on top, cold open yes, captions yes
+    -> ready
+  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 5075-5106s
+    style: facecam on top, cold open yes, captions yes
+    -> ready
+  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 7083-7114s
     style: facecam not found (classic layout), cold open yes, captions yes
     -> ready
-  clip '🎄  (GOLD SKIN DROPS) FORTNITE LIVE EVENT & NEW INFINITE SEAS' 37674-37705s
+  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 6724-6755s
     style: facecam not found (classic layout), cold open yes, captions yes
     -> ready
-  clip '🎄  (GOLD SKIN DROPS) FORTNITE LIVE EVENT & NEW INFINITE SEAS' 37199-37230s
-    style: facecam not found (classic layout), cold open yes, captions yes
+  clip 'PLAYING CREATOR MADE FORTNITE GAMES WITH PASTA AND EMEROME 👍' 5174-5205s
+    style: facecam on top, cold open yes, captions yes
     -> ready
-  clip '🎄  (GOLD SKIN DROPS) FORTNITE LIVE EVENT & NEW INFINITE SEAS' 36481-36512s
-    style: facecam not found (classic layout), cold open yes, captions yes
-    -> ready
-  clip '🎄  (GOLD SKIN DROPS) FORTNITE LIVE EVENT & NEW INFINITE SEAS' 16770-16801s
-    style: facecam not found (classic layout), cold open yes, captions yes
-    -> ready
-  clip '🎄  (GOLD SKIN DROPS) FORTNITE LIVE EVENT & NEW INFINITE SEAS' 39539-39570s
-    style: facecam not found (classic layout), cold open yes, captions yes
-    -> ready
-  [highlights] scanning audio 0-17303s of v2949268813…
-  [highlights] picked 8 loudest moment(s)
 
 made 8 new clip(s) this run (limit reached); the rest continue next run
 outside the posting hours (18:00-8:00 India time, US daytime); clips wait
