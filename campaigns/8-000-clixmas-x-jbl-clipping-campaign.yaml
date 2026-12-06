@@ -1,0 +1,76 @@
+# Added automatically after you approved it on 2026-12-06. Review anytime.
+name: $8,000 Clixmas x JBL Clipping Campaign
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/8919a588-b5d7-41a8-8073-e0eabb1773e8
+active: true
+games: []
+rules_text: "\nCaption must include #Clix\n0\nviews\n$8,000 Clixmas x JBL Clipping Campaign — Reach Campaign\nReach\nCampaigns\n\
+  /\n$8,000 Clixmas x JBL Clipping Campaign\nBack to Reach\nLive\nA Reach Campaign · Powered by Clix\n$8,000 Clixmas x JBL\
+  \ Clipping Campaign\nMin Views (MVR)\n10,000\nPlatforms\nAudience\nEnglish Speaking\nCreator\nClix\nJoin Campaign\nJoin\
+  \ Discord\nCampaign Budget\nRefresh\n$\n—\n/\n$\n—\n—\n%\n—\nSubmissions\n—\nApproved\n—\nTotal Views\n—\nPaid Out\nEarnings\n\
+  Per-platform payout rates\nTikTok\n$1\n/1K views\n$10\n Min\n$500\n Max\nInstagram\n$1\n/1K views\n$10\n Min\n$500\n Max\n\
+  YouTube\n$1\n/1K views\n$10\n Min\n$500\n Max\nX\n$1\n/1K views\n$10\n Min\n$500\n Max\nGuidelines\nRequirements\nResources\n\
+  How To Earn\nGet paid\nAccount creation\nTargeting USA\nRules\nFinal rules\nRequirements\nBefore you post your first clip,\
+  \ review these requirements. Videos that don&#39;t meet every requirement won&#39;t be approved for payout.\nContent \n\
+  must\n be sourced from \nClix&#39;s Clixmas x JBL event\n, from when the stream starts on \nDec 5th 12PM CT\n onwards.\n\
+  Submitted videos \nmust\n feature \nClix&#39;s Clixmas x JBL event\n as the \nmain focus\n.\nVideos can only be posted on\
+  \ \nTikTok\n, \nInstagram Reels\n, \nYouTube Shorts\n, and \nX\n.\nAudience must be at least \n50% native English-speaking\
+  \ countries\n (USA, CA, AU, UK, NZ).\nYour captions must use the hashtag: #Clix\nPayouts start once your video hits the\
+  \ \nMinimum View Requirement\n (10,000 views) and is approved.\nThe \nJBL logo watermark\n must be visible for the entire\
+  \ video (file under resources)\nAn account&#39;s usual audience \nmust not\n be in a \nvastly different niche\n. (e.g. posting\
+  \ Clix clips on a \nbird watching profile\n may make your video \nsubject to rejection\n)\nVideos \ncannot\n portray Clix\
+  \ or JBL in a negative light.\nViews and engagement \ncannot\n be manipulated in any way. (Botting, Reposts, Collab Posts,\
+  \ ETC.)\nNo logos\n of any kind, \nexcept the provided JBL logos\n.\nNo hate farming. Clips cut to provoke pile-ons, rage-bait\
+  \ captions and drama framing are rejected even when they perform.\nWhat to look for:\nFunny moments\n from Clix&#39;s \n\
+  Clixmas x JBL\n stream.\nMemorable quotes\n from Clix&#39;s \nClixmas x JBL\n stream.\nOther \nreactions\n or \nstandout\
+  \ moments\n from Clix&#39;s \nClixmas x JBL\n stream.\nResources\nFootage/Twitch\nLogo/Watermark\nGet paid\nAll payouts\
+  \ run through Whop&#39;s Content Rewards. Here&#39;s the flow from posting to cash-out.\nOpen The Content Rewards App\n\
+  You&#39;ll find it inside the Whop Community. This is where you submit your clip links and track approval status.\nVerify\
+  \ Your Whop Account\nBefore you can be paid, you need to verify your account by connecting your socials. Go to Whop → Settings\
+  \ → Connected Accounts.\nSubmit Your Video Links\nOnce verified, head back to Content Rewards and paste the link to every\
+  \ Clix clip you&#39;ve posted. Submit within \n30 minutes\n of posting.\nHit MVR And Get Approved\nOnce your video crosses\
+  \ the Minimum View Requirement and an approver signs off, your payout queues up automatically.\nQuestions? Open a support\
+  \ ticket in the Reach Discord. For Whop-specific issues such as payouts or account verification, contact Whop support.\n\
+  Account creation\nIf you don&#39;t already have a relevant clipping page with 100+ followers, we strongly recommend setting\
+  \ up a dedicated Clix clipping account.\nIf you have a pre-existing account in a relevant niche, you can skip account creation.\n\
+  Create Fresh Accounts\nMake new accounts on TikTok, Instagram, YouTube, and X.\nPick a Campaign-Related Username\nUse a\
+  \ name related to Clix. Examples: \nClixClips\n, \nClixDaily\n, \nClixMoments\n, or \nClixReels\n.\nSet a Profile Picture\n\
+  Use the campaign thumbnail or official Clix artwork.\nTargeting USA\nTo help meet the audience requirement:\nUse English-language\
+  \ captions and on-screen text.\nAvoid country-specific slang from outside the target regions.\nTag US locations only when\
+  \ relevant to the content.\nIf you have access to audience insights, check whether your historical audience is primarily\
+  \ from the USA, UK, CA, AU, or NZ.\nFinal rules\nMeet every quality standard listed in the Requirements article.\nSubmit\
+  \ Clix clips within 30 minutes of posting.\nRead every section of this page before posting your first clip.\nOne strike\
+  \ and you&#39;re out.\n Botting views, AI-generated content, or any attempt to game the system removes you from every Reach\
+  \ campaign permanently.\nReach\n· A campaign hub for top creators\nHome\nDiscord\nWhop"
+sources:
+- https://www.twitch.tv/clix/videos?filter=archives&sort=time
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  - x
+  required_hashtags:
+  - '#39'
+  - '#Clix'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 10000
+  caption_must_include_any:
+  - clix
+caption_template: '🎮 clix on stream: {title}'
+added_by: finder
