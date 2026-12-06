@@ -418,10 +418,32 @@ def _campaign_mode(cfg, db) -> None:
     for name, t in targets.items():
         print(f"  stock plan: {name[:40]}: {t['waiting']} ready / target {t['target']} "
               f"({t['days']} day(s) of posting left in the plan) -> make {t['need']}")
-    # Campaigns that need the most clips go first.
-    for camp in sorted(camps, key=lambda c: -targets.get(c["name"], {}).get("need", 0)):
+    # The per-run clip limit is SHARED between campaigns: the campaign with the fewest ready clips (then the
+    # soonest deadline) goes first, and each gets an equal slice in the first pass. Before this, the first
+    # campaign used the whole limit every run and the others starved (YourRAGE sat at 0 clips).
+    order = sorted(camps, key=lambda c: (targets.get(c["name"], {}).get("waiting", 0),
+                                         targets.get(c["name"], {}).get("days", 99)))
+    needy = [c for c in order if targets.get(c["name"], {}).get("need", 0) > 0
+             and (not cfg.get("_only_camp") or c["name"] == cfg["_only_camp"])]
+    budget = cfg.get("max_new_clips_per_run") or 0
+    share = -(-budget // len(needy)) if budget and needy else None   # ceil
+    made_for = {}
+    _stock_pass(cfg, db, order, targets, made_for, share)
+    if share is not None and cfg.get("_made", 0) < budget:
+        _stock_pass(cfg, db, needy, targets, made_for, None, quiet=True)   # leftover budget, same order
+
+
+def _stock_pass(cfg, db, camps, targets, made_for, share, quiet=False) -> None:
+    for camp in camps:
         rules = camp["_rules"]
-        print(f"\n== {camp['name']} ==")
+        if quiet:
+            left = targets.get(camp["name"], {}).get("need", 0) - made_for.get(camp["name"], 0)
+            if left <= 0 or campaign_ended(camp) or campaign_paused(camp["name"]) or not can_make_here(cfg, camp) \
+                    or not rules.allows_instagram():
+                continue
+            print(f"\n== {camp['name']} (leftover budget) ==")
+        else:
+            print(f"\n== {camp['name']} ==")
         if not rules.allows_instagram():
             print("  skipped: campaign does not pay for Instagram posts")
             continue
@@ -436,15 +458,19 @@ def _campaign_mode(cfg, db) -> None:
             continue
         if cfg.get("_only_camp") and camp["name"] != cfg["_only_camp"]:
             continue
-        need = targets.get(camp["name"], {}).get("need", 0)
+        need = targets.get(camp["name"], {}).get("need", 0) - made_for.get(camp["name"], 0)
         if need <= 0:
-            print("  enough clips stored for its remaining slots")
+            if not quiet:
+                print("  enough clips stored for its remaining slots")
             continue
-        cfg["_camp_quota"], cfg["_camp_made"] = need, 0
+        quota = min(need, share) if share else need
+        cfg["_camp_quota"], cfg["_camp_made"] = quota, 0
         try:
             _stock_campaign(cfg, db, camp, rules)
         except CampaignStocked:
             print(f"  stocked {cfg['_camp_made']} new clip(s)")
+        finally:
+            made_for[camp["name"]] = made_for.get(camp["name"], 0) + cfg["_camp_made"]
 
 
 def _stock_campaign(cfg, db, camp, rules) -> None:
