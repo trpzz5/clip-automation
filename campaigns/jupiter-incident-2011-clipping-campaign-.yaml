@@ -1,0 +1,71 @@
+# Added automatically after you approved it on 2026-12-06. Review anytime.
+name: 'Jupiter Incident: 2011 — Clipping Campaign Guide'
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/1b047abd-7b04-42ba-abe0-fffbe3d5e156
+active: false
+games: []
+rules_text: '
+
+  Hook in the first second: a Kie jumpscare, the swarm, or your own scream
+
+  Use the hype moments too, like the hardstyle music near the end
+
+  Lean into the meme: black box, DECEASED crew lists
+
+  Make it clear the meme is a real Roblox game now
+
+  Name the game on screen: Jupiter Incident: 2011 on Roblox
+
+  Your own gameplay is preferred; clips of other creators are OK if you credit them in your caption
+
+  Hide the Roblox chat before you record
+
+  Add your own edits: captions, cuts, zooms. Never post raw footage
+
+  End on the game logo for 3+ seconds, or pin a comment naming the game
+
+  You can add the game''s voice lines and soundtrack; never fake footage or streamer audio
+
+  No AI-generated thumbnails or crew portraits
+
+  Add #2011jupiterincident #jupiterincident #roblox to your caption
+
+  Content requirements
+
+  Drafts require pre-approval before posting
+
+  Creator requirements
+
+  You run a Roblox, gaming or meme clip account on TikTok, YouTube Shorts or Reels, and you already know the 2011 Jupiter
+  Incident meme. You can turn raw gameplay or a creator''s video into a fast, captioned short that hooks in the first second,
+  and you post consistently. Your audience is mostly in the US, UK, Canada or Australia and actually engages: real comments,
+  real shares. Bonus points if you''ve clipped Steak, KreekCraft or Roblox horror games before, or if your edits already ride
+  trending sounds and formats.'
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags:
+  - '#jupiterincident'
+  - '#roblox'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 Jupiter Incident: 2011 — Clipping Campai on stream: {title}'
+added_by: finder
