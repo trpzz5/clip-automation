@@ -1,0 +1,91 @@
+# Added automatically after you approved it on 2026-12-06. Review anytime.
+name: Ikee Motola Clipping
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/d35cfa9e-70a6-4ecc-8fc7-8d81e3c0eccd
+active: false
+games: []
+rules_text: '
+
+  CLIPPER REQUIREMENTS
+
+  Your account
+
+  Username must have “ikee” in it — e.g. ikeeclips, dailyikee, ikeelives, ikeeclipz, etc.
+
+  Profile picture must be ikee’s face
+
+  Tagging
+
+  Instagram: tag @notikee in the bio and caption
+
+  TikTok: tag @perfumekidd and @notikee in the bio and caption
+
+  Audience requirements: Any audience
+
+  Bio links:
+
+  My perfume website — rafaelos.com
+
+  Source footage:
+
+  Clips may only be pulled from the provided Kick and Twitch streams. No other sources.
+
+  IMPORTANT:
+
+  ADD THE BANNER PROVIDED IN THE CAMPAIGN ASSESTS
+
+  What you can make
+
+  Viral stream clips (from the Kick and Twitch streams)
+
+  Memes related to his streaming content
+
+  Viral Talking head moments from his streams
+
+  IMPORTANT - (Lifestyle edits are strictly restricted)
+
+  Content requirements
+
+  Add link in bio
+
+  My perfume website — rafaelos.com
+
+  Copy link
+
+  Creator requirements
+
+  Ikee Motola (@notikee) is a Kick/Twitch streamer and digital creator with 365K+ followers across platforms, known for entertaining
+  content, lifestyle, and fragrance reviews. With his own fragrance brand (Rafaelos) and a growing online presence, he''s
+  launching a clipping campaign to expand his reach and connect with a wider audience.
+
+  813
+
+  views'
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags: []
+  required_mentions:
+  - '@notikee'
+  - '@perfumekidd'
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 Ikee Motola Clipping on stream: {title}'
+added_by: finder
