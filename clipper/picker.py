@@ -16,9 +16,12 @@ def _snap(t: float, cues, prefer: str) -> float:
     return best if abs(best - t) <= 4 else t
 
 
+TARGET_SECONDS = 30   # set from config `target_seconds`; short reels get watched to the end more often
+
+
 def target_length(rules: Rules) -> float:
-    # Aim for ~60s (user wants 30s–2min) but always inside the campaign window.
-    return float(min(max(60, rules.min_seconds + 5), rules.max_seconds - 3))
+    # Aim for TARGET_SECONDS, always inside the campaign's allowed length (2 s left for the cold open).
+    return float(min(max(TARGET_SECONDS, rules.min_seconds + 1), rules.max_seconds - 3))
 
 
 def from_heatmap(info: dict, rules: Rules, cues, count: int) -> list[tuple[float, float]]:

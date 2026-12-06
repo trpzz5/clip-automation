@@ -2,7 +2,7 @@
 name: babyysel — Clipping
 platform: Content Rewards
 campaign_url: https://contentrewards.com/c/campaigns/4de95d72-d3d8-4d0f-969a-d3a330e69ed0
-active: true
+active: false  # paused 2026-12-06: YouTube-only sources, which YouTube blocks in the cloud
 games: []
 rules_text: '
 

@@ -296,7 +296,8 @@ def approve(root: str, cid: str, storage_state: str) -> dict:
         "name": name,
         "platform": "Content Rewards",
         "campaign_url": CAMPAIGN.format(cid),
-        "active": bool(sources) and "Instagram" in (c["platforms"] or ["Instagram"]),
+        # Only Twitch sources can be clipped in the cloud (YouTube blocks GitHub's servers).
+        "active": bool(twitch) and "Instagram" in (c["platforms"] or ["Instagram"]),
         "games": [],
         "rules_text": all_text[:5000],
         "sources": sources,

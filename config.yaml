@@ -8,6 +8,15 @@ mode: auto
 max_posts_per_run: 1
 max_posts_per_day: 10
 min_minutes_between_posts: 50
+# Post only in US daytime (campaigns pay for US/UK views): 6 PM to 8 AM India time.
+posting_hours_ist: [18, 8]
+
+# Stand-out reel style: cold open on the peak, facecam large on top, word-by-word captions, ~30 s reels.
+reel_style: standout
+target_seconds: 30
+cold_open: true
+facecam_layout: true
+word_captions: true
 
 # Clip length bounds used when a campaign does not set its own (seconds).
 default_min_seconds: 30
@@ -57,4 +66,4 @@ cloud:
   stock_days: 10                # each campaign keeps clips for its share of posts until its deadline, max 10 days ahead
 
 # One-time: stored clips made before this moment were picked the old way and get replaced by smart picks.
-replace_stock_before: "2026-11-30T18:03:35Z"
+replace_stock_before: "2026-12-06T08:32:48Z"  # clips made before this use the old style and are replaced

@@ -14,7 +14,7 @@ from yt_dlp.utils import download_range_func
 
 from .ffmpeg import FFMPEG
 
-HOOK_AT = 12          # put the biggest spike ~12 s into the clip: a hook early, with a little context before
+HOOK_AT = 8           # put the biggest spike ~8 s into the clip: a hook early, with a little context before
 MIN_GAP = 45          # seconds between picked moments (no overlapping/duplicate clips)
 
 

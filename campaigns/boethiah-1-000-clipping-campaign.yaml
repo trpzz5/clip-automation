@@ -2,7 +2,7 @@
 name: Boethiah $1,000 Clipping Campaign
 platform: Content Rewards
 campaign_url: https://contentrewards.com/c/campaigns/205b530d-27cb-4efb-96c4-9f694283b9b1
-active: true
+active: false  # paused 2026-12-06: YouTube-only sources, which YouTube blocks in the cloud
 games: []
 rules_text: "\nyoutube.com/@Boethiah/videos\nOnly clip Boethiah's BONELAB videos!\nYour account must be branded around Boethiah,\
   \ including your @, display name, and profile picture.\nYour audience must be at least 50% native to qualify for payout.\

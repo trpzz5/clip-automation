@@ -35,7 +35,7 @@ for _s in (sys.stdout, sys.stderr):  # emoji in titles/captions must not crash W
     except Exception:
         pass
 
-from clipper import captions, cloud, compliance, finder, highlights, igapi, picker, poster, render, sources, submitter, viral  # noqa: E402
+from clipper import captions, cloud, compliance, facecam, finder, highlights, igapi, picker, poster, render, sources, submitter, subtitles, viral  # noqa: E402
 from clipper.db import DB  # noqa: E402
 from clipper.rules import Rules, build_rules  # noqa: E402
 
@@ -61,6 +61,7 @@ def load_cfg() -> dict:
         cfg["mode"] = os.environ["CLIP_MODE"]
     cfg["_made"] = 0
     cfg["_t0"] = time.time()
+    picker.TARGET_SECONDS = cfg.get("target_seconds", 30)
     return cfg
 
 
@@ -97,7 +98,7 @@ def mentions_game(info: dict, game: str) -> bool:
 # ---------------- clip one moment ----------------
 
 def process_clip(cfg, db, *, label, rules: Rules, info, cues, start, end, game=None, campaign=None,
-                 credit=None) -> str:
+                 credit=None, peak_at: float | None = None) -> str:
     url = info["webpage_url"]
     folder = os.path.join(ROOT, "output", slug(label), f"{info['id']}_{int(start)}")
     os.makedirs(folder, exist_ok=True)
@@ -105,14 +106,38 @@ def process_clip(cfg, db, *, label, rules: Rules, info, cues, start, end, game=N
     try:
         seg = sources.download_segment(url, start, end, folder)
         srt, transcript = None, ""
-        if cues and (cfg.get("burn_captions") or rules.captions_required):
-            transcript = render.write_srt(cues, start, end, os.path.join(folder, "subs.srt"))
-            srt = "subs.srt" if transcript else None
         out = os.path.join(folder, "clip.mp4")
         overlay = (campaign or {}).get("overlay_image")
+        overlay_path = os.path.join(ROOT, overlay) if overlay else None
         hook = viral.choose(campaign, f"{info['id']}_{int(start)}")
         has_hook = cfg.get("hook_text", True) and viral.prepare_text_files(folder, hook["screen"])
-        render.render(seg, out, srt, os.path.join(ROOT, overlay) if overlay else None, hook_text=has_hook)
+        if cfg.get("reel_style", "standout") == "standout":
+            # Stand-out format: cold open on the peak, facecam on top, word-by-word captions.
+            info_m = compliance.media_info(seg)
+            src_w, src_h = info_m.get("width") or 1920, info_m.get("height") or 1080
+            cam = facecam.find(seg, end - start, src_w, src_h) if cfg.get("facecam_layout", True) else None
+            cold = peak_at if (cfg.get("cold_open", True) and peak_at is not None and peak_at + 2 <= end - start) \
+                else None
+            ass = None
+            if cfg.get("word_captions", True):
+                words = subtitles.transcribe(seg)
+                if words:
+                    if cold is not None:
+                        words = subtitles.shift_for_cold_open(words, cold)
+                    font = "Arial Black" if os.name == "nt" else "DejaVu Sans"
+                    transcript = subtitles.write_ass(words, os.path.join(folder, "caps.ass"),
+                                                     y=1450 if cam else 1500, banned=rules.banned_words, font=font)
+                    ass = "caps.ass"
+            print(f"    style: facecam {'on top' if cam else 'not found (classic layout)'}, "
+                  f"cold open {'yes' if cold is not None else 'no'}, captions {'yes' if ass else 'no speech'}")
+            render.render_reel(seg, out, facecam=cam, cold_open_at=cold, ass_name=ass,
+                               overlay_png=overlay_path, hook_text=has_hook)
+            srt = ass
+        else:
+            if cues and (cfg.get("burn_captions") or rules.captions_required):
+                transcript = render.write_srt(cues, start, end, os.path.join(folder, "subs.srt"))
+                srt = "subs.srt" if transcript else None
+            render.render(seg, out, srt, overlay_path, hook_text=has_hook)
         os.remove(seg)
         caption = captions.build(game, info, transcript, rules, dict(campaign or {}, _viral=hook), credit,
                                  cfg.get("claude_model"))
@@ -188,9 +213,11 @@ def clip_video(cfg, db, info, *, label, rules, game=None, campaign=None, credit=
         except Exception as e:
             print(f"  [highlights] analysis failed ({e}); using evenly spaced moments")
             picks = None
+    smart = picks is not None
     if picks is None:
         picks = picker.pick(info, rules, cues, count=per_video, model=cfg.get("claude_model"), windows=windows)
     for start, end in picks:
+        peak_at = highlights.HOOK_AT if smart else None   # smart picks put the loudest moment ~HOOK_AT s in
         if db.seen(label, info["webpage_url"], start):
             continue
         if cfg.get("max_new_clips_per_run") and cfg["_made"] >= cfg["max_new_clips_per_run"]:
@@ -200,7 +227,7 @@ def clip_video(cfg, db, info, *, label, rules, game=None, campaign=None, credit=
         if cfg.get("ready_stock") and len(db.ready()) >= cfg["ready_stock"]:
             raise StopMaking
         if process_clip(cfg, db, label=label, rules=rules, info=info, cues=cues, start=start, end=end,
-                        game=game, campaign=campaign, credit=credit) == "ready":
+                        game=game, campaign=campaign, credit=credit, peak_at=peak_at) == "ready":
             made += 1
             if "_camp_quota" in cfg:
                 cfg["_camp_made"] += 1
@@ -421,6 +448,14 @@ def post_ready(cfg, db: DB) -> None:
                 break
             queue = forced
         clip_id, campaign, path, caption = queue[0]
+        window = cfg.get("posting_hours_ist")  # e.g. [18, 8] = 6 PM to 8 AM India time (US daytime)
+        if window and not force:
+            h = time.gmtime(time.time() + cfg.get("utc_offset_hours", 5.5) * 3600).tm_hour
+            a, b = window
+            inside = (a <= h < b) if a < b else (h >= a or h < b)
+            if not inside:
+                print(f"outside the posting hours ({a}:00-{b}:00 India time, US daytime); clips wait")
+                break
         if db.posts_today(cfg.get("utc_offset_hours", 5.5)) >= cfg["max_posts_per_day"]:
             print(f"daily post limit reached ({cfg['max_posts_per_day']} today; resets at midnight India time)")
             break
