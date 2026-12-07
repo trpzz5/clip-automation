@@ -1,27 +1,7 @@
-
-mode is dry_run: nothing posted. Review output/ then set mode: auto in config.yaml.
-  stock plan: $15,000 CORE GAMING Campaign: 0 ready / target 34 (10 day(s) of posting left in the plan) -> make 34
+next post allowed in 2 min (91 clip(s) waiting)
+  stock plan: $15,000 CORE GAMING Campaign: 8 ready / target 34 (10 day(s) of posting left in the plan) -> make 26
   stock plan: Nogla $5,000 Clipping Campaign: 50 ready / target 34 (10 day(s) of posting left in the plan) -> make 0
   stock plan: YourRAGE $7,500 Pool Campaign: 33 ready / target 34 (10 day(s) of posting left in the plan) -> make 1
-
-== $15,000 CORE GAMING Campaign ==
-  [highlights] scanning audio 0-24498s of v2951558522…
-  [highlights] picked 8 loudest moment(s)
-  clip '🔴HELLO🔴SICK AF🔴REVIEWING NOSTALGIA LUNCH EATS🔴THE REVIEWER🔴N' 12445-12476s
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[0;93m2026-12-07 16:43:51.992420874 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-    style: layout cam (facecam on top), cold open yes, captions yes
-    -> ready
-  clip '🔴HELLO🔴SICK AF🔴REVIEWING NOSTALGIA LUNCH EATS🔴THE REVIEWER🔴N' 22544-22575s
-    style: layout cam (facecam on top), cold open yes, captions yes
-    -> ready
-  clip '🔴HELLO🔴SICK AF🔴REVIEWING NOSTALGIA LUNCH EATS🔴THE REVIEWER🔴N' 22846-22877s
-    style: layout cam (facecam on top), cold open yes, captions yes
-    -> ready
-  clip '🔴HELLO🔴SICK AF🔴REVIEWING NOSTALGIA LUNCH EATS🔴THE REVIEWER🔴N' 22351-22382s
-    style: layout cam (facecam on top), cold open yes, captions yes
-    -> ready
-  stocked 4 new clip(s)
 
 == Arkheron - Early Access Live ==
   skipped: campaign ended 2026-12-02
@@ -32,6 +12,24 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 == $2,500 SkiiMaskTimmy Streamer Campaign ==
   skipped: paused on Content Rewards (Out of budget since Dec 1)
 
+== $15,000 CORE GAMING Campaign ==
+  [highlights] picked 8 loudest moment(s)
+  clip '🔴 COREMAS SOON 🔴 HOLIDAYS ARE HERE 🔴 FORTNITE WITH SILKY & J' 2949-2980s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-07 17:02:11.080371897 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+    style: layout zoom (no facecam found), cold open yes, captions yes
+    -> ready
+  clip '🔴 COREMAS SOON 🔴 HOLIDAYS ARE HERE 🔴 FORTNITE WITH SILKY & J' 16033-16064s
+    style: layout zoom (no facecam found), cold open yes, captions yes
+    -> ready
+  clip '🔴 COREMAS SOON 🔴 HOLIDAYS ARE HERE 🔴 FORTNITE WITH SILKY & J' 3565-3596s
+    style: layout cam (facecam on top), cold open yes, captions yes
+    -> ready
+  clip '🔴 COREMAS SOON 🔴 HOLIDAYS ARE HERE 🔴 FORTNITE WITH SILKY & J' 16709-16740s
+    style: layout zoom (no facecam found), cold open yes, captions yes
+    -> ready
+  stocked 4 new clip(s)
+
 == YourRAGE $7,500 Pool Campaign ==
 
 == Nogla $5,000 Clipping Campaign ==
@@ -39,21 +37,22 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 
 == $15,000 CORE GAMING Campaign (leftover budget) ==
   [highlights] picked 4 loudest moment(s)
-  clip '🔴HELLO🔴SICK AF🔴REVIEWING NOSTALGIA LUNCH EATS🔴THE REVIEWER🔴N' 23416-23447s
+  clip '🔴 COREMAS SOON 🔴 HOLIDAYS ARE HERE 🔴 FORTNITE WITH SILKY & J' 17348-17379s
+    style: layout zoom (no facecam found), cold open yes, captions yes
+    -> ready
+  clip '🔴 COREMAS SOON 🔴 HOLIDAYS ARE HERE 🔴 FORTNITE WITH SILKY & J' 3399-3430s
     style: layout cam (facecam on top), cold open yes, captions yes
     -> ready
-  clip '🔴HELLO🔴SICK AF🔴REVIEWING NOSTALGIA LUNCH EATS🔴THE REVIEWER🔴N' 23096-23127s
+  clip '🔴 COREMAS SOON 🔴 HOLIDAYS ARE HERE 🔴 FORTNITE WITH SILKY & J' 9630-9661s
     style: layout cam (facecam on top), cold open yes, captions yes
     -> ready
-  clip '🔴HELLO🔴SICK AF🔴REVIEWING NOSTALGIA LUNCH EATS🔴THE REVIEWER🔴N' 21829-21860s
-    style: layout cam (facecam on top), cold open yes, captions yes
+  clip '🔴 COREMAS SOON 🔴 HOLIDAYS ARE HERE 🔴 FORTNITE WITH SILKY & J' 16092-16123s
+    style: layout zoom (no facecam found), cold open yes, captions yes
     -> ready
-  clip '🔴HELLO🔴SICK AF🔴REVIEWING NOSTALGIA LUNCH EATS🔴THE REVIEWER🔴N' 21551-21582s
-    style: layout cam (facecam on top), cold open yes, captions yes
-    -> ready
-  [highlights] scanning audio 0-17668s of v2951606311…
+  [highlights] scanning audio 0-32904s of v2951636176…
   [highlights] picked 8 loudest moment(s)
 
 made 8 new clip(s) this run (limit reached); the rest continue next run
-
-mode is dry_run: nothing posted. Review output/ then set mode: auto in config.yaml.
+posting clip 345 ($15,000 CORE GAMING Campaign)
+  posted https://www.instagram.com/reel/Dgp8UE6PF2w/
+  submitted to campaign
