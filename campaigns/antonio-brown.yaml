@@ -1,0 +1,90 @@
+# Added automatically after you approved it on 2026-12-07. Review anytime.
+name: Antonio Brown
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/1cae3f6d-51da-46c1-9412-9a5de31f3d64
+active: false
+games: []
+rules_text: '
+
+  REQUIREMENTS
+
+  ✅ All footage must come from the approved livestream provided in the campaign resources.
+
+  ✅ Antonio Brown must be featured in every submitted video.
+
+  ✅ Videos must be posted on TikTok, Instagram Reels, YouTube Shorts or X, where enabled.
+
+  ✅ Captions must include #AntonioBrown and #AntonioBrownClips.
+
+  ✅ Profiles must be relevant to streaming, sports, entertainment or celebrity content.
+
+  ✅ Videos must include credit to Antonio Brown''s official Kick channel.
+
+  ✅ Videos must receive at least 3,334 eligible views and be approved to qualify for payment.
+
+  RESTRICTIONS
+
+  ❌ No hate farming, misleading narratives or edits that intentionally misrepresent Antonio Brown.
+
+  ❌ No artificial views, purchased engagement or unauthorized collaborative posts.
+
+  ❌ No stolen edits or duplicate submissions.
+
+  ❌ No unrelated promotional logos or advertisements.
+
+  ❌ No misleading thumbnails, captions or descriptions.
+
+  ❌ No explicit content or unauthorized copyrighted material.
+
+  WHAT TO LOOK FOR
+
+  🔥 Funny moments and reactions.
+
+  🔥 Celebrity interactions.
+
+  🔥 Memorable quotes and conversations.
+
+  🔥 Football stories and discussions.
+
+  🔥 Entertaining IRL streaming moments.
+
+  🔥 Content that encourages viewers to watch Antonio Brown on Kick.
+
+  Creator requirements
+
+  We''re looking for creative clippers and short-form video editors who understand viral streaming, sports and entertainment
+  content. Ideal creators can identify engaging moments, create high-retention edits and drive viewers to Antonio Brown''s
+  Kick channel. Both established clipping pages and new creators are welcome. English-speaking audiences are preferred.
+
+  0
+
+  views'
+sources:
+- https://youtu.be/FeoonaMGWiM
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags:
+  - '#AntonioBrown'
+  - '#AntonioBrownClips'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 Antonio Brown on stream: {title}'
+added_by: finder
