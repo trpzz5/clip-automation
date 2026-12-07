@@ -1,18 +1,20 @@
-## 📊 Last 24 hours (06 Dec)
+## 📊 Last 24 hours (07 Dec)
 
-**Reels posted:** 10 (limit 10 a day)
-- $2,500 SkiiMaskTimmy Streamer Campaign: 3 posted, 0 submitted to the campaign ⚠️ 3 not submitted
-- Nogla $5,000 Clipping Campaign: 4 posted, 4 submitted to the campaign
-- YourRAGE $7,500 Pool Campaign: 3 posted, 3 submitted to the campaign
+**Reels posted:** 6 (limit 10 a day)
+- Nogla $5,000 Clipping Campaign: 3 posted, 3 submitted to the campaign
+- YourRAGE $7,500 Pool Campaign: 3 posted, 2 submitted to the campaign ⚠️ 1 not submitted
 
 **Views so far (all reels):**
-- view counts not available from Instagram yet
+- $2,500 SkiiMaskTimmy Streamer Campaign: 282 views over 19 reels (best reel 120)
+- Arkheron - Early Access Live: 48 views over 7 reels (best reel 19)
+- Nogla $5,000 Clipping Campaign: 215 views over 24 reels (best reel 110)
+- YourRAGE $7,500 Pool Campaign: 2,598 views over 22 reels (best reel 500)
 
 **Campaigns:**
 - Arkheron - Early Access Live: ended 2026-12-02 · 0 clips ready
 - Freecash Christmas Road Trip – Clip the Chaos 🎅🚐: ⏸️ needs YouTube access (YT_COOKIES secret) to make clips · 0 clips ready
-- Nogla $5,000 Clipping Campaign: ✅ live · 8 clips ready
-- $2,500 SkiiMaskTimmy Streamer Campaign: ⏸️ paused on Content Rewards (· Paused) - not posting it until it's live again · 0 clips ready
-- YourRAGE $7,500 Pool Campaign: ✅ live · 0 clips ready
+- Nogla $5,000 Clipping Campaign: ✅ live · 50 clips ready
+- $2,500 SkiiMaskTimmy Streamer Campaign: ⏸️ paused on Content Rewards (Out of budget since Dec 1) - not posting it until it's live again · 0 clips ready
+- YourRAGE $7,500 Pool Campaign: ✅ live · 34 clips ready
 
 _Nothing to do unless something above says ⚠️. This comment is posted automatically every morning._
