@@ -1,0 +1,122 @@
+# Added automatically after you approved it on 2026-12-07. Review anytime.
+name: GTA 6 Music Campaign
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/32499b9a-8b95-453d-88be-36fca1c9e5fb
+active: false
+games: []
+rules_text: '
+
+  This is a GTA VI gameplay campaign with the goal of promoting the song "4EVR" by HEWGOE through GTA edits, cinematic night
+  drives, and radio-style content. We want to introduce the song to gaming and music audiences in a way that feels organic,
+  engaging, and fan-led rather than overly promotional.
+
+  We want to tap into the feeling of:
+
+  Discovering new favorite songs through GTA radio stations.
+
+  Late-night drives with the volume up.
+
+  Cruising through Vice City with the perfect soundtrack.
+
+  Discovering music that would fit perfectly on GTA VI radio.
+
+  Creatives to focus on:
+
+  GTA gameplay clips.
+
+  Cinematic driving and night-drive edits.
+
+  GTA radio-style music edits.
+
+  Streamer reactions combined with GTA gameplay.
+
+  On-screen caption examples:
+
+  "GTA 6 radio needs this song 😭❤️"
+
+  "Songs that need to be on GTA 6 radio"
+
+  "This song would go crazy on GTA 6 radio"
+
+  "Songs to cruise to in GTA 6"
+
+  "First song I''m playing in GTA VI"
+
+  "Imagine driving through Vice City to this song"
+
+  "This song would be perfect for GTA 6 radio"
+
+  Use high-quality GTA footage and one of the provided audio snippets. All videos must include on-screen text that actively
+  draws attention to the song. Simply playing the song in the background of unrelated gameplay will not qualify.
+
+  Required written caption (below the video): 4EVR BY HEWGOE. OUT NOW. #gta6
+
+  The TikTok or Instagram account used to post must have at least 500 followers.
+
+  Refer to the provided viral video examples for creative inspiration.
+
+  Content that does not match this brief will be rejected.
+
+  If you include lyrics in your edits, please refer to the official lyrics below to ensure accuracy.
+
+  Hello, hello
+
+  I know you can''t pick up the phone
+
+  Cause my brother dead and gone
+
+  He always got me through them highs and them lows (them lows)
+
+  I really hope the pain is worth it
+
+  Everywhere that I go I could feel them demons lurkin
+
+  Clip be full of hollows imma leave a nigga hurtin
+
+  Why do life feel so worthless?
+
+  I know, I know
+
+  It''ll never be the same
+
+  That''s why I roll so many blunts and pop a pilly every day
+
+  Alone, alone
+
+  I don''t really got no friends
+
+  Only reason I''m alive so I could put my brothers in a Benz
+
+  We''re excited to see what you guys come up with. Get creative and have fun!
+
+  Creator requirements
+
+  Looking for GTA creators who understand viral gameplay edits, cinematic driving content, and GTA radio-style videos. The
+  goal is to promote the song "4EVR" by HEWGOE. Audio snippets and viral video examples are provided. We''re open to long-term
+  collaborations with high-p'
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  required_hashtags:
+  - '#gta6'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 GTA 6 Music Campaign on stream: {title}'
+added_by: finder
