@@ -1,0 +1,66 @@
+# Added automatically after you approved it on 2026-12-08. Review anytime.
+name: 'Pokemon Drop Videos: $1 per 1K views'
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/9d651427-07eb-43d5-8808-e9d6ed16248c
+active: false
+games: []
+rules_text: '
+
+  JOIN OUR OFFICIAL DISCORD FOR MORE INFO
+
+  discord.gg/etPHUXagah
+
+  CTA HARD RULE (your video is declined and not paid if you break it):
+
+  Every video must end with the ask and ALWAYS say what they get, for example: "We have the full list of stores getting these
+  in our Discord, follow me and tap the link in my bio for access." Never just "follow me and tap the link", always say what
+  they get.
+
+  You must have YOUR personal Lunch Money waiting room invite link (from our UGC Discord) in your bio, and it must be the
+  only link there. No invite link in your bio means the video is declined and not paid.
+
+  Restock news format: open with the store and product in the first 2 seconds, give the news fast, no long intros.
+
+  Only real restock and drop news (Target, Walmart, Costco, Best Buy, Sam''s Club, Barnes & Noble, Pokemon Center). No pack
+  openings, reviews or collection videos.
+
+  Your audience must be mostly US.
+
+  Vertical 9:16, 12 to 60 seconds, hook in the first 2 seconds.
+
+  Use our footage and example scripts, but rewrite everything in your own words. No copy-paste captions or voiceovers.
+
+  Never name or mention other Pokemon groups, servers or apps.
+
+  Post on Instagram AND a Facebook Page. Both are paid. Facebook must be a Page, not a personal profile.
+
+  Every video is reviewed after posting. Botted or bought views = instant ban and no pay.
+
+  Creator requirements
+
+  US-based Pokemon TCG creators who already post restock, drop or in-store hunting videos. Can post on Instagram and a Facebook
+  Page. Faceless or on camera both work. Fast news delivery, clear store + product hook in 2 seconds.'
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 60
+  platforms:
+  - instagram
+  required_hashtags: []
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 Pokemon Drop Videos: $1 per 1K views on stream: {title}'
+added_by: finder
