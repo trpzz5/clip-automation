@@ -1,0 +1,76 @@
+# Added automatically after you approved it on 2026-12-09. Review anytime.
+name: Roblox-style games inside Minecraft
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/d4bfb5dc-93fe-4d08-9b71-4dd1f350421e
+active: false
+games: []
+rules_text: "\nHook in the first 3 seconds, e.g. \"Minecraft just got its own Roblox\" or \"Full custom games in Minecraft\
+  \ with zero mods\"\nShow real Minefort Experiences gameplay: community-made minigames and gamemodes\nKey points: no mods\
+  \ needed, works on Java and Bedrock, one server address with many games\nOptional builder angle: make your own game on Citadel\
+  \ in Luau or with an AI agent through the Minefort MCP, then play it\nSay or show \"Minefort\" in the video\nShow play.minefort.com\
+  \ on screen at least once\nEnd with a call to action: \"Join play.minefort.com and try it free\"\nVertical 9:16, 20 to 45\
+  \ seconds, burned-in captions on all speech\nAdd your own edit: narration, captions, cuts or a clear creative idea\nPut\
+  \ play.minefort.com and #minefort in the caption, and pin a comment \"Server: play.minefort.com\" on TikTok and YouTube\n\
+  Only show games and features that exist on Minefort; ask in the Minefort Discord if unsure\nNever say Minefort is made by\
+  \ Mojang or Microsoft\nCover image must be a real frame from your video, no AI-generated thumbnails\nNo bought, botted or\
+  \ boosted views; keep engagement above 1%\nDon't use other creators' clips without their permission\nEnglish, or a Tier\
+  \ 1 language with at least 30% Tier 1 audience\nYou must join: discord.gg/hdc3wSAU5H\nContent requirements\nAdd link in\
+  \ bio\nhttps://minefort.com/\nCopy link\nCreator requirements\nSomeone who grew up on Minecraft servers and makes a game\
+  \ look fun in the first second. Clips, edits or your own channel: you already know how to get views. Funny and high energy.\
+  \ Or a builder who makes a game in Luau or with an AI agent, publishes it on Minefort and films players jumping in.\n\uFEFF\
+  Minefort experiences  ·  Creator clipping guide\r\n Minefort × Whop · Minefort experiences · Creator clipping guide \r\n\
+  How to make, post and get paid for short videos about community-made games on mc.minefort.com.\r\nCONTENTS\r\nIntro    \
+  \    About Minefort experiences\r\nLv 1        Set up your account\r\nLv 2        Make your video\r\nLv 3        Post and\
+  \ submit\r\nLv 4        Get paid\r\nHelp        FAQ\r\n________________\r\nQuick start checklist – Minefort campaign\r\n\
+  Before creating and submitting your videos, make sure you've completed the following:\r\n* Account: Use a public, gaming-focused\
+  \ social media account.\r\n* Discord: Join the Minefort Discord for campaign updates.\r\n* Content: Feature Minefort experiences\
+  \ using original or permitted gameplay footage.\r\n* Format: Create a vertical (9:16) video, ideally 20–45 seconds long.\r\
+  \n* Hook: Grab viewers' attention within the first 3 seconds.\r\n* Branding: Keep \"Minefort\" and mc.minefort.com visible\
+  \ throughout the video.\r\n* Call to action: Encourage viewers to join and try Minefort.\r\n* Quality: Include original\
+  \ editing, captions, and engaging gameplay.\r\n* Rules: No fake engagement, misleading claims, unauthorized clips, or AI-generated\
+  \ thumbnails.\r\n* Upload: Post publicly on TikTok, Instagram Reels, and YouTube Shorts.\r\n* Submit: Submit each video's\
+  \ link separately through the Whop campaign.\r\n* Engagement: Maintain at least a 1% engagement rate.\r\n________________\r\
+  \nAbout Minefort experiences\r\nExperiences are Minefort's own games: minigames and whole gamemodes made by the community,\
+  \ a bit like Roblox inside Minecraft. Players join mc.minefort.com once and hop between them, with no mods needed.\r\nEvery\
+  \ experience runs on Citadel, Minefort's game engine. Creators script their games in Luau, playtest them on a development\
+  \ copy and publish them live, while Minefort runs the servers. Citadel covers worlds, players and cameras, on-screen interfaces,\
+  \ sound and effects, custom models, game logic and saved data and creators can sell items for gems in an in-game shop.\r\
+  \nCreators can also build with AI: an agent such as Claude Code can create and publish an experience through the Minefort\
+  \ MCP.\r\nFour things make it easy to sell in a video:\r\n* No mods. Any normal Minecraft client joins, on Java and Bedrock.\r\
+  \n* One address, many games. Join mc.minefort.com once and switch between experiences.\r\n* Made by the community. Like\
+  \ Roblox, but inside Minecraft.\r\n* Build your own. Script a game in Luau or build it with an AI agent, then publish it\
+  \ for everyone.\r\nHow players join\r\nShow this in your video. Joining takes under a minute on either edition.\r\nStep\r\
+  \n\tJava edition (PC)\r\n\tBedrock edition (console, mobile, Windows)\r\n\t1\r\n\tOpen Minecraft and log in\r\n\tOpen Minecraft\
+  \ and log in with a Microsoft account\r\n\t2\r\n\tGo to multiplayer, then add server\r\n\tGo to the servers tab, then add\
+  \ server\r\n\t3\r\n\tEnter mc.minefort.com, port 25565\r\n\tEnter mc.minefort.com, port 19132\r\n\t4\r\n\tClick join server\
+  \ and pick an experience\r\n\tSave, join and pick an experience\r\nExperiences to feature\r\nMake your videos about these\
+  \ experiences. Each one has its own address, so you or your viewers can also join it directly.\r\nExperience\r\n\tAddress\r\
+  \n\tEuro Truck\r\n\teurotruck.minefort.com\r\n\tAirplane\r\n\tairplane.minefort.com\r\n\tMinigolf\r\n\tminigolf.minefort.com\r\
+  \n\tSteal a Brainrot\r\n\tstealabrainrot.minefort.com\r\n\tCasino\r\n\tcasino.minefort.com\r\n\tFirefi"
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 45
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags:
+  - '#minefort'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 Roblox-style games inside Minecraft on stream: {title}'
+added_by: finder
