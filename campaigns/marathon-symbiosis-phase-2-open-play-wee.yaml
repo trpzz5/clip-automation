@@ -1,0 +1,67 @@
+# Added automatically after you approved it on 2026-12-09. Review anytime.
+name: 'Marathon: Symbiosis [Phase 2 · Open Play Week]'
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/e2b071b6-96a0-4fa8-8f9a-23df436d9016
+active: false
+games: []
+rules_text: '
+
+  Caption must include #BungiePartner
+
+  Never say “coming soon”, “free next week”, “free forever”
+
+  Real Marathon gameplay in the first 3 seconds, with on-screen text.
+
+  End every clip with on-screen text: "Download and play Marathon for free until December 15"
+
+  At least 40% of your audience must be Tier 1 (US, UK, Canada, Australia, New Zealand, Ireland).
+
+  Only footage from the approved creator library and the Marathon content library linked above. Embargoed footage = rejection
+  and ban.
+
+  Original audio or the approved Marathon soundtrack (linked above) only. No trending or copyrighted audio.
+
+  Never say "coming soon", "launching December 8" or "free next week". Never say the game is permanently free. Never use #ad.
+
+  Show real squad moments, clutch plays, Expedition PvE or 3v3 Deathmatch. Crew Up (play with friends) can be mentioned. No
+  unrelated meme hooks.
+
+  Gaming, sports or meme pages that reach ARC Raiders, Helldivers, Destiny and CoD players.
+
+  At least 0.5% engagement.
+
+  Posts over 1,000 views need demo verification: open a ticket in the Acrune Discord (link above). Instagram demos are checked
+  on a Google Meet call; screen recordings are not accepted.
+
+  Creator requirements
+
+  Gaming, sports and meme pages on TikTok, Instagram and YouTube. Best fit: audiences of casual squad gamers (ARC Raiders,
+  Helldivers 2, Destiny, Call of Duty).'
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags:
+  - '#BungiePartner'
+  - '#ad'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 Marathon: Symbiosis [Phase 2 · Open Play on stream: {title}'
+added_by: finder
