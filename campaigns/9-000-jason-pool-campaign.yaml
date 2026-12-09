@@ -1,0 +1,75 @@
+# Added automatically after you approved it on 2026-12-09. Review anytime.
+name: $9,000 Jason Pool Campaign
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/2cf93185-6bb3-4507-ae54-40c46aac0a33
+active: false
+games: []
+rules_text: "\nCaption must include #jasontheween\nContent must be sourced from any video/stream/clip featuring JasonTheWeen.\n\
+  Your caption/text overlay must mention JasonTheWeen's name.\nYour captions must use the hashtag: #JasonTheWeen.\nOnly approved\
+  \ videos count, must meet TOTAL VIEW REQUIREMENT (700,000 views) to participate in the Revenue share.\n11.6M\nviews\n$9,000\
+  \ Jason Pool Campaign — Reach Campaign\nReach\nCampaigns\n/\n$9,000 Jason Pool Campaign\nBack to Reach\nLive\nA Reach Campaign\
+  \ · Powered by JasonTheWeen\n$9,000 Jason Pool Campaign\nMin Views (MVR)\n700,000\nPlatforms\nAudience\nEnglish Speaking\n\
+  Creator\nJasonTheWeen\nJoin Campaign\nJoin Discord\nGuidelines\nRequirements\nResources\nHow To Earn\nGet paid\nAccount\
+  \ creation\nTargeting USA\nRules\nFinal rules\nRequirements\nBefore you post your first clip, review these requirements.\
+  \ Videos that don't meet every requirement won't be approved for payout.\nContent must be sourced from any video/stream/clip\
+  \ featuring JasonTheWeen, Content used must be from Twitch, Youtube, Snapchat, TikTok, Instagram, or X\nSubmitted videos\
+  \ must feature JasonTheWeen as the primary focus of the video\nVideos can only be posted on \nTikTok\n, \nInstagram Reels\n\
+  , \nYouTube Shorts\n, and \nX\n.\nAudience must be at least \n50% native English-speaking countries\n (USA, CA, AU, UK,\
+  \ NZ).\nAccounts usual audience may not be in a vastly different niche. (e.g posting JasonTheWeen clips on a bird watching\
+  \ profile may make your video subject to rejection).\nYour caption/text overlay must mention JasonTheWeen's name\nYour captions\
+  \ must use the hashtag: #JasonTheWeen\nOnly \napproved\n videos count, must meet TOTAL VIEW REQUIREMENT (\n700,000 views\n\
+  ) to participate in the Revenue share\nVideo can feature AI Generated content\nLearn how pool campaigns work: \nhttps://docs.google.com/document/d/1E6aKQtlztz8aHXfP8B0ohk91ZBcok0DsQz5GLCE9mwM/edit?usp=sharing\n\
+  Videos \ncannot\n portray JasonTheWeen in a negative light.\nVideos CAN NOT “hate farm”, any videos creating a negative\
+  \ false narrative are subject to rejection and in some cases a ban.\nViews and engagement \ncannot\n be manipulated in anyway.\
+  \ (Botting,Reposts,Collab Posts, ETC.)\nLogos of any kind are \nnot allowed\n.\nNo\n Repetitive/Non Content Matching Thumbnails\
+  \ & Japanese Captions/Descriptions.\nWhat to look for:\nFunny moments from JasonTheWeen's social media accounts\nMemorable\
+  \ quotes from JasonTheWeen's social media accounts\nOther reactions or memorable moments from JasonTheWeen's social media\
+  \ accounts\nResources\nHow Pool campaigns work\nTwitch\nTikTok\nYouTube\nInstagram\nGet paid\nAll payouts run through Whop's\
+  \ Content Rewards. Here's the flow from posting to cash-out.\nOpen The Content Rewards App\nYou'll find it inside the Whop\
+  \ Community. This is where you submit your clip links and track approval status.\nVerify Your Whop Account\nBefore you can\
+  \ be paid, you need to verify your account by connecting your socials. Go to Whop → Settings → Connected Accounts.\nSubmit\
+  \ Your Video Links\nOnce verified, head back to Content Rewards and paste the link to every JasonTheWeen clip you've posted.\
+  \ Submit within \n30 minutes\n of posting.\nRevenue Share\nApproved views add up across all your clips. When the campaign\
+  \ ends, the $9,000 pool is split by each clipper's share of approved views.\nQuestions? Open a support ticket in the Reach\
+  \ Discord. For Whop-specific issues such as payouts or account verification, contact Whop support.\nAccount creation\nIf\
+  \ you don't already have a relevant clipping page with 100+ followers, we strongly recommend setting up a dedicated JasonTheWeen\
+  \ clipping account.\nIf you have a pre-existing account in a relevant niche, you can skip account creation.\nCreate Fresh\
+  \ Accounts\nMake new accounts on TikTok, Instagram, YouTube, and X.\nPick a Campaign-Related Username\nUse a name related\
+  \ to JasonTheWeen. Examples: \nJasonTheWeenClips\n, \nJasonTheWeenDaily\n, \nJasonTheWeenMoments\n, or \nJasonTheWeenReels\n\
+  .\nSet a Profile Picture\nUse the campaign thumbnail or official JasonTheWeen artwork.\nTargeting USA\nTo help meet the\
+  \ audience requirement:\nUse English-language captions and on-screen text.\nAvoid country-specific slang from outside the\
+  \ target regions.\nTag US locations only when relevant to the content.\nIf you have access to audience insights, check whether\
+  \ your historical audience is primarily from the USA, UK, CA, AU, or NZ.\nFinal rules\nMeet every quality standard listed\
+  \ in the Requirements article.\nSubmit JasonTheWeen clips within 30 minutes of posting.\nRead every section of this page\
+  \ before posting your first clip.\nOne strike and you're out.\n Botting views, AI-generated content, or any attempt to game\
+  \ the system removes you from every Reach campaign permanently.\nReach\n· A campaign hub for top creators\nHome\nDiscord\n\
+  Whop"
+sources:
+- https://www.twitch.tv/jasontheween/videos?filter=archives&sort=time
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  required_hashtags:
+  - '#JasonTheWeen'
+  - '#jasontheween'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+  caption_must_include_any:
+  - jasontheween
+caption_template: '🎮 jasontheween on stream: {title}'
+added_by: finder
