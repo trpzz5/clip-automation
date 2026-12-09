@@ -1,0 +1,77 @@
+# Added automatically after you approved it on 2026-12-09. Review anytime.
+name: Clip Comedy Youtuber Mya Angelise
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/d0ae89b3-0d49-42c1-90ed-4bdaf21c77ac
+active: false
+games: []
+rules_text: '
+
+  Mya Angelise is a comedy, gaming and lifestyle YouTuber.
+
+  Target audience: ages 10-20.
+
+  Clip the funniest, most entertaining, chaotic and relatable moments from my YouTube videos.
+
+  Grab the viewer''s attention within the first 1-3 seconds.
+
+  Videos should ideally be 15-60
+
+  seconds long.
+
+  Include engaging, easy-to-read captions.
+
+  Clips preferred horizontal
+
+  Credit and tag @MyaAngelise in every post.
+
+  Include "Watch the full video on YouTube:
+
+  Mya Angelise" in every caption.
+
+  No misleading edits, inappropriate content, fake engagement or purchased views.
+
+  Be creative with hooks, editing styles and trending formats!
+
+  Content requirements
+
+  Add link in bio
+
+  https://www.youtube.com/@MyaAngelise
+
+  Copy link
+
+  Creator requirements
+
+  Looking for creative clippers with excellent comedic timing, a strong understanding of internet humor, current social media
+  trends, and Gen Z audiences. Take Mya Angelise’s YouTube content and turn the funniest, most chaotic, and entertaining moments
+  into viral short-form videos. Ideal creators understand strong hooks, engaging captions, trending sounds, and audience retention.
+  Edits should feel organic, funny, and personality-driven while encouraging viewers to discover Mya’s YouTube channel and
+  subscribe.'
+sources:
+- https://www.youtube.com/@MyaAngelise
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 35
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags: []
+  required_mentions:
+  - '@MyaAngelise'
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 Clip Comedy Youtuber Mya Angelise on stream: {title}'
+added_by: finder
