@@ -1,0 +1,58 @@
+# Added automatically after you approved it on 2026-12-10. Review anytime.
+name: MujAlj - Official Clipping Campaign
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/1b142212-546b-4007-84d3-492b9bde8895
+active: false
+games: []
+rules_text: '
+
+  All source content can be found on the official MujAlj YouTube channel. Choose the funniest, most entertaining or engaging
+  moments from any video or livestream. Add captions, engaging hooks and creative edits. Credit @MujAlj in every post.
+
+  Content requirements
+
+  Add link in bio
+
+  https://www.youtube.com/@MujAlj
+
+  Copy link
+
+  Creator requirements
+
+  Looking for creative clippers who understand internet culture, humor, gaming, and viral short-form content. Creators should
+  identify entertaining moments from MujAlj''s YouTube videos and livestreams, add engaging hooks, readable captions, and
+  clean edits. Post on your own social media accounts and tag @MujAlj in every caption. Original editing styles are encouraged.
+  No fake engagement, misleading edits, or botted views. Help build a recognizable personality and a loyal community.
+
+  480
+
+  views'
+sources:
+- https://www.youtube.com/@MujAlj
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  - x
+  required_hashtags: []
+  required_mentions:
+  - '@MujAlj'
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 MujAlj - Official Clipping Campaign on stream: {title}'
+added_by: finder
