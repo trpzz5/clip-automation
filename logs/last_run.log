@@ -1,11 +1,3 @@
-
-== campaign status on Content Rewards ==
-  $15,000 CORE GAMING Campaign: live
-  Arkheron - Early Access Live: unknown (treated as live) - submit button unavailable, reason not shown
-  Freecash Christmas Road Trip – Clip the Chaos: PAUSED - Out of budget since Dec 9
-  Nogla $5,000 Clipping Campaign: live
-  $2,500 SkiiMaskTimmy Streamer Campaign: PAUSED - Out of budget since Dec 1
-  YourRAGE $7,500 Pool Campaign: live
 outside the posting hours (21:00-9:00 India time, US daytime); clips wait
   stock plan: $15,000 CORE GAMING Campaign: 17 ready / target 34 (10 day(s) of posting left in the plan) -> make 17
   stock plan: Nogla $5,000 Clipping Campaign: 43 ready / target 34 (10 day(s) of posting left in the plan) -> make 0
@@ -23,6 +15,23 @@ outside the posting hours (21:00-9:00 India time, US daytime); clips wait
 == $15,000 CORE GAMING Campaign ==
 
 == YourRAGE $7,500 Pool Campaign ==
+  [highlights] scanning audio 0-26358s of v2954391037…
+  [highlights] picked 8 loudest moment(s)
+  clip 'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DOING TROLL ' 16091-16122s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-10 10:19:59.228170797 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+    style: layout cam (facecam on top), cold open yes, captions yes
+    -> ready
+  clip 'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DOING TROLL ' 16261-16292s
+    style: layout cam (facecam on top), cold open yes, captions yes
+    -> ready
+  clip 'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DOING TROLL ' 22664-22695s
+    style: layout zoom (no facecam found), cold open yes, captions yes
+    -> ready
+  clip 'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DOING TROLL ' 13903-13934s
+    style: layout zoom (no facecam found), cold open yes, captions yes
+    -> ready
+  stocked 4 new clip(s)
 
 == Nogla $5,000 Clipping Campaign ==
   enough clips stored for its remaining slots
@@ -30,4 +39,16 @@ outside the posting hours (21:00-9:00 India time, US daytime); clips wait
 == $15,000 CORE GAMING Campaign (leftover budget) ==
 
 == YourRAGE $7,500 Pool Campaign (leftover budget) ==
+  [highlights] scanning audio 0-26358s of v2954391037…
+  [highlights] picked 4 loudest moment(s)
+  clip 'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DOING TROLL ' 9560-9591s
+    style: layout zoom (no facecam found), cold open yes, captions yes
+    -> ready
+  clip 'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DOING TROLL ' 25194-25225s
+    style: layout cam (facecam on top), cold open yes, captions yes
+    -> ready
+  clip 'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DOING TROLL ' 23198-23229s
+    style: layout zoom (no facecam found), cold open yes, captions yes
+    -> ready
+  stocked 3 new clip(s)
 outside the posting hours (21:00-9:00 India time, US daytime); clips wait
