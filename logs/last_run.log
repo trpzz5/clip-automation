@@ -1,7 +1,17 @@
-next post allowed in 38 min (30 clip(s) waiting)
-  stock plan: $15,000 CORE GAMING Campaign: 11 ready / target 34 (10 day(s) of posting left in the plan) -> make 23
-  stock plan: Nogla $5,000 Clipping Campaign: 11 ready / target 34 (10 day(s) of posting left in the plan) -> make 23
-  stock plan: YourRAGE $7,500 Pool Campaign: 8 ready / target 34 (10 day(s) of posting left in the plan) -> make 26
+
+== campaign status on Content Rewards ==
+  $15,000 CORE GAMING Campaign: live
+  Arkheron - Early Access Live: unknown (treated as live) - submit button unavailable, reason not shown
+  Freecash Christmas Road Trip – Clip the Chaos: live
+  Nogla $5,000 Clipping Campaign: live
+  $2,500 SkiiMaskTimmy Streamer Campaign: PAUSED - Out of budget since Dec 1
+  YourRAGE $7,500 Pool Campaign: live
+posting clip 379 ($15,000 CORE GAMING Campaign)
+  posted https://www.instagram.com/reel/Dg0koxEhO3T/
+  submitted to campaign
+  stock plan: $15,000 CORE GAMING Campaign: 12 ready / target 34 (10 day(s) of posting left in the plan) -> make 22
+  stock plan: Nogla $5,000 Clipping Campaign: 14 ready / target 34 (10 day(s) of posting left in the plan) -> make 20
+  stock plan: YourRAGE $7,500 Pool Campaign: 11 ready / target 34 (10 day(s) of posting left in the plan) -> make 23
 
 == Arkheron - Early Access Live ==
   skipped: campaign ended 2026-12-02
@@ -17,19 +27,19 @@ next post allowed in 38 min (30 clip(s) waiting)
   skip (already has 8 clips): https://www.twitch.tv/videos/2955246137
   skip (already has 8 clips): https://www.twitch.tv/videos/2947662945
   skip (already has 8 clips): https://www.twitch.tv/videos/2944941080
-  'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DO': 1 moment(s) used before, 7 more wanted
+  'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DO': 4 moment(s) used before, 4 more wanted
   [highlights] scanning audio 0-26358s of v2954391037…
-  [highlights] picked 7 loudest moment(s)
-  clip 'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DOING TROLL ' 16098-16129s
+  [highlights] picked 4 loudest moment(s)
+  clip 'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DOING TROLL ' 25201-25232s
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[0;93m2026-12-11 19:26:12.176235408 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-11 20:22:55.396935949 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
     style: layout cam (facecam on top), cold open no, captions yes
     -> ready
-  clip 'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DOING TROLL ' 13910-13941s
+  clip 'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DOING TROLL ' 23205-23236s
+    style: layout zoom (no facecam found), cold open no, captions no speech
+    -> ready
+  clip 'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DOING TROLL ' 8686-8717s
     style: layout zoom (no facecam found), cold open no, captions yes
-    -> ready
-  clip 'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DOING TROLL ' 22671-22702s
-    style: layout cam (facecam on top), cold open no, captions yes
     -> ready
   stocked 3 new clip(s)
 
@@ -39,36 +49,52 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
   1 stream(s) listed from https://www.twitch.tv/videos/2951606311
   skip (already has 8 clips): https://www.twitch.tv/videos/2951606311
   1 stream(s) listed from https://www.twitch.tv/videos/2951636176
-  '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W': 7 moment(s) used before, 3 more wanted
+  '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W': 10 moment(s) used before, 1 more wanted
   [highlights] scanning audio 0-32904s of v2951636176…
-  [highlights] picked 3 loudest moment(s)
-  clip '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W/ JASON & ' 17150-17181s
+  [highlights] picked 1 loudest moment(s)
+  clip '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W/ JASON & ' 17463-17494s
     -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
-  clip '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W/ JASON & ' 31016-31047s
-    style: layout zoom (no facecam found), cold open no, captions yes
-    -> ready
-  clip '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W/ JASON & ' 13620-13651s
-    style: layout zoom (no facecam found), cold open no, captions yes
-    -> ready
 
 == Nogla $5,000 Clipping Campaign ==
   skip (already has 30 clips): https://www.twitch.tv/videos/2928889524
-  '🔴Checking out games in Fortnite with Emerome and N': 19 moment(s) used before, 15 more wanted
-  [highlights] picked 15 loudest moment(s)
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7504-7535s
-    -> skipped: lower half is a black/loading screen (80% of the clip)
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 4374-4405s
+  '🔴Checking out games in Fortnite with Emerome and N': 25 moment(s) used before, 12 more wanted
+  [highlights] picked 12 loudest moment(s)
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 2239-2270s
     style: layout cam (facecam on top), cold open no, captions yes
     -> ready
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 6212-6243s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.03 < 0.06)
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 3594-3625s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7454-7485s
-    style: layout zoom (no facecam found), cold open no, captions yes
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 8078-8109s
+    style: layout cam (facecam on top), cold open no, captions yes
     -> ready
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 8173-8204s
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 3132-3163s
     style: layout zoom (no facecam found), cold open no, captions yes
     -> ready
   stocked 3 new clip(s)
-next post allowed in 20 min (38 clip(s) waiting)
+
+== YourRAGE $7,500 Pool Campaign (leftover budget) ==
+  0 stream(s) listed from https://www.twitch.tv/yourragegaming/videos?filter=archives&sort=time
+
+== $15,000 CORE GAMING Campaign (leftover budget) ==
+  1 stream(s) listed from https://www.twitch.tv/videos/2951558522
+  skip (already has 8 clips): https://www.twitch.tv/videos/2951558522
+  1 stream(s) listed from https://www.twitch.tv/videos/2951606311
+  skip (already has 8 clips): https://www.twitch.tv/videos/2951606311
+  1 stream(s) listed from https://www.twitch.tv/videos/2951636176
+  '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W': 11 moment(s) used before, 1 more wanted
+  [highlights] scanning audio 0-32904s of v2951636176…
+  [highlights] picked 1 loudest moment(s)
+  clip '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W/ JASON & ' 780-811s
+    style: layout cam (facecam on top), cold open no, captions yes
+    -> ready
+
+== Nogla $5,000 Clipping Campaign (leftover budget) ==
+  skip (already has 30 clips): https://www.twitch.tv/videos/2928889524
+  '🔴Checking out games in Fortnite with Emerome and N': 28 moment(s) used before, 9 more wanted
+  [highlights] picked 9 loudest moment(s)
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 6017-6048s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.02 < 0.06)
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 2394-2425s
+    style: layout cam (facecam on top), cold open no, captions yes
+    -> ready
+
+made 8 new clip(s) this run (limit reached); the rest continue next run
+next post allowed in 52 min (45 clip(s) waiting)
