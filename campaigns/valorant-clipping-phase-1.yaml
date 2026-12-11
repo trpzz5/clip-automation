@@ -1,0 +1,61 @@
+# Added automatically after you approved it on 2026-12-11. Review anytime.
+name: VALORANT - Clipping - Phase 1
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/86aa6dee-9da1-415d-aac2-ef31c8146995
+active: false
+games: []
+rules_text: "\nOnly use the footage we provide\nNo explicit content\nWell-lit footage\nClear speech audio\nUSA Audience\n\
+  No Age Restricted Accounts\nNo reel covers on Thumbnails or Video\nCreator requirements\nMovie/TV - Arcane type previous\
+  \ posts\nGaming/Valorant Clipper\n0\nviews\n\uFEFFVALORANT: Achilles — (Phase 1)\r\nCampaign Dates: December 10 - 17\r\n\
+  Platforms: TikTok, Instagram Reels, YouTube Shorts\r\nContent Library:https://drive.google.com/drive/folders/1Td5QROZf0Kc395pKubujl5uNQmEwargH?usp=sharing\r\
+  \nGeneral Idea\r\nBuild hype around VALORANT's upcoming OPERATION NIGHTFALL short film by focusing on Fade, her mysterious\
+  \ past, and her new look.\r\nHow to Clip\r\n1. Pick your content: Choose footage from the approved content library or relevant\
+  \ Fade assets.\r\n2. Choose an angle: Pick one of the content directions below.\r\n3. Add a hook: Include attention-grabbing\
+  \ on-screen text (Super) that matches your angle.\r\n4. Edit your video: Use clean cuts, transitions, and relevant footage.\
+  \ \r\n5. Write your caption: Keep it natural and encourage reactions or discussion.\r\n6. Post and submit: Upload your video\
+  \ and submit the post link.\r\nContent Angles\r\n1. Fade's New Look\r\nShowcase Fade's new appearance compared to her original\
+  \ in-game design.\r\n* Before vs. after comparisons\r\n* Fade's character evolution\r\n* Reactions to her new look\r\n2.\
+  \ Fade Lore & Timeline\r\nPull from legacy assets like gameplay, voicelines, sprays, banners, and past cinematics.\r\n*\
+  \ \"Meet Fade\" character introductions\r\n* Fade's story so far\r\n* Edits connecting older Fade moments to OPERATION NIGHTFALL\r\
+  \n3. Trailer Mysteries & Theories\r\nHighlight mysterious details and unanswered questions surrounding Fade.\r\n* Hidden\
+  \ details viewers might have missed\r\n* Theories about Fade's past\r\n* Speculation about what happens in OPERATION NIGHTFALL\r\
+  \n4. Music Edits\r\nCreate cinematic or emotional Fade Valorant edits synced to the approved soundtrack.\r\n* Fade montages\
+  \ synced to Popular Trending Audio\r\n* Emotional edits connecting Fade's past and present\r\n* Character-focused edits\
+  \ emphasizing the OPERATION NIGHTFALL atmosphere\r\n5. Creator Reactions\r\nUse approved creator footage reacting to Fade's\
+  \ reveal or the trailer.\r\n* First-time reactions\r\n* Creator theories and predictions\r\n* Surprised or emotional reactions\r\
+  \nSample Hooks / Captions\r\nPreferred: Take inspiration from creator and community tweets when writing captions and Supers,\
+  \ rather than official posts, to maintain a natural, community-driven tone.\r\nShort One-Liners\r\n* \"this looks soo good\"\
+  \r\n* \"the lore is getting crazy\"\r\n* \"we are so back\"\r\n* \"fade mains how we feeling\"\r\nLong Explainers / Lore\
+  \ / Theories\r\n* \"what actually happened to Fade?\"\r\n* \"there's more to this than you think (read caption)\"\r\n* \"\
+  here's what everyone missed\"\r\n* \"this might explain everything\"\r\nReactionary\r\n* \"wait THAT'S Fade??\"\r\n* \"\
+  i’m actually gonna cry\"\r\n* \"HELLO???\"\r\n* \"was not expecting this at all\"\r\nContent Requirements\r\n* Use approved\
+  \ footage or relevant Fade assets only.\r\n* Every video must include a relevant hook or Super (on-screen text).\r\n* Keep\
+  \ edits focused on Fade, OPERATION NIGHTFALL, or the trailer.\r\n* Do not use unrelated footage or misleading information.\r\
+  \n* Avoid presenting unconfirmed fan theories as facts.\r\n* Videos must be at least 15 seconds long.\r\n* Format all videos\
+  \ vertically (9:16)."
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags: []
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 VALORANT - Clipping - Phase 1 on stream: {title}'
+added_by: finder
