@@ -1,7 +1,7 @@
-next post allowed in 16 min (23 clip(s) waiting)
-  stock plan: $15,000 CORE GAMING Campaign: 9 ready / target 34 (10 day(s) of posting left in the plan) -> make 25
-  stock plan: Nogla $5,000 Clipping Campaign: 8 ready / target 34 (10 day(s) of posting left in the plan) -> make 26
-  stock plan: YourRAGE $7,500 Pool Campaign: 6 ready / target 34 (10 day(s) of posting left in the plan) -> make 28
+next post allowed in 38 min (30 clip(s) waiting)
+  stock plan: $15,000 CORE GAMING Campaign: 11 ready / target 34 (10 day(s) of posting left in the plan) -> make 23
+  stock plan: Nogla $5,000 Clipping Campaign: 11 ready / target 34 (10 day(s) of posting left in the plan) -> make 23
+  stock plan: YourRAGE $7,500 Pool Campaign: 8 ready / target 34 (10 day(s) of posting left in the plan) -> make 26
 
 == Arkheron - Early Access Live ==
   skipped: campaign ended 2026-12-02
@@ -14,42 +14,22 @@ next post allowed in 16 min (23 clip(s) waiting)
 
 == YourRAGE $7,500 Pool Campaign ==
   6 stream(s) listed from https://www.twitch.tv/yourragegaming/videos?filter=archives&sort=time
+  skip (already has 8 clips): https://www.twitch.tv/videos/2955246137
   skip (already has 8 clips): https://www.twitch.tv/videos/2947662945
   skip (already has 8 clips): https://www.twitch.tv/videos/2944941080
-  'Offline !sub !socials !patreon': 7 moment(s) used before, 2 more wanted
-  [highlights] picked 2 loudest moment(s)
-  clip 'Offline !sub !socials !patreon' 5412-5443s
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[0;93m2026-12-11 18:29:41.075159814 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-    style: layout zoom (no facecam found), cold open no, captions yes
-    -> ready
-  clip 'Offline !sub !socials !patreon' 17856-17887s
-    style: layout cam (facecam on top), cold open no, captions yes
-    -> ready
-  'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DO': 0 moment(s) used before, 8 more wanted
+  'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DO': 1 moment(s) used before, 7 more wanted
   [highlights] scanning audio 0-26358s of v2954391037…
-  [highlights] picked 8 loudest moment(s)
-  clip 'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DOING TROLL ' 9567-9598s
-    style: layout zoom (no facecam found), cold open no, captions yes
-    -> ready
-  stocked 3 new clip(s)
-
-== Nogla $5,000 Clipping Campaign ==
-  skip (already has 30 clips): https://www.twitch.tv/videos/2928889524
-  '🔴Checking out games in Fortnite with Emerome and N': 14 moment(s) used before, 18 more wanted
-  [highlights] picked 18 loudest moment(s)
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7839-7870s
+  [highlights] picked 7 loudest moment(s)
+  clip 'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DOING TROLL ' 16098-16129s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-11 19:26:12.176235408 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
     style: layout cam (facecam on top), cold open no, captions yes
     -> ready
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 2189-2220s
-    -> skipped: lower half is a black/loading screen (88% of the clip)
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7949-7980s
+  clip 'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DOING TROLL ' 13910-13941s
     style: layout zoom (no facecam found), cold open no, captions yes
     -> ready
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 6782-6813s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 8033-8064s
-    style: layout zoom (no facecam found), cold open no, captions yes
+  clip 'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DOING TROLL ' 22671-22702s
+    style: layout cam (facecam on top), cold open no, captions yes
     -> ready
   stocked 3 new clip(s)
 
@@ -59,133 +39,36 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
   1 stream(s) listed from https://www.twitch.tv/videos/2951606311
   skip (already has 8 clips): https://www.twitch.tv/videos/2951606311
   1 stream(s) listed from https://www.twitch.tv/videos/2951636176
-  '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W': 4 moment(s) used before, 5 more wanted
+  '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W': 7 moment(s) used before, 3 more wanted
   [highlights] scanning audio 0-32904s of v2951636176…
-  [highlights] picked 5 loudest moment(s)
-  clip '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W/ JASON & ' 16955-16986s
+  [highlights] picked 3 loudest moment(s)
+  clip '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W/ JASON & ' 17150-17181s
     -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
-  clip '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W/ JASON & ' 28844-28875s
+  clip '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W/ JASON & ' 31016-31047s
     style: layout zoom (no facecam found), cold open no, captions yes
     -> ready
-  clip '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W/ JASON & ' 29129-29160s
+  clip '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W/ JASON & ' 13620-13651s
     style: layout zoom (no facecam found), cold open no, captions yes
     -> ready
 
-made 8 new clip(s) this run (limit reached); the rest continue next run
-posting clip 387 (YourRAGE $7,500 Pool Campaign)
-  posted https://www.instagram.com/reel/Dg0ad13sVT1/
-  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1797015118.png
-  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/Dg0ad13sVT1/
-    reason: submission did not complete: Submit 29 min left @noirplayxd Peak YourRAGE moment 🔥 😂 YourRAGE on stream Send this to your group chat 🔁 #YourRAGE #streamer #twitchclips #funnymoments 14 posts can't be submitted  Posted from one of your linked accounts  Not already submitted to a campaign  Posted within the last 30 minutes  I've 
-  [views] 50 recent posts listed, views read for 0
-  [views] Instagram refused the view counts, first error: views: GET https://graph.facebook.com/v23.0/18175542958503612/insights -> 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"ARPYIq_0_ap66DiJldo
-  [views] Content Rewards: view counts for 69 submitted reel(s)
-
-Posted reels vs. campaign payout thresholds:
-  YourRAGE $7,500 Pool Campaign | Offline !sub !socials !patreon | 500 / 500 views | THRESHOLD MET - submit/claim on the campaign platform | https://www.instagram.com/reel/Dg0ad13sVT1/
-  Nogla $5,000 Clipping Campaign | 🔴Checking out games in Fortnite with Eme | 11 / 10000 views | 9989 more views needed | https://www.instagram.com/reel/Dg0RlTpwU27/
-  $15,000 CORE GAMING Campaign | 🔴 COREMAS SOON 🔴 HOLIDAYS ARE HERE 🔴 FOR | 138 / 10000 views | 9862 more views needed | https://www.instagram.com/reel/Dg0Ew3fBVtL/
-  YourRAGE $7,500 Pool Campaign | MAJOR TWITTER REACTS🔥ELITE YOUTUBE REACT | 112 / 500 views | 388 more views needed | https://www.instagram.com/reel/DgyuP48BuzU/
-  Nogla $5,000 Clipping Campaign | 🔴Checking out games in Fortnite with Eme | 126 / 10000 views | 9874 more views needed | https://www.instagram.com/reel/DgyhlNZPkyq/
-  $15,000 CORE GAMING Campaign | 🔴 COREMAS SOON 🔴 HOLIDAYS ARE HERE 🔴 FOR | 142 / 10000 views | 9858 more views needed | https://www.instagram.com/reel/DgyVGv6xvny/
-  YourRAGE $7,500 Pool Campaign | MAJOR TWITTER REACTS🔥ELITE YOUTUBE REACT | 3 / 500 views | 497 more views needed | https://www.instagram.com/reel/DgyGkT3hQF7/
-  Nogla $5,000 Clipping Campaign | 🔴Checking out games in Fortnite with Eme | 117 / 10000 views | 9883 more views needed | https://www.instagram.com/reel/Dgx54tZhr8q/
-  $15,000 CORE GAMING Campaign | 🔴HELLO🔴SICK AF🔴REVIEWING NOSTALGIA LUNCH | 168 / 10000 views | 9832 more views needed | https://www.instagram.com/reel/DgxtQrQTWF-/
-  YourRAGE $7,500 Pool Campaign | MAJOR TWITTER REACTS🔥ELITE YOUTUBE REACT | 18 / 500 views | 482 more views needed | https://www.instagram.com/reel/DgxgpLVTEsg/
-  Nogla $5,000 Clipping Campaign | 🔴Checking out games in Fortnite with Eme | 17 / 10000 views | 9983 more views needed | https://www.instagram.com/reel/DgwGsAipiwA/
-  $15,000 CORE GAMING Campaign | 🔴HELLO🔴SICK AF🔴REVIEWING NOSTALGIA LUNCH | 22 / 10000 views | 9978 more views needed | https://www.instagram.com/reel/Dgv6EQAvMSi/
-  YourRAGE $7,500 Pool Campaign | MAJOR TWITTER REACTS🔥ELITE YOUTUBE REACT | 14 / 500 views | 486 more views needed | https://www.instagram.com/reel/DgvtYTczGGI/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | 32 / 10000 views | 9968 more views needed | https://www.instagram.com/reel/Dgvg3MXogBI/
-  $15,000 CORE GAMING Campaign | 🔴HELLO🔴SICK AF🔴REVIEWING NOSTALGIA LUNCH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/DgvULhmhMuj/
-  YourRAGE $7,500 Pool Campaign | MAJOR TWITTER REACTS🔥ELITE YOUTUBE REACT | 9 / 500 views | 491 more views needed | https://www.instagram.com/reel/DgvHhG1pswK/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | 2 / 10000 views | 9998 more views needed | https://www.instagram.com/reel/Dgu65iTBZCs/
-  $15,000 CORE GAMING Campaign | 🔴HELLO🔴SICK AF🔴REVIEWING NOSTALGIA LUNCH | 23 / 10000 views | 9977 more views needed | https://www.instagram.com/reel/DgtlIaBBfC9/
-  YourRAGE $7,500 Pool Campaign | DDG CASE  🔥YRG AWARD SHOW🔥 GTA STORY MOD | 134 / 500 views | 366 more views needed | https://www.instagram.com/reel/DgtYOvNSJvb/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | 23 / 10000 views | 9977 more views needed | https://www.instagram.com/reel/DgtLkfTNEg8/
-  $15,000 CORE GAMING Campaign | 🔴HELLO🔴SICK AF🔴REVIEWING NOSTALGIA LUNCH | 12 / 10000 views | 9988 more views needed | https://www.instagram.com/reel/Dgs-9Yqxfxn/
-  YourRAGE $7,500 Pool Campaign | DDG CASE  🔥YRG AWARD SHOW🔥 GTA STORY MOD | 142 / 500 views | 358 more views needed | https://www.instagram.com/reel/DgsyXzMzIeV/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/Dgsl2_7pmqe/
-  $15,000 CORE GAMING Campaign | 🔴HELLO🔴SICK AF🔴REVIEWING NOSTALGIA LUNCH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/DgsZIzUI65q/
-  YourRAGE $7,500 Pool Campaign | DDG CASE  🔥YRG AWARD SHOW🔥 GTA STORY MOD | 59 / 500 views | 441 more views needed | https://www.instagram.com/reel/Dgq5AMNwrxD/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | 119 / 10000 views | 9881 more views needed | https://www.instagram.com/reel/DgqsN4nTGgx/
-  $15,000 CORE GAMING Campaign | 🔴HELLO🔴SICK AF🔴REVIEWING NOSTALGIA LUNCH | 3 / 10000 views | 9997 more views needed | https://www.instagram.com/reel/DgqfpLuB7x0/
-  YourRAGE $7,500 Pool Campaign | DDG CASE  🔥YRG AWARD SHOW🔥 GTA STORY MOD | 11 / 500 views | 489 more views needed | https://www.instagram.com/reel/DgqTP0iO7Ee/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | 24 / 10000 views | 9976 more views needed | https://www.instagram.com/reel/DgqGmHXhb4v/
-  $15,000 CORE GAMING Campaign | 🔴HELLO🔴SICK AF🔴REVIEWING NOSTALGIA LUNCH | 116 / 10000 views | 9884 more views needed | https://www.instagram.com/reel/Dgp8UE6PF2w/
-  YourRAGE $7,500 Pool Campaign | DDG CASE  🔥YRG AWARD SHOW🔥 GTA STORY MOD | 15 / 500 views | 485 more views needed | https://www.instagram.com/reel/Dgpy5y0hk2N/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/DgodNzpsIuX/
-  YourRAGE $7,500 Pool Campaign | DDG CASE  🔥YRG AWARD SHOW🔥 GTA STORY MOD | 121 / 500 views | 379 more views needed | https://www.instagram.com/reel/DgoTDhspdQP/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/DgoGWCqK0I0/
-  YourRAGE $7,500 Pool Campaign | DDG CASE  🔥YRG AWARD SHOW🔥 GTA STORY MOD | 146 / 500 views | 354 more views needed | https://www.instagram.com/reel/Dgn5updBeJ_/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | 12 / 10000 views | 9988 more views needed | https://www.instagram.com/reel/DgntFm5ATe-/
-  YourRAGE $7,500 Pool Campaign | DDG CASE  🔥YRG AWARD SHOW🔥 GTA STORY MOD | 182 / 500 views | 318 more views needed | https://www.instagram.com/reel/DgnkL9-qcso/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/Dgl0lHbKMdO/
-  YourRAGE $7,500 Pool Campaign | Claiming MASSIVE FREE REWARDS! | Marvel  | 112 / 500 views | 388 more views needed | https://www.instagram.com/reel/DgluUxNINH0/
-  $2,500 SkiiMaskTimmy Streamer Campaign | Protect The Viewer Challenge 🛡️ | Can I  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/Dgln37BhIhs/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/DglhlPpBkC-/
-  YourRAGE $7,500 Pool Campaign | Claiming MASSIVE FREE REWARDS! | Marvel  | 149 / 500 views | 351 more views needed | https://www.instagram.com/reel/DglbPtNhy9h/
-  $2,500 SkiiMaskTimmy Streamer Campaign | Protect The Viewer Challenge 🛡️ | Can I  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DglU7_PCsmq/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/DglOoy7sf5G/
-  YourRAGE $7,500 Pool Campaign | Claiming MASSIVE FREE REWARDS! | Marvel  | 26 / 500 views | 474 more views needed | https://www.instagram.com/reel/DglISs-N382/
-  $2,500 SkiiMaskTimmy Streamer Campaign | Masting Skyward 🐐 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DglCGIrCIFI/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/Dgk7qyehVHK/
-  YourRAGE $7,500 Pool Campaign | TWITTER REACTS🔥YOUTUBE REACTSSS🔥GTA 6 ST | 27 / 500 views | 473 more views needed | https://www.instagram.com/reel/DgjQXP3gbbo/
-  $2,500 SkiiMaskTimmy Streamer Campaign | Masting Skyward 🐐 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgjKCmNh6GG/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/DgjDvy7qToX/
-  YourRAGE $7,500 Pool Campaign | TWITTER REACTS🔥YOUTUBE REACTSSS🔥GTA 6 ST | 50 / 500 views | 450 more views needed | https://www.instagram.com/reel/Dgi9cichVAv/
-  $2,500 SkiiMaskTimmy Streamer Campaign | Masting Skyward 🐐 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/Dgi3IJuqvX7/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | 14 / 10000 views | 9986 more views needed | https://www.instagram.com/reel/DgiwyiohvHJ/
-  YourRAGE $7,500 Pool Campaign | TWITTER REACTS🔥YOUTUBE REACTSSS🔥GTA 6 ST | 128 / 500 views | 372 more views needed | https://www.instagram.com/reel/DgiqfGuBDY-/
-  $2,500 SkiiMaskTimmy Streamer Campaign | Masting Skyward 🐐 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgikLtZRolI/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | 65 / 10000 views | 9935 more views needed | https://www.instagram.com/reel/Dgid3c4gBq1/
-  YourRAGE $7,500 Pool Campaign | TWITTER REACTS🔥YOUTUBE REACTSSS🔥GTA 6 ST | 21 / 500 views | 479 more views needed | https://www.instagram.com/reel/DgiXik_Pslk/
-  $2,500 SkiiMaskTimmy Streamer Campaign | Masting Skyward 🐐 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DggsQ0jBeMP/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | 3 / 10000 views | 9997 more views needed | https://www.instagram.com/reel/Dggl9vmqbqR/
-  YourRAGE $7,500 Pool Campaign | TWITTER REACTS🔥YOUTUBE REACTSSS🔥GTA 6 ST | 137 / 500 views | 363 more views needed | https://www.instagram.com/reel/DggfpjkpWmo/
-  $2,500 SkiiMaskTimmy Streamer Campaign | Masting Skyward 🐐 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DggZFHXAbwj/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/DggS1-UNIq0/
-  YourRAGE $7,500 Pool Campaign | TWITTER REACTS🔥YOUTUBE REACTSSS🔥GTA 6 ST | 168 / 500 views | 332 more views needed | https://www.instagram.com/reel/DggMc9Dyk0h/
-  $2,500 SkiiMaskTimmy Streamer Campaign | Masting Skyward 🐐 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DggGS_rx2Tr/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/Dgf_13qhBbu/
-  YourRAGE $7,500 Pool Campaign | TWITTER REACTS🔥YOUTUBE REACTSSS🔥GTA 6 ST | 5 / 500 views | 495 more views needed | https://www.instagram.com/reel/Dgf5hdptNCo/
-  $2,500 SkiiMaskTimmy Streamer Campaign | Masting Skyward 🐐 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgfzNc1u5yU/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | 2 / 10000 views | 9998 more views needed | https://www.instagram.com/reel/DgeH89DBcBv/
-  YourRAGE $7,500 Pool Campaign | TWITTER REACTS🔥YOUTUBE REACTSSS🔥GTA 6 ST | 76 / 500 views | 424 more views needed | https://www.instagram.com/reel/DgeBjP7uDQL/
-  $2,500 SkiiMaskTimmy Streamer Campaign | Protect The Viewer Challenge 🛡️ | Can I  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/Dgd7OMyB7lo/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/Dgd1BPcMyWB/
-  Arkheron - Early Access Live | WoW Forever Hyper later!!! Playing Arkhe | 12 / 1000 views | 988 more views needed | https://www.instagram.com/reel/Dgdumx6COeP/
-  YourRAGE $7,500 Pool Campaign | 🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMP | 65 / 500 views | 435 more views needed | https://www.instagram.com/reel/DgdoU16qPnS/
-  $2,500 SkiiMaskTimmy Streamer Campaign | HUNGRY FOR MORE 🤤 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgdiFTPhm-l/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/Dgdb0CihS1p/
-  Arkheron - Early Access Live | ✈️EXILECON HOTEL STREAM✈️!ARKHERON #SPON | 8 / 1000 views | 992 more views needed | https://www.instagram.com/reel/DgdVYp2BUXL/
-  YourRAGE $7,500 Pool Campaign | 🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMP | 500 / 500 views | THRESHOLD MET - submit/claim on the campaign platform | https://www.instagram.com/reel/DgdPC4WsZMF/
-  $2,500 SkiiMaskTimmy Streamer Campaign | HUNGRY FOR MORE 🤤 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgcJlO9RMux/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | 3 / 10000 views | 9997 more views needed | https://www.instagram.com/reel/DgcDQwABoYY/
-  Arkheron - Early Access Live | ✈️EXILECON HOTEL STREAM✈️!ARKHERON #SPON | 19 / 1000 views | 981 more views needed | https://www.instagram.com/reel/Dgb849KOoX9/
-  YourRAGE $7,500 Pool Campaign | 🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMP | 17 / 500 views | 483 more views needed | https://www.instagram.com/reel/Dgb2oPFM09y/
-  $2,500 SkiiMaskTimmy Streamer Campaign | HUNGRY FOR MORE 🤤 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgbwRsoKSmH/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | 5 / 10000 views | 9995 more views needed | https://www.instagram.com/reel/DgbqAN4P3wl/
-  Arkheron - Early Access Live | !Arkheron Training Room with @DatModz an | 9 / 1000 views | 991 more views needed | https://www.instagram.com/noirplayxd/reel/DgbfdKHBu6w/
-  YourRAGE $7,500 Pool Campaign | 🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMP | 500 / 500 views | THRESHOLD MET - submit/claim on the campaign platform | https://www.instagram.com/noirplayxd/reel/Dgbc79gB36J/
-  $2,500 SkiiMaskTimmy Streamer Campaign | HUNGRY FOR MORE 🤤 | First Impressions |  | ? / 1000 views | views not checked yet | https://www.instagram.com/noirplayxd/reel/DgbaZZWh6lG/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/noirplayxd/reel/DgbX5Zrh9kZ/
-  Arkheron - Early Access Live | [DROPS ON] ARCHEAGE Chronicles New MMO E | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgY_coXuKz6/
-  YourRAGE $7,500 Pool Campaign | 🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMP | 67 / 500 views | 433 more views needed | https://www.instagram.com/reel/DgY5IhUqFri/
-  $2,500 SkiiMaskTimmy Streamer Campaign | HUNGRY FOR MORE 🤤 | First Impressions |  | 15 / 1000 views | 985 more views needed | https://www.instagram.com/reel/DgYy0o6yVPh/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/DgYsfu0P3Ii/
-  YourRAGE $7,500 Pool Campaign | 🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMP | 137 / 500 views | 363 more views needed | https://www.instagram.com/reel/DgYmLvITZxu/
-  $2,500 SkiiMaskTimmy Streamer Campaign | HUNGRY FOR MORE 🤤 | First Impressions |  | 60 / 1000 views | 940 more views needed | https://www.instagram.com/reel/DgYf3dpqFsu/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | 2 / 10000 views | 9998 more views needed | https://www.instagram.com/reel/DgYZiWshztp/
-  YourRAGE $7,500 Pool Campaign | 🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMP | 1 / 500 views | 499 more views needed | https://www.instagram.com/reel/DgYTUHkxXUC/
-  $2,500 SkiiMaskTimmy Streamer Campaign | HUNGRY FOR MORE 🤤 | First Impressions |  | 120 / 1000 views | 880 more views needed | https://www.instagram.com/reel/DgYNBO5OnWO/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | 5 / 10000 views | 9995 more views needed | https://www.instagram.com/reel/DgYGprox4wQ/
-  YourRAGE $7,500 Pool Campaign | 🔥TWITTER REACTS🔥GTA 6 STORYMODE(69% COMP | 122 / 500 views | 378 more views needed | https://www.instagram.com/reel/DgYAX8jBWwJ/
-  $2,500 SkiiMaskTimmy Streamer Campaign | HUNGRY FOR MORE 🤤 | First Impressions |  | 87 / 1000 views | 913 more views needed | https://www.instagram.com/reel/DgX4OghCtVc/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | 2 / 10000 views | 9998 more views needed | https://www.instagram.com/reel/DgX1C_BC_T0/
-  Arkheron - Early Access Live | !Arkheron Training Room with @DatModz an | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DgXsFVMgPfK/
-  Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | 110 / 10000 views | 9890 more views needed | https://www.instagram.com/noirplayxd/reel/DgXhTpnBFUt/
-  Arkheron - Early Access Live | [DROPS ON] ARCHEAGE Chronicles New MMO E | ? / 1000 views | views not checked yet | https://www.instagram.com/noirplayxd/reel/DgXU2aVh8b5/
-  CC - Minecraft | Minecraft Parkour Gameplay No Copyright | ? / 0 views | no campaign (Creative Commons) | https://www.instagram.com/noirplayxd/reel/DgXQTuSBt1G/
-
-ALERTS:
-  submit failed for https://www.instagram.com/reel/Dg0ad13sVT1/: submission did not complete: Submit 29 min left @noirplayxd Peak YourRAGE moment 🔥 😂 YourRAGE on stream Send this to your group chat 🔁 #YourRAGE #streamer #twitchclips #funnymoments 14 posts can't be submitted  Posted from one of your linked accounts  Not already submitted to a campaign  Posted within the last 30 minutes  I've 
+== Nogla $5,000 Clipping Campaign ==
+  skip (already has 30 clips): https://www.twitch.tv/videos/2928889524
+  '🔴Checking out games in Fortnite with Emerome and N': 19 moment(s) used before, 15 more wanted
+  [highlights] picked 15 loudest moment(s)
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7504-7535s
+    -> skipped: lower half is a black/loading screen (80% of the clip)
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 4374-4405s
+    style: layout cam (facecam on top), cold open no, captions yes
+    -> ready
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 6212-6243s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.03 < 0.06)
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 3594-3625s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7454-7485s
+    style: layout zoom (no facecam found), cold open no, captions yes
+    -> ready
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 8173-8204s
+    style: layout zoom (no facecam found), cold open no, captions yes
+    -> ready
+  stocked 3 new clip(s)
+next post allowed in 20 min (38 clip(s) waiting)
