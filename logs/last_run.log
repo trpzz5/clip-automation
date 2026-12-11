@@ -1,29 +1,9 @@
-
-mode is dry_run: nothing posted. Review output/ then set mode: auto in config.yaml.
-  stock plan: $15,000 CORE GAMING Campaign: 5 ready / target 34 (10 day(s) of posting left in the plan) -> make 29
-  stock plan: Nogla $5,000 Clipping Campaign: 3 ready / target 34 (10 day(s) of posting left in the plan) -> make 31
-  stock plan: YourRAGE $7,500 Pool Campaign: 0 ready / target 34 (10 day(s) of posting left in the plan) -> make 34
-
-== YourRAGE $7,500 Pool Campaign ==
-  6 stream(s) listed from https://www.twitch.tv/yourragegaming/videos?filter=archives&sort=time
-  skip (already has 8 clips): https://www.twitch.tv/videos/2947662945
-  skip (already has 8 clips): https://www.twitch.tv/videos/2944941080
-  'Offline !sub !socials !patreon': 0 moment(s) used before, 8 more wanted
-  [highlights] picked 8 loudest moment(s)
-  clip 'Offline !sub !socials !patreon' 23430-23461s
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[0;93m2026-12-11 17:16:27.226748819 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-    style: layout cam (facecam on top), cold open no, captions yes
-    -> ready
-  clip 'Offline !sub !socials !patreon' 11173-11204s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.01 < 0.06)
-  clip 'Offline !sub !socials !patreon' 16972-17003s
-    style: layout zoom (no facecam found), cold open no, captions yes
-    -> ready
-  clip 'Offline !sub !socials !patreon' 21759-21790s
-    style: layout zoom (no facecam found), cold open no, captions yes
-    -> ready
-  stocked 3 new clip(s)
+posting clip 382 (Nogla $5,000 Clipping Campaign)
+  posted https://www.instagram.com/reel/Dg0RlTpwU27/
+  submitted to campaign
+  stock plan: $15,000 CORE GAMING Campaign: 7 ready / target 34 (10 day(s) of posting left in the plan) -> make 27
+  stock plan: Nogla $5,000 Clipping Campaign: 5 ready / target 34 (10 day(s) of posting left in the plan) -> make 29
+  stock plan: YourRAGE $7,500 Pool Campaign: 3 ready / target 34 (10 day(s) of posting left in the plan) -> make 31
 
 == Arkheron - Early Access Live ==
   skipped: campaign ended 2026-12-02
@@ -34,21 +14,36 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 == $2,500 SkiiMaskTimmy Streamer Campaign ==
   skipped: paused on Content Rewards (Out of budget since Dec 1)
 
+== YourRAGE $7,500 Pool Campaign ==
+  6 stream(s) listed from https://www.twitch.tv/yourragegaming/videos?filter=archives&sort=time
+  skip (already has 8 clips): https://www.twitch.tv/videos/2947662945
+  skip (already has 8 clips): https://www.twitch.tv/videos/2944941080
+  'Offline !sub !socials !patreon': 4 moment(s) used before, 5 more wanted
+  [highlights] picked 5 loudest moment(s)
+  clip 'Offline !sub !socials !patreon' 14954-14985s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-11 17:35:28.483087995 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+    style: layout cam (facecam on top), cold open no, captions yes
+    -> ready
+  clip 'Offline !sub !socials !patreon' 16725-16756s
+    style: layout zoom (no facecam found), cold open no, captions yes
+    -> ready
+  clip 'Offline !sub !socials !patreon' 22146-22177s
+    style: layout zoom (no facecam found), cold open no, captions yes
+    -> ready
+  stocked 3 new clip(s)
+
 == Nogla $5,000 Clipping Campaign ==
   skip (already has 30 clips): https://www.twitch.tv/videos/2928889524
-  '🔴Checking out games in Fortnite with Emerome and N': 6 moment(s) used before, 24 more wanted
-  [highlights] picked 24 loudest moment(s)
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 3438-3469s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.02 < 0.06)
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 6837-6868s
+  '🔴Checking out games in Fortnite with Emerome and N': 11 moment(s) used before, 21 more wanted
+  [highlights] picked 21 loudest moment(s)
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7774-7805s
     style: layout cam (facecam on top), cold open no, captions yes
     -> ready
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 3528-3559s
-    -> skipped: lower half is a black/loading screen (32% of the clip)
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 3253-3284s
-    style: layout cam (facecam on top), cold open no, captions yes
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7402-7433s
+    style: layout zoom (no facecam found), cold open no, captions yes
     -> ready
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7674-7705s
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 7884-7915s
     style: layout cam (facecam on top), cold open no, captions yes
     -> ready
   stocked 3 new clip(s)
@@ -57,19 +52,19 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
   1 stream(s) listed from https://www.twitch.tv/videos/2951558522
   skip (already has 8 clips): https://www.twitch.tv/videos/2951558522
   1 stream(s) listed from https://www.twitch.tv/videos/2951606311
-  '🔴 COREMAS SOON 🔴 HOLIDAYS ARE HERE 🔴 FORTNITE WITH': 7 moment(s) used before, 1 more wanted
-  [highlights] picked 1 loudest moment(s)
-  clip '🔴 COREMAS SOON 🔴 HOLIDAYS ARE HERE 🔴 FORTNITE WITH SILKY & J' 16546-16577s
+  skip (already has 8 clips): https://www.twitch.tv/videos/2951606311
+  1 stream(s) listed from https://www.twitch.tv/videos/2951636176
+  '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W': 1 moment(s) used before, 7 more wanted
+  [highlights] scanning audio 0-32904s of v2951636176…
+  [highlights] picked 7 loudest moment(s)
+  clip '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W/ JASON & ' 15414-15445s
+    -> skipped: lower half is a black/loading screen (53% of the clip)
+  clip '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W/ JASON & ' 29080-29111s
     style: layout zoom (no facecam found), cold open no, captions yes
     -> ready
-  1 stream(s) listed from https://www.twitch.tv/videos/2951636176
-  '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W': 0 moment(s) used before, 8 more wanted
-  [highlights] scanning audio 0-32904s of v2951636176…
-  [highlights] picked 8 loudest moment(s)
-  clip '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W/ JASON & ' 32181-32212s
+  clip '🪂NOT ENDING STREAM UNTIL I GET A WIN ON FORTNITE W/ JASON & ' 32335-32366s
     style: layout cam (facecam on top), cold open no, captions yes
     -> ready
 
 made 8 new clip(s) this run (limit reached); the rest continue next run
-
-mode is dry_run: nothing posted. Review output/ then set mode: auto in config.yaml.
+next post allowed in 53 min (23 clip(s) waiting)
