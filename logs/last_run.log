@@ -1,7 +1,7 @@
-next post allowed in 17 min (45 clip(s) waiting)
+next post allowed in 37 min (52 clip(s) waiting)
   stock plan: $15,000 CORE GAMING Campaign: 13 ready / target 34 (10 day(s) of posting left in the plan) -> make 21
-  stock plan: Nogla $5,000 Clipping Campaign: 18 ready / target 34 (10 day(s) of posting left in the plan) -> make 16
-  stock plan: YourRAGE $7,500 Pool Campaign: 14 ready / target 34 (10 day(s) of posting left in the plan) -> make 20
+  stock plan: Nogla $5,000 Clipping Campaign: 20 ready / target 34 (10 day(s) of posting left in the plan) -> make 14
+  stock plan: YourRAGE $7,500 Pool Campaign: 19 ready / target 34 (10 day(s) of posting left in the plan) -> make 15
 
 == Arkheron - Early Access Live ==
   skipped: campaign ended 2026-12-02
@@ -23,39 +23,43 @@ next post allowed in 17 min (45 clip(s) waiting)
 == YourRAGE $7,500 Pool Campaign ==
   6 stream(s) listed from https://www.twitch.tv/yourragegaming/videos?filter=archives&sort=time
   skip (already has 8 clips): https://www.twitch.tv/videos/2955246137
+  skip (already has 8 clips): https://www.twitch.tv/videos/2954391037
   skip (already has 8 clips): https://www.twitch.tv/videos/2947662945
-  skip (already has 8 clips): https://www.twitch.tv/videos/2944941080
-  'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DO': 7 moment(s) used before, 1 more wanted
-  [highlights] scanning audio 0-26358s of v2954391037…
-  [highlights] picked 1 loudest moment(s)
-  clip 'MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET 🔥STILL DOING TROLL ' 17194-17225s
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[0;93m2026-12-11 21:18:51.500703631 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-    style: layout zoom (no facecam found), cold open no, captions yes
-    -> ready
-  'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥ST': 0 moment(s) used before, 8 more wanted
-  [highlights] picked 8 loudest moment(s)
-  clip 'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥STILL DOING ' 4752-4783s
-    style: layout cam (facecam on top), cold open no, captions yes
-    -> ready
-  clip 'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥STILL DOING ' 4591-4622s
+  skip (still live, clipped once the VOD is finished): Rivals Season 11.5 UPDATE!! #MarvelRivalsSeasonUpdate #Dracu
+  'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥ST': 9 moment(s) used before, 5 more wanted
+  [highlights] picked 5 loudest moment(s)
+  clip 'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥STILL DOING ' 3838-3869s
     -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
-  clip 'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥STILL DOING ' 4502-4533s
+  clip 'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥STILL DOING ' 5233-5264s
+    -> skipped: lower half is still for 45% of the clip (menu/paused/static scene)
+  clip 'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥STILL DOING ' 3110-3141s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
+  clip 'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥STILL DOING ' 5108-5139s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
+  clip 'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥STILL DOING ' 2063-2094s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-11 22:13:33.672029506 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
     style: layout zoom (no facecam found), cold open no, captions yes
     -> ready
-  stocked 3 new clip(s)
+  'MAJOR TWITTER REACTS🔥ELITE YOUTUBE REACTS🔥 GTA 6 S': 6 moment(s) used before, 2 more wanted
+  [highlights] scanning audio 0-18468s of v2946767020…
+  [highlights] picked 2 loudest moment(s)
+  clip 'MAJOR TWITTER REACTS🔥ELITE YOUTUBE REACTS🔥 GTA 6 STORY MODE ' 14070-14101s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
+  clip 'MAJOR TWITTER REACTS🔥ELITE YOUTUBE REACTS🔥 GTA 6 STORY MODE ' 17132-17163s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.05 < 0.06)
 
 == Nogla $5,000 Clipping Campaign ==
   skip (already has 30 clips): https://www.twitch.tv/videos/2928889524
-  '🔴Checking out games in Fortnite with Emerome and N': 30 moment(s) used before, 8 more wanted
-  [highlights] picked 8 loudest moment(s)
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 4189-4220s
+  '🔴Checking out games in Fortnite with Emerome and N': 33 moment(s) used before, 5 more wanted
+  [highlights] picked 5 loudest moment(s)
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 4419-4450s
     style: layout cam (facecam on top), cold open no, captions yes
     -> ready
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 4548-4579s
-    style: layout zoom (no facecam found), cold open no, captions yes
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 4018-4049s
+    style: layout cam (facecam on top), cold open no, captions yes
     -> ready
-  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 4675-4706s
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 3318-3349s
     style: layout cam (facecam on top), cold open no, captions yes
     -> ready
   stocked 3 new clip(s)
@@ -73,30 +77,41 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
   skip (already has 8 clips): https://www.twitch.tv/videos/2955246137
   skip (already has 8 clips): https://www.twitch.tv/videos/2954391037
   skip (already has 8 clips): https://www.twitch.tv/videos/2947662945
-  skip (already has 8 clips): https://www.twitch.tv/videos/2944941080
-  'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥ST': 3 moment(s) used before, 6 more wanted
-  [highlights] picked 6 loudest moment(s)
-  clip 'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥STILL DOING ' 2880-2911s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
-  clip 'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥STILL DOING ' 2678-2709s
-    -> skipped: lower half is a black/loading screen (34% of the clip)
-  clip 'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥STILL DOING ' 2775-2806s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
-  clip 'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥STILL DOING ' 3047-3078s
+  skip (still live, clipped once the VOD is finished): Rivals Season 11.5 UPDATE!! #MarvelRivalsSeasonUpdate #Dracu
+  'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥ST': 14 moment(s) used before, 4 more wanted
+  [highlights] picked 4 loudest moment(s)
+  clip 'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥STILL DOING ' 901-932s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.03 < 0.06)
+  clip 'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥STILL DOING ' 666-697s
     style: layout zoom (no facecam found), cold open no, captions yes
     -> ready
-  clip 'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥STILL DOING ' 2496-2527s
+  clip 'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥STILL DOING ' 3706-3737s
     -> skipped: lower half barely moves (chat/menu/static scene; motion 0.01 < 0.06)
-  clip 'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥STILL DOING ' 5633-5664s
+  clip 'story time 🔥VERY RARE EARLY SUPER SHORT STREAM 🔥STILL DOING ' 1319-1350s
     -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
-  'MAJOR TWITTER REACTS🔥ELITE YOUTUBE REACTS🔥 GTA 6 S': 5 moment(s) used before, 3 more wanted
+  'MAJOR TWITTER REACTS🔥ELITE YOUTUBE REACTS🔥 GTA 6 S': 8 moment(s) used before, 2 more wanted
   [highlights] scanning audio 0-18468s of v2946767020…
-  [highlights] picked 3 loudest moment(s)
-  clip 'MAJOR TWITTER REACTS🔥ELITE YOUTUBE REACTS🔥 GTA 6 STORY MODE ' 1466-1497s
+  [highlights] picked 2 loudest moment(s)
+  clip 'MAJOR TWITTER REACTS🔥ELITE YOUTUBE REACTS🔥 GTA 6 STORY MODE ' 13531-13562s
+    style: layout cam (facecam on top), cold open no, captions yes
+    -> ready
+  clip 'MAJOR TWITTER REACTS🔥ELITE YOUTUBE REACTS🔥 GTA 6 STORY MODE ' 4334-4365s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.01 < 0.06)
+
+== Nogla $5,000 Clipping Campaign (leftover budget) ==
+  skip (already has 30 clips): https://www.twitch.tv/videos/2928889524
+  '🔴Checking out games in Fortnite with Emerome and N': 36 moment(s) used before, 2 more wanted
+  [highlights] picked 2 loudest moment(s)
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 2011-2042s
+    -> skipped: lower half is a black/loading screen (29% of the clip)
+  clip '🔴Checking out games in Fortnite with Emerome and Nogla! #Epi' 8376-8407s
+    style: layout cam (facecam on top), cold open no, captions yes
+    -> ready
+  '⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & t': 0 moment(s) used before, 30 more wanted
+  [highlights] picked 30 loudest moment(s)
+  clip '⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & then miami ' 7028-7059s
     style: layout zoom (no facecam found), cold open no, captions yes
     -> ready
 
 made 8 new clip(s) this run (limit reached); the rest continue next run
-posting clip 383 (Nogla $5,000 Clipping Campaign)
-  posted https://www.instagram.com/reel/Dg0tQcfsgoU/
-  submitted to campaign
+next post allowed in 4 min (60 clip(s) waiting)
