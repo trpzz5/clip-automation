@@ -1,0 +1,70 @@
+# Added automatically after you approved it on 2026-12-11. Review anytime.
+name: $2,500 Lanah Cherry Clipping Campaign
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/d0441daa-c362-4da3-9fa1-81c9bf8873f6
+active: false
+games: []
+rules_text: "\nCaption must include #lanahcherry\nRULES & REQUIREMENTS: reachclipping.com/LanahCherry\n0\nviews\n$2,500 Lanah\
+  \ Cherry Clipping Campaign — Reach Campaign\nReach\nCampaigns\n/\n$2,500 Lanah Cherry Clipping Campaign\nBack to Reach\n\
+  Live\nA Reach Campaign · Powered by Lanah Cherry\n$2,500 Lanah Cherry Clipping Campaign\nMin Views (MVR)\n10,000\nPlatforms\n\
+  Audience\nEnglish Speaking\nCreator\nLanah Cherry\nJoin Campaign\nJoin Discord\nEarnings\nPer-platform payout rates\nTikTok\n\
+  $1\n/1K views\n$10\n Min\n$150\n Max\nInstagram\n$1\n/1K views\n$10\n Min\n$150\n Max\nYouTube\n$1\n/1K views\n$10\n Min\n\
+  $150\n Max\nGuidelines\nRequirements\nResources\nHow To Earn\nGet paid\nAccount creation\nTargeting USA\nRules\nFinal rules\n\
+  Requirements\nBefore you post your first clip, review these requirements. Videos that don't meet every requirement won't\
+  \ be approved for payout.\nContent may be sourced from any video/stream/clip featuring \nLanah\n.\nVideos can only be posted\
+  \ on \nTikTok\n, \nInstagram Reels\n, and \nYouTube Shorts\n.\nAudience must be at least \n50% native English-speaking countries\n\
+  \ (USA, CA, AU, UK, NZ).\nAudience must be in a similar niche. Off-branded account submissions are subject to rejection.\n\
+  Your captions must use the hashtag: #LanahCherry\nPayouts start once your video hits the \nMinimum View Requirement\n (10,000\
+  \ views) and is approved.\nVideos \ncannot\n portray the creator in a negative light.\nViews and engagement \ncannot\n be\
+  \ botted in any way.\nAI-generated videos are \nnot allowed\n.\nLogos of any kind are \nnot allowed\n.\nNo Repetitive/Non\
+  \ Content Matching Thumbnails & Japanese Captions/Descriptions.\nVideos CAN NOT “hate farm”, any videos creating a negative\
+  \ false narrative are subject to rejection and in some cases a ban.\nResources\nWatermark\nTwitch\nGet paid\nAll payouts\
+  \ run through Whop's Content Rewards. Here's the flow from posting to cash-out.\nOpen The Content Rewards App\nYou'll find\
+  \ it inside the Whop Community. This is where you submit your clip links and track approval status.\nVerify Your Whop Account\n\
+  Before you can be paid, you need to verify your account by connecting your socials. Go to Whop → Settings → Connected Accounts.\n\
+  Submit Your Video Links\nOnce verified, head back to Content Rewards and paste the link to every Lanah Cherry clip you've\
+  \ posted. Submit within \n30 minutes\n of posting.\nHit MVR And Get Approved\nOnce your video crosses the Minimum View Requirement\
+  \ and an approver signs off, your payout queues up automatically.\nQuestions? Open a support ticket in the Reach Discord.\
+  \ For Whop-specific issues such as payouts or account verification, contact Whop support.\nAccount creation\nIf you don't\
+  \ already have a relevant clipping page with 100+ followers, we strongly recommend setting up a dedicated Lanah Cherry clipping\
+  \ account.\nIf you have a pre-existing account in a relevant niche, you can skip account creation.\nCreate Fresh Accounts\n\
+  Make new accounts on TikTok, Instagram, and YouTube.\nPick a Campaign-Related Username\nUse a name related to Lanah Cherry.\
+  \ Examples: \nLanahCherryClips\n, \nLanahCherryDaily\n, \nLanahCherryMoments\n, or \nLanahCherryReels\n.\nSet a Profile\
+  \ Picture\nUse the campaign thumbnail or official Lanah Cherry artwork.\nTargeting USA\nTo help meet the audience requirement:\n\
+  Use English-language captions and on-screen text.\nAvoid country-specific slang from outside the target regions.\nTag US\
+  \ locations only when relevant to the content.\nIf you have access to audience insights, check whether your historical audience\
+  \ is primarily from the USA, UK, CA, AU, or NZ.\nFinal rules\nMeet every quality standard listed in the Requirements article.\n\
+  Submit Lanah Cherry clips within 30 minutes of posting.\nRead every section of this page before posting your first clip.\n\
+  One strike and you're out.\n Botting views, AI-generated content, or any attempt to game the system removes you from every\
+  \ Reach campaign permanently.\nReach\n· A campaign hub for top creators\nHome\nDiscord\nWhop"
+sources:
+- https://www.twitch.tv/lanahcherry/videos?filter=archives&sort=time
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags:
+  - '#LanahCherry'
+  - '#lanahcherry'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 10000
+  caption_must_include_any:
+  - lanahcherry
+caption_template: '🎮 lanahcherry on stream: {title}'
+added_by: finder
