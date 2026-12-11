@@ -204,6 +204,7 @@ def _hms(v, default: float) -> float:
 def clip_video(cfg, db, info, *, label, rules, game=None, campaign=None, credit=None, per_video=2,
                window=None) -> int:
     if info.get("is_live") or info.get("live_status") in ("is_live", "is_upcoming"):
+        print(f"  skip (still live, clipped once the VOD is finished): {info.get('title','')[:60]}")
         return 0
     if window:  # exact approved range given by the campaign
         dur = float(info.get("duration") or 0)
@@ -225,6 +226,7 @@ def clip_video(cfg, db, info, *, label, rules, game=None, campaign=None, credit=
                                                    "AND status NOT IN ('error','replaced')", (label, url)).fetchall()
             taken = [r[0] for r in rows]   # skipped moments stay "taken" (never re-picked) but use no quota
             want = max(0, per_video - sum(1 for r in rows if r[1] != "skipped"))
+            print(f"  {info.get('title','')[:50]!r}: {len(rows)} moment(s) used before, {want} more wanted")
             if want:
                 a = highlights.analyze(url, info["id"], wins, os.path.join(cloud.STATE_DIR or ROOT, "analysis"))
                 picks = highlights.best_moments(a, wins, picker.target_length(rules), want, taken)
@@ -501,9 +503,12 @@ def _stock_campaign(cfg, db, camp, rules) -> None:
             except Exception as e:
                 print(f"  source failed {src}: {e}")
                 continue
+            if not window:
+                print(f"  {len(urls)} stream(s) listed from {src}")
             infos = []
             for url in urls:
                 if db.video_done(camp["name"], url, camp.get("clips_per_video", 2)):
+                    print(f"  skip (already has {camp.get('clips_per_video', 2)} clips): {url}")
                     continue
                 try:
                     infos.append(sources.video_info(url))
