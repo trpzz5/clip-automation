@@ -35,7 +35,7 @@ for _s in (sys.stdout, sys.stderr):  # emoji in titles/captions must not crash W
     except Exception:
         pass
 
-from clipper import captions, cloud, compliance, facecam, finder, highlights, igapi, picker, poster, render, sources, submitter, subtitles, viral  # noqa: E402
+from clipper import captions, cloud, compliance, facecam, finder, highlights, igapi, creators, motion, picker, poster, render, sources, submitter, subtitles, viral  # noqa: E402
 from clipper.db import DB  # noqa: E402
 from clipper.rules import Rules, build_rules  # noqa: E402
 
@@ -118,6 +118,18 @@ def process_clip(cfg, db, *, label, rules: Rules, info, cues, start, end, game=N
             # A campaign that requires the facecam on screen never gets the zoomed crop (it could cut the cam off).
             full_frame = bool(re.search(r"face ?cam", (campaign or {}).get("rules_text") or "", re.I))
             lay = render.layout(bool(cam), full_frame)
+            if cfg.get("motion_check", True):
+                # The reel's lower half must show live gameplay / IRL action - not chat, a menu, a scoreboard,
+                # a black/loading screen or a still scene (those reels got almost no views).
+                crop, mask = motion.region(lay["mode"], src_w, src_h, cam)
+                m = motion.measure(seg, crop, mask)
+                why = motion.verdict(m)
+                if why:
+                    print(f"    -> skipped: {why}")
+                    os.remove(seg)
+                    db.add(campaign=label, video_url=url, video_title=info.get("title"), start=start, end=end,
+                           path="", caption="", status="skipped", problems=why[:300])
+                    return "skipped"
             cold = peak_at if (cfg.get("cold_open", True) and peak_at is not None and peak_at + 2 <= end - start) \
                 else None
             words = subtitles.transcribe(seg) if cfg.get("word_captions", True) else []
@@ -147,6 +159,9 @@ def process_clip(cfg, db, *, label, rules: Rules, info, cues, start, end, game=N
                                  cfg.get("claude_model"))
         with open(os.path.join(folder, "caption.txt"), "w", encoding="utf-8") as f:
             f.write(caption)
+        famous = creators.found(info.get("title", ""), transcript) if creators.enabled(campaign) else []
+        if famous:
+            print(f"    well-known creator named: {', '.join(famous)} -> posted first")
         problems = compliance.check(out, caption, transcript, rules, has_captions=bool(srt))
         status = "rejected" if problems else "ready"
         print(f"    -> {status}" + (f": {'; '.join(problems)}" if problems else ""))
@@ -156,7 +171,7 @@ def process_clip(cfg, db, *, label, rules: Rules, info, cues, start, end, game=N
             path = "release:" + cloud.store_clip(out, asset)
         db.add(campaign=label, video_url=url, video_title=info.get("title"), start=start, end=end, path=path,
                caption=caption, status=status, problems="; ".join(problems), min_views=rules.min_views_for_payout,
-               style=cfg.get("style_label") or cfg.get("reel_style", "standout"))
+               style=cfg.get("style_label") or cfg.get("reel_style", "standout"), priority=1 if famous else 0)
         cfg["_made"] += 1
         return status
     except Exception as e:
@@ -206,9 +221,10 @@ def clip_video(cfg, db, info, *, label, rules, game=None, campaign=None, credit=
         try:
             wins = windows or [(0.0, float(info.get("duration") or 0))]
             url = info["webpage_url"]
-            taken = [r[0] for r in db.con.execute("SELECT start FROM clips WHERE campaign=? AND video_url=? "
-                                                   "AND status NOT IN ('error','replaced')", (label, url))]
-            want = max(0, per_video - len(taken))
+            rows = db.con.execute("SELECT start, status FROM clips WHERE campaign=? AND video_url=? "
+                                                   "AND status NOT IN ('error','replaced')", (label, url)).fetchall()
+            taken = [r[0] for r in rows]   # skipped moments stay "taken" (never re-picked) but use no quota
+            want = max(0, per_video - sum(1 for r in rows if r[1] != "skipped"))
             if want:
                 a = highlights.analyze(url, info["id"], wins, os.path.join(cloud.STATE_DIR or ROOT, "analysis"))
                 picks = highlights.best_moments(a, wins, picker.target_length(rules), want, taken)
@@ -485,14 +501,19 @@ def _stock_campaign(cfg, db, camp, rules) -> None:
             except Exception as e:
                 print(f"  source failed {src}: {e}")
                 continue
+            infos = []
             for url in urls:
                 if db.video_done(camp["name"], url, camp.get("clips_per_video", 2)):
                     continue
                 try:
-                    info = sources.video_info(url)
+                    infos.append(sources.video_info(url))
                 except Exception as e:
                     print(f"  video info failed {url}: {e}")
-                    continue
+            if creators.enabled(camp):
+                # Rule 3: streams whose title names a well-known creator are clipped first (stable: newest first).
+                infos.sort(key=lambda i: not creators.found(i.get("title", ""),
+                                                            " ".join(c.get("title", "") for c in i.get("chapters") or [])))
+            for info in infos:
                 if sources.is_too_old(info, camp.get("max_video_age_days", cfg.get("max_video_age_days", 0))):
                     print(f"  skip (too old): {info.get('title','')[:60]}")
                     continue

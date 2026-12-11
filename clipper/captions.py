@@ -61,6 +61,8 @@ MAX_HASHTAGS = 5
 GENERIC_TAGS = {"#reels", "#viral", "#explorepage", "#explore", "#fyp", "#foryou", "#foryoupage", "#trending",
                 "#reelsinstagram", "#instagood", "#reelitfeelit", "#viralreels", "#instareels"}
 _SMALL = {"a", "an", "and", "as", "at", "but", "by", "for", "in", "of", "on", "or", "the", "to", "vs", "with"}
+_JUNK_TITLE = re.compile(r"^\s*(offline|live|stream|streaming|untitled|highlight|vod|chill|just chatting|"
+                         r"live stream|stream \d+|day \d+)?\s*$", re.I)
 _SPAM = re.compile(r"\b(come now|live now|now live|join now|drops? (are )?on|giveaway|24/7|day \d+ of \d+)\b", re.I)
 
 
@@ -97,9 +99,9 @@ def _claude_caption(game, about, title, transcript, model) -> str:
         f"Write an Instagram Reel caption for a {game} gameplay clip.\n"
         f"Game info: {about}\nSource video title: {title}\n"
         f"What is said in the clip: {transcript[:3000] or '(no speech)'}\n\n"
-        "Format: a punchy one-line hook about this moment, then 1-2 sentences describing the game "
-        "(what kind of game it is and what makes it fun), then a short question to drive comments. "
-        "Under 400 characters. No hashtags, no @mentions, no swearing. Reply with only the caption."
+        "Format: one punchy line about what happens in this moment, then at most one short sentence of context. "
+        "Do NOT describe the game itself, do not add a question or any call to action. "
+        "Under 200 characters. No hashtags, no @mentions, no swearing. Reply with only the caption."
     )
     msg = anthropic.Anthropic().messages.create(model=model, max_tokens=400,
                                                 messages=[{"role": "user", "content": prompt}])
@@ -112,7 +114,7 @@ def build(game: str | None, info: dict, transcript: str, rules, campaign: dict |
     tags: list[str] = []
     if game:
         prof = game_profile(game)
-        about = prof.get("description") or wiki_summary(game)
+        about = prof.get("description") or (wiki_summary(game) if os.environ.get("ANTHROPIC_API_KEY") else "")
         body = ""
         if os.environ.get("ANTHROPIC_API_KEY"):
             try:
@@ -120,15 +122,21 @@ def build(game: str | None, info: dict, transcript: str, rules, campaign: dict |
             except Exception as e:
                 print(f"  [caption] Claude failed ({e}); using template")
         if not body:
-            hook = prof.get("hook") or f"🎮 {game} moment you have to see"
-            body = f"{hook}\n\n{about}".strip() if about else hook
-            clean_title = re.sub(r"\s+", " ", re.sub(r"[#@][\w.]+|!", "", title)).strip(" |-")
-            if not (campaign or {}).get("credit_streamer"):  # streamer credit replaces the (often cluttered) VOD title
-                body += f"\n\n📺 From: {clean_title}"
+            # No encyclopedia line about the game ("Fortnite is a 2017 online video game...") and no second generic
+            # hook - both read as bot-written (reel review, Dec 2026). The caption hook above is the opener.
+            body = prof.get("hook") or ""
+            clean_title = tidy_title(title)
+            if clean_title and not (campaign or {}).get("credit_streamer"):  # streamer credit replaces the VOD title
+                body = f"{body}\n\n📺 {clean_title}".strip()
         tags += prof.get("hashtags") or default_hashtags(game)
     else:
-        clean_title = tidy_title(title) or "highlight"
-        body = ((campaign or {}).get("caption_template") or "{title}").format(title=clean_title)
+        clean_title = tidy_title(title)
+        tpl = (campaign or {}).get("caption_template") or "{title}"
+        if _JUNK_TITLE.match(clean_title or ""):
+            # "Offline !sub !socials" -> "Offline": a meaningless title is filler; use the template without it
+            body = re.sub(r"[\s:\-–|]*\{title\}[\s:\-–|]*", " ", tpl).strip()
+        else:
+            body = tpl.format(title=clean_title)
 
     any_of = (campaign or {}).get("caption_mention") or (rules.caption_must_include_any[:1])
     if any_of and isinstance(any_of, str):

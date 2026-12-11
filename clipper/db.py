@@ -17,7 +17,8 @@ class DB:
         """)
         cols = {r[1] for r in self.con.execute("PRAGMA table_info(clips)")}
         for col, typ in (("views", "INTEGER"), ("min_views", "INTEGER"), ("views_checked", "REAL"),
-                         ("submitted", "REAL"), ("submit_error", "TEXT"), ("style", "TEXT")):
+                         ("submitted", "REAL"), ("submit_error", "TEXT"), ("style", "TEXT"),
+                         ("priority", "INTEGER")):
             if col not in cols:
                 self.con.execute(f"ALTER TABLE clips ADD COLUMN {col} {typ}")
         self.con.commit()
@@ -37,9 +38,10 @@ class DB:
         return cur.lastrowid
 
     def ready(self):
-        # Paid campaign clips first, Creative Commons (unpaid) clips last.
+        # Paid campaign clips first, Creative Commons (unpaid) clips last; within that, clips naming a well-known
+        # creator (priority 1, rule 3 of the reel review) before the rest, oldest first.
         return self.con.execute("SELECT id, campaign, path, caption FROM clips WHERE status='ready' "
-                                "ORDER BY (campaign LIKE 'CC - %'), created").fetchall()
+                                "ORDER BY (campaign LIKE 'CC - %'), coalesce(priority, 0) DESC, created").fetchall()
 
     def mark(self, clip_id, status, post_url=None):
         self.con.execute("UPDATE clips SET status=?, post_url=?, posted=? WHERE id=?",
@@ -79,7 +81,7 @@ class DB:
 
     def video_done(self, campaign, video_url, per_video) -> bool:
         n = self.con.execute("SELECT count(*) FROM clips WHERE campaign=? AND video_url=? "
-                             "AND status NOT IN ('error','replaced')",
+                             "AND status NOT IN ('error','replaced','skipped')",
                              (campaign, video_url)).fetchone()[0]
         return n >= per_video
 

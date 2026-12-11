@@ -1,4 +1,4 @@
-"""Render a 1080x1920 vertical clip with blurred background and burned-in captions."""
+"""Render a 1080x1920 vertical clip with burned-in captions (the old render() still uses a blurred background)."""
 from __future__ import annotations
 
 import os
@@ -32,9 +32,8 @@ def layout(has_facecam: bool, full_frame: bool) -> dict:
     """Where things go on the 1080x1920 reel. Everything important stays out of Instagram's own UI:
     the top ~200 px (Reels header) and the bottom ~320 px (name, caption, audio) plus the right-hand buttons.
     - "cam":  streamer's face large on top (0-700), gameplay below (700-1920)
-    - "zoom": no facecam found -> gameplay zoomed to fill a 1080x1000 panel in the middle (440-1440), so it is
-              big on a phone instead of a thin strip; blurred copy behind
-    - "full": the whole frame letterboxed (656-1264) - used when a campaign requires something that might sit at
+    - "zoom": no facecam found -> a tight 9:16 crop of the action fills the whole reel (no blurred filler)
+    - "full": the whole frame letterboxed on black (656-1264) - used when a campaign requires something that might sit at
               the edge of the screen (e.g. "facecam must be visible") and we couldn't find it to put it on top."""
     if has_facecam:
         return {"mode": "cam", "hook_y": 700, "cap_y": 1290, "overlay_y": 1420}
@@ -75,15 +74,12 @@ def render_reel(src: str, out_path: str, *, facecam: dict | None, cold_open_at: 
                   "[s2]crop='min(iw,ih*1080/1220)':ih,scale=1080:1220[bot]",
                   "[top][bot]vstack=inputs=2,setsar=1[base]"]
     elif mode == "zoom":
-        parts += [f"{vin}split=2[s1][s2]",
-                  "[s1]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=20:2[bg]",
-                  "[s2]scale=1080:1000:force_original_aspect_ratio=increase,crop=1080:1000[fg]",
-                  "[bg][fg]overlay=0:440,setsar=1[base]"]
+        # No facecam: crop tight to the action and fill the whole reel with it (no blurred copy on top).
+        parts += [f"{vin}crop='min(iw,ih*9/16)':ih,scale=1080:1920,setsar=1[base]"]
     else:
-        parts += [f"{vin}split=2[s1][s2]",
-                  "[s1]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=20:2[bg]",
-                  "[s2]scale=1080:-2:force_original_aspect_ratio=decrease[fg]",
-                  "[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1[base]"]
+        # Whole frame (the campaign needs its facecam visible and we couldn't find it): plain black around it.
+        parts += [f"{vin}scale=1080:-2:force_original_aspect_ratio=decrease,"
+                  "pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1[base]"]
     cur = "[base]"
     if overlay_png:
         parts += ["[1:v]scale=960:-1[ov]", f"{cur}[ov]overlay=(W-w)/2:{lay['overlay_y']}[wov]"]

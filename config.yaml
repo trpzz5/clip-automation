@@ -13,13 +13,18 @@ min_minutes_between_posts: 70
 # reels are spread over lunch, afternoon and the evening peak instead of all landing in the US morning.
 posting_hours_ist: [21, 9]
 
-# Stand-out reel style: cold open on the peak, facecam large on top (or zoomed gameplay), word-by-word captions
-# with the spoken word highlighted, loudness-normalised audio, ~30 s reels.
+# Stand-out reel style, following the reel review rules (clipping-agent-rules, Dec 2026):
+#  1. the reel's lower half must show live action (motion_check skips chat / menus / black or still screens)
+#  2. facecam on top, or a tight crop of the action when there is none (no blurred filler)
+#  3. clips naming a well-known creator are posted first (per campaign: prefer_famous: false turns it off)
+#  4. the clip starts 1 s before its peak moment (no lead-up), and is only as long as the campaign's minimum
+#  5. captions without filler text, at most one call to action
 reel_style: standout
 # Label stored with each clip; ready clips made in any other style are replaced by the cloud automatically.
-style_label: standout-v2
+style_label: standout-v3
 target_seconds: 30
-cold_open: true
+cold_open: false          # the peak now opens the clip, so it isn't repeated at the start
+motion_check: true
 facecam_layout: true
 word_captions: true
 

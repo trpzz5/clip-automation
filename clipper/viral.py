@@ -9,6 +9,7 @@ from __future__ import annotations
 import glob
 import hashlib
 import os
+import re
 import shutil
 
 # Generic hooks that fit any gameplay/streamer moment. Campaigns can add their own under `hooks:`.
@@ -30,13 +31,17 @@ DEFAULT_CAPTION_HOOKS = [
     "Craziest part of the stream 👀",
     "This one got intense 😮‍💨",
 ]
+# At most one call to action per reel, and it changes from clip to clip; "" = this clip gets none.
+# "Rate this 1-10" / "Tag a friend" were on every post and none of them got a single comment (reel review,
+# Dec 2026), so those are dropped - also from campaigns' own lists (see BANNED_CTA).
 DEFAULT_CTAS = [
     "Follow for daily gaming clips 🎮",
-    "Would you have done better? Comment below 👇",
-    "Tag a friend who needs to see this 👀",
-    "Save this and send it to your duo 🔁",
-    "Rate this play 1-10 in the comments 👇",
+    "Send this to your duo 🔁",
+    "Follow for more moments like this 🔥",
+    "",
+    "",
 ]
+BANNED_CTA = re.compile(r"\brate (this|it)\b|\b1-10\b|\btag (a|your|someone|the)\b|\bcomment (your|below)\b", re.I)
 VIRAL_HASHTAGS = ["#gamingclips", "#reels", "#viral", "#explorepage", "#twitchclips", "#gamer"]
 
 
@@ -52,7 +57,8 @@ def choose(campaign: dict | None, clip_key: str) -> dict:
     c = campaign or {}
     screen = c.get("screen_hooks") or DEFAULT_SCREEN_HOOKS
     capt = c.get("caption_hooks") or DEFAULT_CAPTION_HOOKS
-    ctas = c.get("ctas") or DEFAULT_CTAS
+    ctas = [x for x in (c.get("ctas") or DEFAULT_CTAS) if not BANNED_CTA.search(x)] or DEFAULT_CTAS
+    ctas = ctas + [""] * max(1, len(ctas) // 2)      # roughly a third of clips carry no call to action at all
     return {
         "screen": _pick(screen, clip_key, "screen"),
         "caption": _pick(capt, clip_key, "caption"),

@@ -41,6 +41,22 @@ confirm you're not a bot") unless the repo has a **`YT_COOKIES`** secret (a YouT
 best from a spare Google account). Without it the cloud simply skips making clips for these campaigns (they get no
 share of the daily posts); add the secret and they're clipped like the others, fully in the cloud.
 
+## How each reel is made (reel review rules, Dec 2026)
+From the review of the account's first 24 reels (`style_label: standout-v3`):
+1. **Lower half must show action.** Each moment is checked before a reel is made; if the part of the picture that
+   becomes the lower half is chat, a menu, a scoreboard, a paused video, a black/loading screen or a still scene, the
+   moment is skipped (`motion_check`). It can't yet tell a *scrolling* map apart from gameplay.
+2. **Face on top**, or a tight full-screen crop of the action when no facecam is found (no blurred filler). Campaigns
+   whose rules require the facecam (SkiiMaskTimmy) get the whole frame instead, so the cam is never cut off.
+3. **Well-known creators first.** Clips whose stream title or speech names a well-known creator (IShowSpeed, Kai
+   Cenat, …) are posted before the campaign's other clips, and such streams are clipped first. ⚠️ CORE,
+   SkiiMaskTimmy and Nogla only pay for their own named creators, so a clip featuring someone else can be rejected
+   there. Turn it off for one campaign with `prefer_famous: false` in its yaml.
+4. **Peak first.** Each clip starts 1 s before its biggest moment, and that moment is the biggest in the clip; clips
+   are only as long as the campaign's minimum (about 31 s).
+5. **Captions:** no encyclopedia line about the game or meaningless stream titles; at most one call to action,
+   varied, often none ("Rate this 1-10" / "Tag a friend" are never used). Required campaign tags/mentions always stay.
+
 ## Settings (`config.yaml`)
 `max_posts_per_day`, `min_minutes_between_posts`, and under `cloud:` → `max_new_clips_per_run`, `ready_stock`, `stock_days`.
 

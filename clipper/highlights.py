@@ -14,7 +14,8 @@ from yt_dlp.utils import download_range_func
 
 from .ffmpeg import FFMPEG
 
-HOOK_AT = 8           # put the biggest spike ~8 s into the clip: a hook early, with a little context before
+HOOK_AT = 1           # the clip starts 1 s before its biggest spike: the payoff is on screen in the first 1-2 s
+                      # (reel review Dec 2026: lead-up loses viewers before the moment happens)
 MIN_GAP = 45          # seconds between picked moments (no overlapping/duplicate clips)
 
 
@@ -90,27 +91,29 @@ def best_moments(analysis: dict, windows: list[tuple[float, float]], length: flo
     pre = [0.0]
     for e in exc:
         pre.append(pre[-1] + e)
+    # Every second is tried as the clip's peak; the clip starts HOOK_AT s before it and runs L s. Score: the peak
+    # itself counts most (it is what the viewer sees first), plus how much else happens in the clip.
+    lead = int(HOOK_AT)                 # whole seconds: the loudest second starts 1 s into the clip
     cands = []
-    for i in range(0, len(exc) - L, 2):
+    for p in range(lead, n - L + lead):
+        if exc[p] <= 0:
+            continue
+        i = p - lead
         s = off + i
         if not any(a <= s and s + L <= b for a, b in windows):
             continue
         window = exc[i:i + L]
+        if max(window) > exc[p]:            # a bigger moment later (or before) in the clip = it doesn't open on it
+            continue
         top = sorted(window, reverse=True)[:8]
-        score = sum(top) * 2 + (pre[i + L] - pre[i]) * 0.3
-        peak_idx = max(range(L), key=lambda k: window[k])
-        cands.append((score, s, s + peak_idx))
+        score = exc[p] * 4 + sum(top) + (pre[i + L] - pre[i]) * 0.3
+        cands.append((score, s))
     cands.sort(reverse=True)
     picks: list[tuple[float, float]] = []
     used = list(taken)
-    for score, s, peak in cands:
-        if len(picks) >= count or score <= 0:
+    for score, start in cands:
+        if len(picks) >= count:
             break
-        # re-centre so the peak lands ~HOOK_AT seconds into the clip, staying inside an allowed window
-        start = max(peak - HOOK_AT, s - L + HOOK_AT, 0)
-        win = next(((a, b) for a, b in windows if a <= start and start + L <= b), None)
-        if not win:
-            start = s
         if any(abs(start - u) < MIN_GAP for u in used):
             continue
         picks.append((float(start), float(start + L)))
