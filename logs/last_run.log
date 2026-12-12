@@ -1,6 +1,15 @@
+
+== campaign status on Content Rewards ==
+  $15,000 CORE GAMING Campaign: live
+  $15,000 Jynxzi Gaming Campaign: live
+  Arkheron - Early Access Live: unknown (treated as live) - submit button unavailable, reason not shown
+  Freecash Christmas Road Trip – Clip the Chaos: live
+  Nogla $5,000 Clipping Campaign: live
+  $2,500 SkiiMaskTimmy Streamer Campaign: PAUSED - Out of budget since Dec 1
+  YourRAGE $7,500 Pool Campaign: live
 outside the posting hours (21:00-9:00 India time, US daytime); clips wait
   stock plan: $15,000 CORE GAMING Campaign: 12 ready / target 25 (10 day(s) of posting left in the plan) -> make 13
-  stock plan: $15,000 Jynxzi Gaming Campaign: 20 ready / target 25 (10 day(s) of posting left in the plan) -> make 5
+  stock plan: $15,000 Jynxzi Gaming Campaign: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
   stock plan: Nogla $5,000 Clipping Campaign: 34 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
   stock plan: YourRAGE $7,500 Pool Campaign: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
 
@@ -22,36 +31,7 @@ outside the posting hours (21:00-9:00 India time, US daytime); clips wait
   skip (already has 8 clips): https://www.twitch.tv/videos/2951636176
 
 == $15,000 Jynxzi Gaming Campaign ==
-  6 stream(s) listed from https://www.twitch.tv/jynxzi/videos?filter=archives&sort=time
-  skip (already has 8 clips): https://www.twitch.tv/videos/2955962691
-  skip (already has 8 clips): https://www.twitch.tv/videos/2954916091
-  '[700/730] 🟡 STREAM 700 IN A ROW 🟡 REACTS + CHESS +': 8 moment(s) used before, 5 more wanted
-  [highlights] picked 5 loudest moment(s)
-  clip '[700/730] 🟡 STREAM 700 IN A ROW 🟡 REACTS + CHESS + R6 DIAMON' 19059-19090s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.01 < 0.06)
-  clip '[700/730] 🟡 STREAM 700 IN A ROW 🟡 REACTS + CHESS + R6 DIAMON' 15495-15526s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
-  clip '[700/730] 🟡 STREAM 700 IN A ROW 🟡 REACTS + CHESS + R6 DIAMON' 20380-20411s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.03 < 0.06)
-  clip '[700/730] 🟡 STREAM 700 IN A ROW 🟡 REACTS + CHESS + R6 DIAMON' 17464-17495s
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[0;93m2026-12-12 05:58:30.372875380 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-    style: layout cam (facecam on top), cold open no, captions yes
-    -> ready
-  clip '[700/730] 🟡 STREAM 700 IN A ROW 🟡 REACTS + CHESS + R6 DIAMON' 18526-18557s
-    -> skipped: lower half is still for 44% of the clip (menu/paused/static scene)
-  '[699/730] 🔴 REACTS -> CHESS -> THE WHEEL OF SIEGE ': 1 moment(s) used before, 7 more wanted
-  [highlights] picked 7 loudest moment(s)
-  clip '[699/730] 🔴 REACTS -> CHESS -> THE WHEEL OF SIEGE 🔴' 11304-11335s
-    style: layout cam (facecam on top), cold open no, captions yes
-    -> ready
-  clip '[699/730] 🔴 REACTS -> CHESS -> THE WHEEL OF SIEGE 🔴' 16354-16385s
-    style: layout cam (facecam on top), cold open no, captions yes
-    -> ready
-  clip '[699/730] 🔴 REACTS -> CHESS -> THE WHEEL OF SIEGE 🔴' 11232-11263s
-    style: layout zoom (no facecam found), cold open no, captions no speech
-    -> ready
-  stocked 4 new clip(s)
+  enough clips stored for its remaining slots
 
 == YourRAGE $7,500 Pool Campaign ==
   enough clips stored for its remaining slots
@@ -66,49 +46,17 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
   skip (already has 8 clips): https://www.twitch.tv/videos/2951606311
   1 stream(s) listed from https://www.twitch.tv/videos/2951636176
   skip (already has 8 clips): https://www.twitch.tv/videos/2951636176
-
-== $15,000 Jynxzi Gaming Campaign (leftover budget) ==
-  6 stream(s) listed from https://www.twitch.tv/jynxzi/videos?filter=archives&sort=time
-  skip (already has 8 clips): https://www.twitch.tv/videos/2955962691
-  skip (already has 8 clips): https://www.twitch.tv/videos/2954916091
-  '[700/730] 🟡 STREAM 700 IN A ROW 🟡 REACTS + CHESS +': 13 moment(s) used before, 4 more wanted
-  [highlights] picked 4 loudest moment(s)
-  clip '[700/730] 🟡 STREAM 700 IN A ROW 🟡 REACTS + CHESS + R6 DIAMON' 13204-13235s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.04 < 0.06)
-  clip '[700/730] 🟡 STREAM 700 IN A ROW 🟡 REACTS + CHESS + R6 DIAMON' 15734-15765s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.03 < 0.06)
-  clip '[700/730] 🟡 STREAM 700 IN A ROW 🟡 REACTS + CHESS + R6 DIAMON' 10723-10754s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.03 < 0.06)
-  clip '[700/730] 🟡 STREAM 700 IN A ROW 🟡 REACTS + CHESS + R6 DIAMON' 16928-16959s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
-  '[699/730] 🔴 REACTS -> CHESS -> THE WHEEL OF SIEGE ': 4 moment(s) used before, 4 more wanted
-  [highlights] picked 4 loudest moment(s)
-  clip '[699/730] 🔴 REACTS -> CHESS -> THE WHEEL OF SIEGE 🔴' 14361-14392s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.01 < 0.06)
-  clip '[699/730] 🔴 REACTS -> CHESS -> THE WHEEL OF SIEGE 🔴' 22384-22415s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.02 < 0.06)
-  clip '[699/730] 🔴 REACTS -> CHESS -> THE WHEEL OF SIEGE 🔴' 27335-27366s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
-  clip '[699/730] 🔴 REACTS -> CHESS -> THE WHEEL OF SIEGE 🔴' 13818-13849s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.01 < 0.06)
-  '[698/730] 🔴 REACTS -> CLIPS -> FORTNITE -> R6 CHAM': 0 moment(s) used before, 8 more wanted
-  [highlights] scanning audio 0-22841s of v2952199257…
-  [highlights] picked 8 loudest moment(s)
-  clip '[698/730] 🔴 REACTS -> CLIPS -> FORTNITE -> R6 CHAMP PUSH 🔴' 13710-13741s
-    style: layout cam (facecam on top), cold open no, captions yes
-    -> ready
-  stocked 1 new clip(s)
 outside the posting hours (21:00-9:00 India time, US daytime); clips wait
   [views] 50 recent posts listed, views read for 0
-  [views] Instagram refused the view counts, first error: views: GET https://graph.facebook.com/v23.0/18112035545249692/insights -> 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"ACMMuoLgPv6R8wy-f5e
+  [views] Instagram refused the view counts, first error: views: GET https://graph.facebook.com/v23.0/18112035545249692/insights -> 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"ALXdgpYl34CECjdX5C8
   [views] Content Rewards: view counts for 74 submitted reel(s)
 
 Posted reels vs. campaign payout thresholds:
-  Nogla $5,000 Clipping Campaign | 🔴Checking out games in Fortnite with Eme | 5 / 10000 views | 9995 more views needed | https://www.instagram.com/reel/Dg1QrVnx4L8/
+  Nogla $5,000 Clipping Campaign | 🔴Checking out games in Fortnite with Eme | 7 / 10000 views | 9993 more views needed | https://www.instagram.com/reel/Dg1QrVnx4L8/
   $15,000 CORE GAMING Campaign | 🔴 COREMAS SOON 🔴 HOLIDAYS ARE HERE 🔴 FOR | 136 / 10000 views | 9864 more views needed | https://www.instagram.com/reel/Dg1EDUoxUXw/
-  YourRAGE $7,500 Pool Campaign | Offline !sub !socials !patreon | 23 / 500 views | 477 more views needed | https://www.instagram.com/reel/Dg03bT_Bfao/
-  Nogla $5,000 Clipping Campaign | 🔴Checking out games in Fortnite with Eme | 102 / 10000 views | 9898 more views needed | https://www.instagram.com/reel/Dg0tQcfsgoU/
-  $15,000 CORE GAMING Campaign | 🔴 COREMAS SOON 🔴 HOLIDAYS ARE HERE 🔴 FOR | 129 / 10000 views | 9871 more views needed | https://www.instagram.com/reel/Dg0koxEhO3T/
+  YourRAGE $7,500 Pool Campaign | Offline !sub !socials !patreon | 36 / 500 views | 464 more views needed | https://www.instagram.com/reel/Dg03bT_Bfao/
+  Nogla $5,000 Clipping Campaign | 🔴Checking out games in Fortnite with Eme | 105 / 10000 views | 9895 more views needed | https://www.instagram.com/reel/Dg0tQcfsgoU/
+  $15,000 CORE GAMING Campaign | 🔴 COREMAS SOON 🔴 HOLIDAYS ARE HERE 🔴 FOR | 130 / 10000 views | 9870 more views needed | https://www.instagram.com/reel/Dg0koxEhO3T/
   YourRAGE $7,500 Pool Campaign | Offline !sub !socials !patreon | 123 / 500 views | 377 more views needed | https://www.instagram.com/reel/Dg0ad13sVT1/
   Nogla $5,000 Clipping Campaign | 🔴Checking out games in Fortnite with Eme | 33 / 10000 views | 9967 more views needed | https://www.instagram.com/reel/Dg0RlTpwU27/
   $15,000 CORE GAMING Campaign | 🔴 COREMAS SOON 🔴 HOLIDAYS ARE HERE 🔴 FOR | 139 / 10000 views | 9861 more views needed | https://www.instagram.com/reel/Dg0Ew3fBVtL/

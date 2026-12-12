@@ -2,32 +2,37 @@
  "Arkheron - Early Access Live": {
   "live": null,
   "note": "submit button unavailable, reason not shown",
-  "checked": 1797046819.2588296
+  "checked": 1797058172.6532528
  },
  "Freecash Christmas Road Trip \u2013 Clip the Chaos \ud83c\udf85\ud83d\ude90": {
   "live": true,
   "note": "",
-  "checked": 1797046819.2588358
+  "checked": 1797058172.6532567
  },
  "Nogla $5,000 Clipping Campaign": {
   "live": true,
   "note": "",
-  "checked": 1797046819.2588422
+  "checked": 1797058172.653262
  },
  "$2,500 SkiiMaskTimmy Streamer Campaign": {
   "live": false,
   "note": "Out of budget since Dec 1",
-  "checked": 1797046819.2588475
+  "checked": 1797058172.653265
  },
  "YourRAGE $7,500 Pool Campaign": {
   "live": true,
   "note": "",
-  "checked": 1797046819.258852
+  "checked": 1797058172.6532686
  },
- "_checked": 1797046819.2588553,
+ "_checked": 1797058172.6532733,
  "$15,000 CORE GAMING Campaign": {
   "live": true,
   "note": "",
-  "checked": 1797046819.2588205
+  "checked": 1797058172.6532419
+ },
+ "$15,000 Jynxzi Gaming Campaign": {
+  "live": true,
+  "note": "",
+  "checked": 1797058172.6532483
  }
 }
