@@ -1,51 +1,8 @@
-
-mode is dry_run: nothing posted. Review output/ then set mode: auto in config.yaml.
+outside the posting hours (21:00-9:00 India time, US daytime); clips wait
   stock plan: $15,000 CORE GAMING Campaign: 12 ready / target 25 (10 day(s) of posting left in the plan) -> make 13
-  stock plan: $15,000 Jynxzi Gaming Campaign: 0 ready / target 25 (10 day(s) of posting left in the plan) -> make 25
+  stock plan: $15,000 Jynxzi Gaming Campaign: 4 ready / target 25 (10 day(s) of posting left in the plan) -> make 21
   stock plan: Nogla $5,000 Clipping Campaign: 34 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
   stock plan: YourRAGE $7,500 Pool Campaign: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
-
-== $15,000 Jynxzi Gaming Campaign ==
-  6 stream(s) listed from https://www.twitch.tv/jynxzi/videos?filter=archives&sort=time
-  '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI': 0 moment(s) used before, 8 more wanted
-  [highlights] scanning audio 0-23502s of v2954916091…
-  [highlights] picked 8 loudest moment(s)
-  clip '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI ESPORTS M' 8401-8432s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.02 < 0.06)
-  clip '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI ESPORTS M' 1625-1656s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
-  clip '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI ESPORTS M' 8256-8287s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.02 < 0.06)
-  clip '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI ESPORTS M' 2632-2663s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
-  clip '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI ESPORTS M' 1437-1468s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
-  clip '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI ESPORTS M' 2778-2809s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
-  clip '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI ESPORTS M' 2681-2712s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
-  clip '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI ESPORTS M' 2896-2927s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.01 < 0.06)
-  '[710/730] ♟️ CHESS w/ LEVY -> NEW FORTNITE SEASON ': 0 moment(s) used before, 8 more wanted
-  [highlights] scanning audio 0-17497s of v2955962691…
-  [highlights] picked 8 loudest moment(s)
-  clip '[710/730] ♟️ CHESS w/ LEVY -> NEW FORTNITE SEASON #AD -> SOL' 9545-9576s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
-  clip '[710/730] ♟️ CHESS w/ LEVY -> NEW FORTNITE SEASON #AD -> SOL' 17192-17223s
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[0;93m2026-12-12 04:19:37.981739863 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-    style: layout cam (facecam on top), cold open no, captions yes
-    -> ready
-  clip '[710/730] ♟️ CHESS w/ LEVY -> NEW FORTNITE SEASON #AD -> SOL' 16664-16695s
-    style: layout cam (facecam on top), cold open no, captions yes
-    -> ready
-  clip '[710/730] ♟️ CHESS w/ LEVY -> NEW FORTNITE SEASON #AD -> SOL' 10822-10853s
-    style: layout cam (facecam on top), cold open no, captions yes
-    -> ready
-  clip '[710/730] ♟️ CHESS w/ LEVY -> NEW FORTNITE SEASON #AD -> SOL' 10472-10503s
-    style: layout cam (facecam on top), cold open no, captions yes
-    -> ready
-  stocked 4 new clip(s)
 
 == Arkheron - Early Access Live ==
   skipped: campaign ended 2026-12-02
@@ -55,6 +12,34 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 
 == $2,500 SkiiMaskTimmy Streamer Campaign ==
   skipped: paused on Content Rewards (Out of budget since Dec 1)
+
+== $15,000 Jynxzi Gaming Campaign ==
+  6 stream(s) listed from https://www.twitch.tv/jynxzi/videos?filter=archives&sort=time
+  '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI': 8 moment(s) used before, 8 more wanted
+  [highlights] picked 8 loudest moment(s)
+  clip '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI ESPORTS M' 16714-16745s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.01 < 0.06)
+  clip '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI ESPORTS M' 5109-5140s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-12 04:37:43.088866365 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+    style: layout cam (facecam on top), cold open no, captions yes
+    well-known creator named: Jynxzi -> posted first
+    -> ready
+  clip '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI ESPORTS M' 15470-15501s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.01 < 0.06)
+  clip '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI ESPORTS M' 14223-14254s
+    style: layout cam (facecam on top), cold open no, captions yes
+    well-known creator named: Jynxzi -> posted first
+    -> ready
+  clip '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI ESPORTS M' 13785-13816s
+    style: layout cam (facecam on top), cold open no, captions yes
+    well-known creator named: Jynxzi -> posted first
+    -> ready
+  clip '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI ESPORTS M' 625-656s
+    style: layout cam (facecam on top), cold open no, captions yes
+    well-known creator named: Jynxzi -> posted first
+    -> ready
+  stocked 4 new clip(s)
 
 == $15,000 CORE GAMING Campaign ==
   1 stream(s) listed from https://www.twitch.tv/videos/2951558522
@@ -71,14 +56,27 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
   enough clips stored for its remaining slots
 
 == $15,000 Jynxzi Gaming Campaign (leftover budget) ==
-  0 stream(s) listed from https://www.twitch.tv/jynxzi/videos?filter=archives&sort=time
+  6 stream(s) listed from https://www.twitch.tv/jynxzi/videos?filter=archives&sort=time
+  '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI': 14 moment(s) used before, 4 more wanted
+  [highlights] picked 4 loudest moment(s)
+  clip '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI ESPORTS M' 16121-16152s
+    style: layout cam (facecam on top), cold open no, captions yes
+    well-known creator named: Jynxzi -> posted first
+    -> ready
+  clip '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI ESPORTS M' 15184-15215s
+    style: layout cam (facecam on top), cold open no, captions yes
+    well-known creator named: Jynxzi -> posted first
+    -> ready
+  clip '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI ESPORTS M' 13935-13966s
+    style: layout cam (facecam on top), cold open no, captions yes
+    well-known creator named: Jynxzi -> posted first
+    -> ready
+  clip '[709/730] ⚽️ FUTBOL -> KRILLION -> CHESS -> JYNXZI ESPORTS M' 15722-15753s
+    style: layout cam (facecam on top), cold open no, captions yes
+    well-known creator named: Jynxzi -> posted first
+    -> ready
+  '[710/730] ♟️ CHESS w/ LEVY -> NEW FORTNITE SEASON ': 5 moment(s) used before, 4 more wanted
+  [highlights] picked 4 loudest moment(s)
 
-== $15,000 CORE GAMING Campaign (leftover budget) ==
-  1 stream(s) listed from https://www.twitch.tv/videos/2951558522
-  skip (already has 8 clips): https://www.twitch.tv/videos/2951558522
-  1 stream(s) listed from https://www.twitch.tv/videos/2951606311
-  skip (already has 8 clips): https://www.twitch.tv/videos/2951606311
-  1 stream(s) listed from https://www.twitch.tv/videos/2951636176
-  skip (already has 8 clips): https://www.twitch.tv/videos/2951636176
-
-mode is dry_run: nothing posted. Review output/ then set mode: auto in config.yaml.
+made 8 new clip(s) this run (limit reached); the rest continue next run
+outside the posting hours (21:00-9:00 India time, US daytime); clips wait
