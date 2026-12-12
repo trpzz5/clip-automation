@@ -1576,5 +1576,74 @@
   "title": "DJMIAMI - Vive Bonito",
   "fits": false,
   "checked": "2026-12-11"
+ },
+ "a653485c-cee6-491f-92ea-9dd089eb3de9": {
+  "title": "CoreBoys x Gentle Monster",
+  "fits": false,
+  "checked": "2026-12-12"
+ },
+ "e1877998-f1c2-42b4-a69e-afff180b551f": {
+  "title": "LiveLoc",
+  "fits": false,
+  "checked": "2026-12-12"
+ },
+ "f2aa3860-7893-437c-b17f-fc6247bbabe6": {
+  "title": "Kratos, Charles B, Hard Lights, Karra - She Wolf",
+  "fits": false,
+  "checked": "2026-12-12"
+ },
+ "d4e83116-6eba-42dd-a4f2-5e9f2634ab3c": {
+  "title": "Cove Trader",
+  "fits": false,
+  "checked": "2026-12-12"
+ },
+ "ad56584b-73f6-4475-8c9c-832bd1382795": {
+  "title": "GEMZ - Buster Scher reacting to Chief Keef auction",
+  "fits": false,
+  "checked": "2026-12-12"
+ },
+ "1a79f7f8-161e-4c65-8d14-c49183c81ef6": {
+  "title": "$15,000 Jynxzi Gaming Campaign",
+  "fits": true,
+  "checked": "2026-12-12",
+  "issue": "https://github.com/trpzz5/clip-automation/issues/61"
+ },
+ "519ae3d1-8e01-4781-94e9-720838ab48ac": {
+  "title": "Bloody Bastards Clipping",
+  "fits": true,
+  "checked": "2026-12-12",
+  "issue": "https://github.com/trpzz5/clip-automation/issues/62"
+ },
+ "b56c3725-139e-4eb7-9db7-6afac534cfb5": {
+  "title": "Cesaria Evora x Myd - Bia Lulucha (Myd Remix)",
+  "fits": false,
+  "checked": "2026-12-12"
+ },
+ "e1afc70e-3809-49dd-99fa-1897c3853f78": {
+  "title": "Pozea: we make the slideshows. You get paid.",
+  "fits": false,
+  "checked": "2026-12-12"
+ },
+ "bf967fc3-3630-44f4-a69d-47e09646d283": {
+  "title": "Juggalo Scene History Clipping [8576]",
+  "fits": false,
+  "checked": "2026-12-12"
+ },
+ "fb653d6c-ab53-4f6f-8c0f-4052709f625b": {
+  "title": "LOADOUT [ROBLOX]",
+  "fits": true,
+  "checked": "2026-12-12",
+  "issue": "https://github.com/trpzz5/clip-automation/issues/63"
+ },
+ "1a02ce97-1e93-43fb-bc4c-c8a582bad3f1": {
+  "title": "VALORANT \u00b7 Multi Angle Content",
+  "fits": true,
+  "checked": "2026-12-12",
+  "issue": "https://github.com/trpzz5/clip-automation/issues/64"
+ },
+ "3efe411a-7718-41e9-b08b-dcf0ec31cf63": {
+  "title": "Minine AI Note Taker: your phone takes the notes",
+  "fits": false,
+  "checked": "2026-12-12"
  }
 }
