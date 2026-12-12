@@ -1,8 +1,19 @@
-next post allowed in 16 min (96 clip(s) waiting)
+
+== campaign status on Content Rewards ==
+  $15,000 CORE GAMING Campaign: live
+  $15,000 Jynxzi Gaming Campaign: live
+  Arkheron - Early Access Live: unknown (treated as live) - submit button unavailable, reason not shown
+  Freecash Christmas Road Trip – Clip the Chaos: live
+  Nogla $5,000 Clipping Campaign: live
+  $2,500 SkiiMaskTimmy Streamer Campaign: PAUSED - Out of budget since Dec 1
+  YourRAGE $7,500 Pool Campaign: live
+posting clip 390 (YourRAGE $7,500 Pool Campaign)
+  posted https://www.instagram.com/reel/Dg24bejhb7_/
+  submitted to campaign
   stock plan: $15,000 CORE GAMING Campaign: 12 ready / target 25 (10 day(s) of posting left in the plan) -> make 13
   stock plan: $15,000 Jynxzi Gaming Campaign: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
   stock plan: Nogla $5,000 Clipping Campaign: 34 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
-  stock plan: YourRAGE $7,500 Pool Campaign: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
+  stock plan: YourRAGE $7,500 Pool Campaign: 24 ready / target 25 (10 day(s) of posting left in the plan) -> make 1
 
 == Arkheron - Early Access Live ==
   skipped: campaign ended 2026-12-02
@@ -21,10 +32,26 @@ next post allowed in 16 min (96 clip(s) waiting)
   1 stream(s) listed from https://www.twitch.tv/videos/2951636176
   skip (already has 8 clips): https://www.twitch.tv/videos/2951636176
 
-== $15,000 Jynxzi Gaming Campaign ==
-  enough clips stored for its remaining slots
-
 == YourRAGE $7,500 Pool Campaign ==
+  6 stream(s) listed from https://www.twitch.tv/yourragegaming/videos?filter=archives&sort=time
+  skip (already has 8 clips): https://www.twitch.tv/videos/2955246137
+  skip (already has 8 clips): https://www.twitch.tv/videos/2954391037
+  skip (already has 8 clips): https://www.twitch.tv/videos/2951396504
+  skip (already has 8 clips): https://www.twitch.tv/videos/2947662945
+  skip (already has 8 clips): https://www.twitch.tv/videos/2946767020
+  'Rivals Season 11.5 UPDATE!! #MarvelRivalsSeasonUpd': 0 moment(s) used before, 8 more wanted
+  [highlights] scanning audio 0-23017s of v2956009351…
+  [highlights] picked 8 loudest moment(s)
+  clip 'Rivals Season 11.5 UPDATE!! #MarvelRivalsSeasonUpdate #Dracu' 8645-8676s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
+  clip 'Rivals Season 11.5 UPDATE!! #MarvelRivalsSeasonUpdate #Dracu' 15507-15538s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-12 17:54:59.374158991 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+    style: layout cam (facecam on top), cold open no, captions no speech
+    -> ready
+  stocked 1 new clip(s)
+
+== $15,000 Jynxzi Gaming Campaign ==
   enough clips stored for its remaining slots
 
 == Nogla $5,000 Clipping Campaign ==
@@ -37,4 +64,4 @@ next post allowed in 16 min (96 clip(s) waiting)
   skip (already has 8 clips): https://www.twitch.tv/videos/2951606311
   1 stream(s) listed from https://www.twitch.tv/videos/2951636176
   skip (already has 8 clips): https://www.twitch.tv/videos/2951636176
-next post allowed in 16 min (96 clip(s) waiting)
+next post allowed in 67 min (96 clip(s) waiting)
