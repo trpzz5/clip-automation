@@ -1,0 +1,45 @@
+# Added automatically after you approved it on 2026-12-12. Review anytime.
+name: Bloody Bastards Clipping
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/519ae3d1-8e01-4781-94e9-720838ab48ac
+active: false
+games: []
+rules_text: '
+
+  Read rules brief attached to campaign here: app.notion.com/p/Blood…copy_link
+
+  0
+
+  views
+
+  Notion
+
+  JavaScript must be enabled in order to use Notion.
+
+  Please enable JavaScript to continue.'
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags: []
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 Bloody Bastards Clipping on stream: {title}'
+added_by: finder
