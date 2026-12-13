@@ -1,66 +1,51 @@
-outside the posting hours (21:00-9:00 India time, US daytime); clips wait
-  stock plan: $15,000 CORE GAMING Campaign: 10 ready / target 25 (10 day(s) of posting left in the plan) -> make 15
-  stock plan: $15,000 Jynxzi Gaming Campaign: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
-  stock plan: Nogla $5,000 Clipping Campaign: 33 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
-  stock plan: YourRAGE $7,500 Pool Campaign: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
 
-== Arkheron - Early Access Live ==
-  skipped: campaign ended 2026-12-02
+== campaign status on Content Rewards ==
+  $15,000 CORE GAMING Campaign: live
+  $15,000 Jynxzi Gaming Campaign: live
+  Arkheron - Early Access Live: unknown (treated as live) - submit button unavailable, reason not shown
+  Freecash Christmas Road Trip – Clip the Chaos: live
+  Nogla $5,000 Clipping Campaign: live
+  $2,500 SkiiMaskTimmy Streamer Campaign: PAUSED - Out of budget since Dec 1
+  Star Wars: Knights of the Old Republic – Rema: live
+  YourRAGE $7,500 Pool Campaign: live
 
-== Freecash Christmas Road Trip – Clip the Chaos 🎅🚐 ==
-  skipped: YouTube-only sources and YouTube blocks the cloud without a YT_COOKIES secret
+mode is dry_run: nothing posted. Review output/ then set mode: auto in config.yaml.
+  stock plan: $15,000 CORE GAMING Campaign: 10 ready / target 20 (10 day(s) of posting left in the plan) -> make 10
+  stock plan: $15,000 Jynxzi Gaming Campaign: 25 ready / target 20 (10 day(s) of posting left in the plan) -> make 0
+  stock plan: Nogla $5,000 Clipping Campaign: 33 ready / target 20 (10 day(s) of posting left in the plan) -> make 0
+  stock plan: Star Wars: Knights of the Old Republic –: 0 ready / target 20 (10 day(s) of posting left in the plan) -> make 20
+  stock plan: YourRAGE $7,500 Pool Campaign: 25 ready / target 20 (10 day(s) of posting left in the plan) -> make 0
 
-== $2,500 SkiiMaskTimmy Streamer Campaign ==
-  skipped: paused on Content Rewards (Out of budget since Dec 1)
+== Star Wars: Knights of the Old Republic – Remake ==
+  1 stream(s) listed from https://www.twitch.tv/videos/2954680916
+  'GAME AWARDS BINGO - The QUAD RANDO Finale first?!': 0 moment(s) used before, 8 more wanted
+  [highlights] scanning audio 0-61362s of v2954680916…
+  [highlights] picked 8 loudest moment(s)
+  clip 'GAME AWARDS BINGO - The QUAD RANDO Finale first?!' 19263-19294s
+    -> skipped: lower half is a black/loading screen (36% of the clip)
+  clip 'GAME AWARDS BINGO - The QUAD RANDO Finale first?!' 7021-7052s
+    -> skipped: lower half is a black/loading screen (48% of the clip)
+  clip 'GAME AWARDS BINGO - The QUAD RANDO Finale first?!' 5223-5254s
+    -> skipped: lower half is a black/loading screen (36% of the clip)
+  clip 'GAME AWARDS BINGO - The QUAD RANDO Finale first?!' 41817-41848s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-13 04:38:23.791637278 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+    style: layout cam (facecam on top), cold open no, captions yes
+    -> ready
+  clip 'GAME AWARDS BINGO - The QUAD RANDO Finale first?!' 21310-21341s
+    -> skipped: lower half is a black/loading screen (31% of the clip)
+  clip 'GAME AWARDS BINGO - The QUAD RANDO Finale first?!' 3601-3632s
+    style: layout cam (facecam on top), cold open no, captions yes
+    -> ready
+  clip 'GAME AWARDS BINGO - The QUAD RANDO Finale first?!' 14120-14151s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.03 < 0.06)
+  clip 'GAME AWARDS BINGO - The QUAD RANDO Finale first?!' 22946-22977s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.05 < 0.06)
+  1 stream(s) listed from https://www.twitch.tv/videos/2954765651
+  '!drops testing out and talking about dracula': 0 moment(s) used before, 8 more wanted
+  [highlights] scanning audio 0-45981s of v2954765651…
+  [highlights] picked 8 loudest moment(s)
 
-== $15,000 CORE GAMING Campaign ==
-  1 stream(s) listed from https://www.twitch.tv/videos/2951558522
-  skip (already has 8 clips): https://www.twitch.tv/videos/2951558522
-  1 stream(s) listed from https://www.twitch.tv/videos/2951606311
-  skip (already has 8 clips): https://www.twitch.tv/videos/2951606311
-  1 stream(s) listed from https://www.twitch.tv/videos/2951636176
-  skip (already has 8 clips): https://www.twitch.tv/videos/2951636176
+made 2 new clip(s) this run (limit reached); the rest continue next run
 
-== $15,000 Jynxzi Gaming Campaign ==
-  enough clips stored for its remaining slots
-
-== YourRAGE $7,500 Pool Campaign ==
-  enough clips stored for its remaining slots
-
-== Nogla $5,000 Clipping Campaign ==
-  enough clips stored for its remaining slots
-
-== $15,000 CORE GAMING Campaign (leftover budget) ==
-  1 stream(s) listed from https://www.twitch.tv/videos/2951558522
-  skip (already has 8 clips): https://www.twitch.tv/videos/2951558522
-  1 stream(s) listed from https://www.twitch.tv/videos/2951606311
-  skip (already has 8 clips): https://www.twitch.tv/videos/2951606311
-  1 stream(s) listed from https://www.twitch.tv/videos/2951636176
-  skip (already has 8 clips): https://www.twitch.tv/videos/2951636176
-outside the posting hours (21:00-9:00 India time, US daytime); clips wait
-
-== daily campaign finder ==
-[finder] 106 campaigns listed, 17 new to check
-  skip ferza YouTube Tutorials: full walkthrough (CPM) | AI Tools | ❌ does not pay for Instagram; ❌ category 'AI Tools' is not gaming/streamer; ⚠️ source links not visible before joining (
-  skip SHARP Method | Health & Wellness | ❌ category 'Health & Wellness' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
-  skip ZZEND | Relationships & Dating | ❌ category 'Relationships & Dating' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules
-  skip Unlockwithnate Clipping Campaign | Finance | ❌ category 'Finance' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
-  skip Ascent League & Deadlock UGC | Gaming | ❌ needs non-clip content (ugc); ⚠️ source links not visible before joining (often in a rules doc)
-  skip Farline - "Going Home" Rock Single Campaign | Music | ❌ category 'Music' is not gaming/streamer; ❌ needs non-clip content (ugc); ⚠️ source links not visible before joining (o
-  FIT  $6,000 Turok Originals Clipping Campaign | Gaming | ⚠️ source links not visible before joining (often in a rules doc)
-    -> notified: https://github.com/trpzz5/clip-automation/issues/68
-  FIT  Star Wars: Knights of the Old Republic – Remake | Gaming | ⚠️ source links not visible before joining (often in a rules doc)
-    -> notified: https://github.com/trpzz5/clip-automation/issues/69
-  skip peepin: track your crush on Instagram 👀 | Apps | ❌ category 'Apps' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
-  FIT  KNIFE RIVALS [ROBLOX] | Roblox | ⚠️ source links not visible before joining (often in a rules doc)
-    -> notified: https://github.com/trpzz5/clip-automation/issues/70
-  FIT  MMA Rise To Champion | Roblox | ⚠️ source links not visible before joining (often in a rules doc)
-    -> notified: https://github.com/trpzz5/clip-automation/issues/71
-  skip Greensheet: Pre-IPO UGC · Non-US/UK Audiences | Finance | ❌ category 'Finance' is not gaming/streamer; ❌ needs non-clip content (ugc); ⚠️ source links not visible before joining 
-  FIT  $8,500 Absorber Fortnite Campaign | Streamer | ⚠️ only YouTube sources (YouTube blocks the cloud; clips would need your PC)
-    -> notified: https://github.com/trpzz5/clip-automation/issues/72
-  skip IRL Dating Show $3000 | Relationships & Dating | ❌ category 'Relationships & Dating' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules
-  skip Sad Baby X Nook Nooks Clipping | Entertainment | ❌ category 'Entertainment' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
-  skip NBA FRANCE | Sports | ❌ category 'Sports' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
-  skip THE EXOTIC.XYZ PUBLIC LAUNCH | Finance | ❌ category 'Finance' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
-daily report posted
+mode is dry_run: nothing posted. Review output/ then set mode: auto in config.yaml.
