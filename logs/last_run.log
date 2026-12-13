@@ -1,4 +1,42 @@
-next post allowed in 16 min (100 clip(s) waiting)
+posting clip 394 (Nogla $5,000 Clipping Campaign)
+  posted https://www.instagram.com/reel/Dg5drbVh_Uz/
+  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1797184578.png
+  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/Dg5drbVh_Uz/
+    reason: submission did not complete: Submit 29 min left @noirplayxd Their reactions to this map 💀 📺 Checking out games in Fortnite with Emerome and Nogla #fortnitecreative #uefn #fortnite #fortniteclips #gamingclips 14 posts can't be submitted  Posted from one of your linked accounts  Not already submitted to a campaign  Posted within 
+  stock plan: $15,000 CORE GAMING Campaign: 10 ready / target 20 (10 day(s) of posting left in the plan) -> make 10
+  stock plan: $15,000 Jynxzi Gaming Campaign: 25 ready / target 20 (10 day(s) of posting left in the plan) -> make 0
+  stock plan: Nogla $5,000 Clipping Campaign: 32 ready / target 20 (10 day(s) of posting left in the plan) -> make 0
+  stock plan: Star Wars: Knights of the Old Republic –: 7 ready / target 20 (10 day(s) of posting left in the plan) -> make 13
+  stock plan: YourRAGE $7,500 Pool Campaign: 25 ready / target 20 (10 day(s) of posting left in the plan) -> make 0
 
-100 clips already stored and ready (target 100); not making more this run
-next post allowed in 16 min (100 clip(s) waiting)
+== Arkheron - Early Access Live ==
+  skipped: campaign ended 2026-12-02
+
+== Freecash Christmas Road Trip – Clip the Chaos 🎅🚐 ==
+  skipped: YouTube-only sources and YouTube blocks the cloud without a YT_COOKIES secret
+
+== $2,500 SkiiMaskTimmy Streamer Campaign ==
+  skipped: paused on Content Rewards (Out of budget since Dec 1)
+
+== Star Wars: Knights of the Old Republic – Remake ==
+  1 stream(s) listed from https://www.twitch.tv/videos/2954680916
+  'GAME AWARDS BINGO - The QUAD RANDO Finale first?!': 16 moment(s) used before, 2 more wanted
+  [highlights] picked 2 loudest moment(s)
+  clip 'GAME AWARDS BINGO - The QUAD RANDO Finale first?!' 21814-21845s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.02 < 0.06)
+  clip 'GAME AWARDS BINGO - The QUAD RANDO Finale first?!' 21235-21266s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.03 < 0.06)
+  1 stream(s) listed from https://www.twitch.tv/videos/2954765651
+  '!drops testing out and talking about dracula': 2 moment(s) used before, 6 more wanted
+  [highlights] picked 6 loudest moment(s)
+  clip '!drops testing out and talking about dracula' 10513-10544s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-13 17:58:45.857269206 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+    style: layout cam (facecam on top), cold open no, captions yes
+    -> ready
+
+made 1 new clip(s) this run (limit reached); the rest continue next run
+next post allowed in 67 min (100 clip(s) waiting)
+
+ALERTS:
+  submit failed for https://www.instagram.com/reel/Dg5drbVh_Uz/: submission did not complete: Submit 29 min left @noirplayxd Their reactions to this map 💀 📺 Checking out games in Fortnite with Emerome and Nogla #fortnitecreative #uefn #fortnite #fortniteclips #gamingclips 14 posts can't be submitted  Posted from one of your linked accounts  Not already submitted to a campaign  Posted within 
