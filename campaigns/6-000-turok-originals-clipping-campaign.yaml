@@ -1,0 +1,57 @@
+# Added automatically after you approved it on 2026-12-13. Review anytime.
+name: $6,000 Turok Originals Clipping Campaign
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/c08b9c17-0f26-4a76-9dec-c58865c9a78c
+active: false
+games: []
+rules_text: "\nYou can clip from any streamer on the approved list (under resources) reacting to the Turok: Origins trailer,\
+  \ live or from the VOD, on Twitch, YouTube or TikTok Live.\n0\nviews\n\uFEFFCreator List: Turok Trailer Reactions\r\nCampaign:\
+  \ Saber Interactive · Turok: Origins · The Game Awards 2026\r\nClip each streamer's reaction to the Turok: Origins trailer.\
+  \ Every link below jumps straight to the moment the trailer plays. Only clips of reactions to this trailer count.\r\nStreamer\r\
+  \n\tTimestamp\r\n\tVOD link\r\n\tLudwig\r\n\t4:39:09\r\n\tWatch the reaction\r\n\tStormfall33\r\n\t2:40:44\r\n\tWatch the\
+  \ reaction\r\n\tAztecross\r\n\t7:38:06\r\n\tWatch the reaction\r\n\tBigpuffer\r\n\t1:30:41\r\n\tWatch the reaction\r\n\t\
+  Cinna\r\n\t2:47:26\r\n\tWatch the reaction\r\n\tFoolish (with TinaKitten)\r\n\t6:54:54\r\n\tWatch the reaction\r\n\tNickEh30\
+  \ (also live on YouTube)\r\n\t1:05:58\r\n\tWatch the reaction\r\n\tKruzadar\r\n\t3:16:27\r\n\tWatch the reaction\r\n\tLoserfruit\
+  \ (with Crayator)\r\n\t1:13:36\r\n\tWatch the reaction\r\n\tbogur\r\n\t10:00:05\r\n\tWatch the reaction\r\n\tKalei\r\n\t\
+  1:26:22\r\n\tWatch the reaction\r\n\tAstaBush\r\n\t5:21:48\r\n\tWatch the reaction\r\n\tkrysttl\r\n\t1:25:09\r\n\tWatch\
+  \ the reaction\r\n\tKreekCraft\r\n\t1:51:57\r\n\tWatch the reaction\r\n\tNanogenix\r\n\t1:07:57\r\n\tWatch the reaction\r\
+  \n\tBonsaiBroz\r\n\t1:25:42\r\n\tWatch the reaction\r\n\tMews\r\n\t1:19:45\r\n\tWatch the reaction\r\n\tChrispreds\r\n\t\
+  1:15:31\r\n\tWatch the reaction\r\n\tGamesCage\r\n\t2:48:09\r\n\tWatch the reaction\r\n\tElina\r\n\t4:45:29\r\n\tWatch the\
+  \ reaction\r\n\tMinaAoyama\r\n\t1:25:45\r\n\tWatch the reaction\r\n\tJerma985\r\n\t1:06:04\r\n\tWatch the reaction\r\n\t\
+  Jay3\r\n\t2:25:19\r\n\tWatch the reaction\r\n\tMaximilian_DOOD\r\n\t1:31:05\r\n\tWatch the reaction\r\n\tBarbarousKing\r\
+  \n\t12:25:09\r\n\tWatch the reaction\r\n\tDansGaming\r\n\t2:29:14\r\n\tWatch the reaction\r\n\tPatStaresAt\r\n\t3:37:25\r\
+  \n\tWatch the reaction\r\n\tKindaFunnyGames\r\n\t5:35:21\r\n\tWatch the reaction\r\n\tStrippin\r\n\t1:48:28\r\n\tWatch the\
+  \ reaction\r\n\tJesse Cox\r\n\t1:40:13\r\n\tWatch the reaction\r\n\tCriken\r\n\t1:33:27\r\n\tWatch the reaction\r\n\tNot\
+  \ allowed\r\nClips from these streamers will not be counted: HasanAbi, Asmongold, xqc, MoistCr1tikal, TheBurntPeanut, Caseoh_\r\
+  \nQuick reminders\r\n* Every post must include #turok #dinohunter\r\n* Captions in English only, written by you (no AI)\r\
+  \n* No collab posts and no tagging other accounts\r\n* Keep it positive about Turok: Origins\r\n* Submissions close December\
+  \ 19"
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  - x
+  required_hashtags:
+  - '#dinohunter'
+  - '#turok'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 $6,000 Turok Originals Clipping Campaign on stream: {title}'
+added_by: finder
