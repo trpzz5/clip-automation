@@ -1,0 +1,75 @@
+# Added automatically after you approved it on 2026-12-13. Review anytime.
+name: $8,500 Absorber Fortnite Campaign
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/4f0a64cd-3751-45cd-bb68-5e6fa74b07d6
+active: false
+games: []
+rules_text: "\nCaption must include #Absorberfortnite\n0\nviews\n$8,500 Absorber Fortnite Campaign — Reach Campaign\nReach\n\
+  Campaigns\n/\n$8,500 Absorber Fortnite Campaign\nBack to Reach\nLive\nA Reach Campaign · Powered by Absorber\n$8,500 Absorber\
+  \ Fortnite Campaign\nMin Views (MVR)\n10,000\nPlatforms\nAudience\nEnglish Speaking\nCreator\nAbsorber\nJoin Campaign\n\
+  Join Discord\nCampaign Budget\nRefresh\n$\n—\n/\n$\n—\n—\n%\n—\nSubmissions\n—\nApproved\n—\nTotal Views\n—\nPaid Out\n\
+  Earnings\nPer-platform payout rates\nTikTok\n$1\n/1K views\n$10\n Min\n$500\n Max\nInstagram\n$1\n/1K views\n$10\n Min\n\
+  $500\n Max\nYouTube\n$1\n/1K views\n$10\n Min\n$500\n Max\nGuidelines\nRequirements\nResources\nHow To Earn\nGet paid\n\
+  Account creation\nTargeting USA\nRules\nFinal rules\nRequirements\nBefore you post your first clip, review these requirements.\
+  \ Videos that don't meet every requirement won't be approved for payout.\nContent \nmust\n be sourced from \nAbsorber's\
+  \ YouTube livestreams\n featuring \nFortnite gameplay\n beginning \n12th Dec\n (stream link under resources).\nSubmitted\
+  \ videos \nmust\n feature \nAbsorber\n playing \nFortnite\n as the \nmain focus\n.\nStream footage only\n, start to finish.\
+  \ The \nhook\n and the \nentire clip\nmust\n show content from the livestream. \nNo unrelated hook\n or \nfiller footage\n\
+  .\nVideos can only be posted on \nTikTok\n, \nInstagram Reels\n, and \nYouTube Shorts\n.\nAudience must be at least \n50%\
+  \ native English-speaking countries\n (USA, CA, AU, UK, NZ).\nYour captions must use the hashtag: #absorberfortnite\nPayouts\
+  \ start once your video hits the \nMinimum View Requirement\n (10,000 views) and is approved.\nVideos \ncannot\n portray\
+  \ Absorber in a negative light.\nNon-Fortnite content\n, \nuploaded videos\n or \nother creators' streams\n are \nnot allowed\n\
+  . Clips \nmust only\n come from Absorber's \nFortnite livestreams\n.\nViews and engagement \ncannot be manipulated\n in\
+  \ any way (botting, reposts, collab posts, duplicate URLs, etc.).\nLogos of any kind are \nnot allowed\n.\nNo hate farming.\n\
+  \ Clips cut to provoke pile-ons, rage-bait captions and drama framing are \nrejected even when they perform\n.\nAn account's\
+  \ usual audience \nmust not\n be in a \nvastly different niche\n. (e.g. posting Absorber clips on a \nbird watching profile\n\
+  \ may make your video \nsubject to rejection\n)\nWhat to look for:\nFunny moments\n and \nreactions\n from Absorber's Fortnite\
+  \ livestreams.\nBig plays\n from Absorber: \nwins\n, \nclutch moments\n and \neliminations\n.\nOther \nmemorable quotes\n\
+  \ or \nstandout moments\n from Absorber's Fortnite livestreams.\nResources\nStreams / Footage\nGet paid\nAll payouts run\
+  \ through Whop's Content Rewards. Here's the flow from posting to cash-out.\nOpen The Content Rewards App\nYou'll find it\
+  \ inside the Whop Community. This is where you submit your clip links and track approval status.\nVerify Your Whop Account\n\
+  Before you can be paid, you need to verify your account by connecting your socials. Go to Whop → Settings → Connected Accounts.\n\
+  Submit Your Video Links\nOnce verified, head back to Content Rewards and paste the link to every Absorber clip you've posted.\
+  \ Submit within \n30 minutes\n of posting.\nHit MVR And Get Approved\nOnce your video crosses the Minimum View Requirement\
+  \ and an approver signs off, your payout queues up automatically.\nQuestions? Open a support ticket in the Reach Discord.\
+  \ For Whop-specific issues such as payouts or account verification, contact Whop support.\nAccount creation\nIf you don't\
+  \ already have a relevant clipping page with 100+ followers, we strongly recommend setting up a dedicated Absorber clipping\
+  \ account.\nIf you have a pre-existing account in a relevant niche, you can skip account creation.\nCreate Fresh Accounts\n\
+  Make new accounts on TikTok, Instagram, and YouTube.\nPick a Campaign-Related Username\nUse a name related to Absorber.\
+  \ Examples: \nAbsorberClips\n, \nAbsorberDaily\n, \nAbsorberMoments\n, or \nAbsorberReels\n.\nSet a Profile Picture\nUse\
+  \ the campaign thumbnail or official Absorber artwork.\nTargeting USA\nTo help meet the audience requirement:\nUse English-language\
+  \ captions and on-screen text.\nAvoid country-specific slang from outside the target regions.\nTag US locations only when\
+  \ relevant to the content.\nIf you have access to audience insights, check whether your historical audience is primarily\
+  \ from the USA, UK, CA, AU, or NZ.\nFinal rules\nMeet every quality standard listed in the Requirements article.\nSubmit\
+  \ Absorber clips within 30 minutes of posting.\nRead every section of this page before posting your first clip.\nOne strike\
+  \ and you're out.\n Botting views, AI-generated content, or any attempt to game the system removes you from every Reach\
+  \ campaign permanently.\nReach\n· A campaign hub for top creators\nHome\nDiscord\nWhop"
+sources:
+- https://www.youtube.com/@absorber/streams
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags:
+  - '#Absorberfortnite'
+  - '#absorberfortnite'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 10000
+caption_template: '🎮 $8,500 Absorber Fortnite Campaign on stream: {title}'
+added_by: finder
