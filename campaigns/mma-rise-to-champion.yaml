@@ -1,0 +1,101 @@
+# Added automatically after you approved it on 2026-12-13. Review anytime.
+name: MMA Rise To Champion
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/2dc42029-44e3-462d-a551-09019560934f
+active: false
+games: []
+rules_text: '
+
+  Campaign Objective
+
+  Create entertaining and engaging short form content that showcases MMA Rise To Champion on Roblox, drives awareness and
+  encourages viewers to play the game.
+
+  Content Ideas
+
+  Epic knockouts and submissions
+
+  Intense fights and dramatic comebacks
+
+  Funny gameplay moments and reactions
+
+  Memes and trending content
+
+  Fighter showcases and customisation
+
+  Gameplay tips, tricks and tutorials
+
+  Creative edits and competitive challenges
+
+  Content Requirements
+
+  Videos must prominently feature MMA Rise To Champion gameplay.
+
+  Content should be published on TikTok, YouTube Shorts or Instagram Reels.
+
+  Videos should ideally be between 15 and 90 seconds. It can be longer if you deem suitable.
+
+  Produce high quality vertical videos in 9:16 format.
+
+  Include the game name in the video, caption or description.
+
+  Encourage viewers to play the game on Roblox.
+
+  Use original content and audio you have permission to use.
+
+  Clearly disclose paid or incentivised content where required.
+
+  Creative Freedom
+
+  We encourage creators to use their own editing styles, personality, humour and storytelling techniques. We want content
+  that feels natural and entertaining rather than a traditional advertisement.
+
+  Recommended Hashtags
+
+  #MMARiseToChampion #Roblox #RobloxMMA #RobloxGaming #MMA
+
+  Game Link
+
+  roblox.com/games/125…TO-CHAMPION
+
+  What Does Success Look Like?
+
+  Content that captures attention, generates genuine engagement, encourages conversation and makes viewers want to experience
+  MMA Rise To Champion for themselves.
+
+  Be creative, experiment with different formats and give people a reason to play!
+
+  0
+
+  views'
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags:
+  - '#MMA'
+  - '#MMARiseToChampion'
+  - '#Roblox'
+  - '#RobloxGaming'
+  - '#RobloxMMA'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 MMA Rise To Champion on stream: {title}'
+added_by: finder
