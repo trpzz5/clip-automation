@@ -1,0 +1,67 @@
+# Added automatically after you approved it on 2026-12-14. Review anytime.
+name: PromptBlox AI (Roblox)
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/fd5fd555-1ad9-4f4a-a21e-2b267c1be5ae
+active: false
+games: []
+rules_text: "\nRead the Guide.\nYou can use the provided footages.\nShowcase PromptBlox and what the AI tool can do for developers.\n\
+  Keep the content energetic, simple and engaging.\nEncourage viewers to checkout the tool from the link in your channel's\
+  \ description/bio.\nContent requirements\nAdd link in bio\nhttps://promptblox.ai/c/clipmatrix\nCopy link\nCreator requirements\n\
+  0\nviews\n\uFEFFCLIPMATRIX\r\nPromptBlox Creator Guide\r\nMake a dedicated promo for Roblox developers. Introduce PromptBlox,\
+  \ explain why a developer would use it, then show the features in action. You can use the supplied footage for the entire\
+  \ video.\r\n$1,000 budget   ·   $1 minimum and $80 maximum payout per video\r\nPer 1,000 eligible views     TikTok $0.70\
+  \    ·    Reels $1.00    ·    Shorts $0.50\r\nBefore you film\r\n* Use a Roblox-focused account with 40%+ Tier 1 viewers\
+  \ and 1%+ engagement.\r\n* Join the ClipMatrix Discord (required). Keep your in-app analytics ready.\r\n* Record your own\
+  \ build or substantially re-edit the official PromptBlox footage. Add your own narration and editing.\r\n* MAIN GOAL: Promote\
+  \ the platform, highlight its positive features and incredible game building skills and encourage viewers to use it from\
+  \ the link in your description/bio.\r\nGet the footage    Asset folder\r\nGames made by PromptBlox:    Helicopter Rescue\
+  \   ·   Compute Tycoon   ·   Tornado Chase\r\n(you can record the above listed games as well to showcase the tool.)\r\n\
+  What to show\r\n* First 2 seconds   Name PromptBlox and hook a Roblox developer. “You can now make INSANE roblox games in\
+  \ MINUTES? ☠️”\r\n* By 6 seconds   Show PromptBlox on screen. Explain how a feature helps, then show it working.\r\n* At\
+  \ least 70% of the video   Show real PromptBlox steps and results. Explain what viewers can try. A typed prompt followed\
+  \ by gameplay alone won’t do.\r\n* Edit in 9:16 with quick cuts, original English narration, readable captions and cleared\
+  \ audio. Turn on paid promotion disclosure where available.\r\nLink, call to action and submission\r\n* Make promptblox.ai/c/clipmatrix\
+  \ the only clickable link in your channel bio or description. Test it as a viewer. Plain text or extra links mean rejection.\r\
+  \n* End by saying “Try PromptBlox for FREE from the link in my description!”\r\n* Verify your social account on Content\
+  \ Rewards. Post publicly and select Submit clip within 30 minutes of posting.\r\n* Keep your video and link live during\
+  \ review and while earning. Use one private ClipMatrix Discord ticket for help or to share analytics proof.\r\nWhat gets\
+  \ rejected\r\n* Rants, recycled or duplicate edits, raw reposts, AI filler or competitor footage.\r\n* Low-effort, poorly\
+  \ presented, misleading or off-topic videos.\r\n* Engagement below 1% or bought traffic or engagement. Confirmed view botting\
+  \ means a ban.\r\nCLIPMATRIX\r\nVideo examples & edits to try\r\nStudy the delivery. Use a voiceover and PromptBlox footage\
+  \ or record your own.\r\n01   Story/Challenges   ·   Story setup   ·  Story setup 2 ·    Shorter setup\r\n“PromptBlox helps\
+  \ you build Roblox games with AI. Could your duo beat this?” Show the editor, then clip 22, Ember Ascent. Cut from 0:17\
+  \ to the lava at 0:23.\r\n02   Three games in three cuts   ·   Watch the montage\r\n“You can make CRAZY GOOD roblox games\
+  \ in minutes now?! \U0001F631” Use clips from our asset folder or record your own. Core goal should be to promote the platform\
+  \ and encourage viewers to use it from the link in your description/bio.\r\n03   Facecam commentary   ·   Facecam framing\r\
+  \n“PromptBlox lets you build multiplayer Roblox games.” Stay above the editor, then react to the kick at 0:16 and score\
+  \ at 0:25 in Soccer game multiplayer.mp4.\r\n04   A two-beat reveal   ·   Reaction timing\r\n“Making a Roblox tycoon with\
+  \ PromptBlox?” Show the editor, then clip 23, Lolly Works. Cut from cooker (0:03) to mixer (0:13). Ask what they’d sell.\r\
+  \n05   One feature, one payoff   ·   Watch the pitch\r\n“PromptBlox lets you build Roblox games with AI. Watch the truck.”\
+  \ Show the editor. In Storm chasing game.mp4, cut from the warning at 0:30 to the airborne truck at 0:41.\r\nGet support:\
+  \ https://discord.gg/jc8XBnUwFu"
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags: []
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 PromptBlox AI (Roblox) on stream: {title}'
+added_by: finder
