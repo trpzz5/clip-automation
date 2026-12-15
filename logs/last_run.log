@@ -1,4 +1,59 @@
-next post allowed in 16 min (78 clip(s) waiting)
 
-100 clips already stored and ready (target 100); not making more this run
-next post allowed in 16 min (78 clip(s) waiting)
+== campaign status on Content Rewards ==
+  $15,000 CORE GAMING Campaign: live
+  $15,000 Jynxzi Gaming Campaign: PAUSED - Out of budget since Dec 15
+  Arkheron - Early Access Live: unknown (treated as live) - submit button unavailable, reason not shown
+  Freecash Christmas Road Trip – Clip the Chaos: live
+  Nogla $5,000 Clipping Campaign: live
+  $2,500 SkiiMaskTimmy Streamer Campaign: PAUSED - Out of budget since Dec 1
+  Star Wars: Knights of the Old Republic – Rema: live
+  YourRAGE $7,500 Pool Campaign: live
+posting clip 575 (Star Wars: Knights of the Old Republic – Remake)
+  posted https://www.instagram.com/reel/Dg-k6M-uTz1/
+  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1797356137.png
+  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/Dg-k6M-uTz1/
+    reason: submission did not complete: Submit 29 min left @noirplayxd Craziest part of the stream 👀 🎮 Star Wars: Knights of the Old Republic – on stream: GAME AWARDS BINGO · The QUAD RANDO Finale first? #gamingclips #twitchclips #gamer 14 posts can't be submitted  Posted from one of your linked accounts  Not already submitted to a campai
+  stock plan: $15,000 CORE GAMING Campaign: 7 ready / target 25 (10 day(s) of posting left in the plan) -> make 18
+  stock plan: Nogla $5,000 Clipping Campaign: 30 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
+  stock plan: Star Wars: Knights of the Old Republic –: 18 ready / target 25 (10 day(s) of posting left in the plan) -> make 7
+  stock plan: YourRAGE $7,500 Pool Campaign: 22 ready / target 23 (9 day(s) of posting left in the plan) -> make 1
+
+== $15,000 Jynxzi Gaming Campaign ==
+  skipped: paused on Content Rewards (Out of budget since Dec 15)
+
+== Arkheron - Early Access Live ==
+  skipped: campaign ended 2026-12-02
+
+== Freecash Christmas Road Trip – Clip the Chaos 🎅🚐 ==
+  skipped: YouTube-only sources and YouTube blocks the cloud without a YT_COOKIES secret
+
+== $2,500 SkiiMaskTimmy Streamer Campaign ==
+  skipped: paused on Content Rewards (Out of budget since Dec 1)
+
+== $15,000 CORE GAMING Campaign ==
+  1 stream(s) listed from https://www.twitch.tv/videos/2951558522
+  skip (already has 8 clips): https://www.twitch.tv/videos/2951558522
+  1 stream(s) listed from https://www.twitch.tv/videos/2951606311
+  skip (already has 8 clips): https://www.twitch.tv/videos/2951606311
+  1 stream(s) listed from https://www.twitch.tv/videos/2951636176
+  skip (already has 8 clips): https://www.twitch.tv/videos/2951636176
+
+== Star Wars: Knights of the Old Republic – Remake ==
+  1 stream(s) listed from https://www.twitch.tv/videos/2954680916
+  skip (already has 8 clips): https://www.twitch.tv/videos/2954680916
+  1 stream(s) listed from https://www.twitch.tv/videos/2954765651
+  skip (already has 8 clips): https://www.twitch.tv/videos/2954765651
+  1 stream(s) listed from https://www.twitch.tv/videos/2954869497
+  '✅ Drops -- Marathon then Game Awards 2026! (!starf': 13 moment(s) used before, 3 more wanted
+  [highlights] picked 3 loudest moment(s)
+  clip '✅ Drops -- Marathon then Game Awards 2026! (!starforge !game' 11396-11427s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-15 17:37:07.069632130 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+    style: layout cam (facecam on top), cold open no, captions yes
+    -> ready
+
+made 1 new clip(s) this run (limit reached); the rest continue next run
+next post allowed in 68 min (78 clip(s) waiting)
+
+ALERTS:
+  submit failed for https://www.instagram.com/reel/Dg-k6M-uTz1/: submission did not complete: Submit 29 min left @noirplayxd Craziest part of the stream 👀 🎮 Star Wars: Knights of the Old Republic – on stream: GAME AWARDS BINGO · The QUAD RANDO Finale first? #gamingclips #twitchclips #gamer 14 posts can't be submitted  Posted from one of your linked accounts  Not already submitted to a campai
