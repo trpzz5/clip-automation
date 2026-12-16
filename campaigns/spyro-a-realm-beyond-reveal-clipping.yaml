@@ -1,0 +1,72 @@
+# Added automatically after you approved it on 2026-12-16. Review anytime.
+name: Spyro A Realm Beyond - Reveal Clipping
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/c984f91a-b831-4be3-a2f6-fb50def82e1c
+active: false
+games: []
+rules_text: "\nCaption must include one of #Ad, #Advertisement or #Sponsored\nCaption must mention @spyro on TikTok and Instagram\n\
+  Caption must mention @SpyroTheDragon on YouTube\nNo explicit content\n\uFEFFSpyro A Realm Beyond - Reveal Clipping\r\nTikTok,\
+  \ Instagram Reels, YouTube Shorts\r\nLaunch date: Dec 10, 2026\r\n✔ You do not need a dedicated page for this campaign.\
+  \ You can post on any page.\r\n WHAT TO DO\r\n* Clip the official reveal footage of Spyro: A Realm Beyond.\r\n* Show how\
+  \ good the gameplay looks.\r\n* Show how beautiful Emestria, the new world, looks.\r\n* Use footage of the new game only.\r\
+  \n* Post to TikTok, Instagram Reels, and YouTube Shorts.\r\n⚠️ CONTENT FOLDER: https://f.io/XkzdFnhf \r\n CAPTION GUIDELINES\
+  \ (REQUIRED)\r\nMUST INCLUDE\r\n✔  Tag the official Spyro account for your platform:\r\n* TikTok: @spyro\r\n* Instagram:\
+  \ @spyro\r\n* YouTube Shorts: @SpyroTheDragon\r\n✔  Disclosure hashtag (see FTC DISCLOSURE below)\r\nYOUR CHOICE\r\n* Everything\
+  \ else is up to you. Write your own caption around the required parts.\r\n* Hype up the new Spyro game.\r\nEXAMPLE CAPTIONS\r\
+  \n* Spyro is back, and Emestria looks beautiful. @spyro\r\n#Ad #Spyro\r\n* The gameplay in Spyro: A Realm Beyond looks so\
+  \ smooth. @spyro\r\n#Ad #Spyro\r\n* I can't wait to explore this new world. @spyro\r\n#Ad #SpyroARealmBeyond\r\n* A brand\
+  \ new Spyro adventure. This looks great. @spyro\r\n#Ad #Spyro\r\n* Keep it genuine. Write what a real fan would say.\r\n\
+  * Keep it true. No made-up facts, stats, or dates.\r\n* Write your own. Do not copy other clippers' captions.\r\n FTC DISCLOSURE\
+  \ (REQUIRED)\r\nEvery post must include one of these in the caption:\r\n#Ad     #Advertisement     #Sponsored\r\n   * Put\
+  \ it on its own line.\r\n   * Make it the first hashtag after your caption text.\r\n   * Up to 3 more hashtags are allowed.\
+  \ They must relate to the content.\r\n   * Same font, size, and color as the rest of the caption.\r\n ON-SCREEN TEXT (OPTIONAL)\r\
+  \n   * Write your own on-screen text.\r\n   * It must match what is on screen.\r\n   * Examples:\r\n   * Spyro is back\r\
+  \n   * The new Spyro world looks beautiful\r\n   * Spyro: A Realm Beyond first look\r\n   * Same rule as captions. Keep\
+  \ it genuine and true.\r\n EDITING GUIDELINES\r\n   * Background music: ALLOWED. Keep the original audio clearly audible.\
+  \ Music must not drown it out.\r\n   * No AI voices. No AI voiceovers, AI narration, or AI-cloned voices.\r\n   * No logos.\
+  \ Do not add any logos to the video.\r\n REQUIREMENTS\r\nPOST SPECS\r\n✔  High-quality posts only. No blurry or low-effort\
+  \ content.\r\n✔  English content only\r\n✔  Post must stay live for 30 days minimum\r\nPERFORMANCE\r\n✔  Minimum 0.50% engagement\
+  \ rate (1,000 views = at least 5 likes)\r\n✔  Likes must be visible. Hidden likes = automatic rejection.\r\n✔  Page audience\
+  \ should be mostly Tier 1-2 countries (30%+ Tier 3 may be removed)\r\n✔  By participating you agree to make your post FTC\
+  \ compliant\r\n NOT ALLOWED\r\nCONTENT\r\n✘  Clips from older Spyro games\r\n✘  Logos added to the video\r\n✘  Low-quality\
+  \ or lazy uploads\r\n✘  NSFW, violent, or controversial content\r\n✘  Racist, homophobic, or sexual content = instant ban\r\
+  \n✘  Reposting another creator's video as your own\r\n✘  Exaggerated hooks, rage bait, or hate bait\r\n✘  False or made-up\
+  \ claims, stats, or dates\r\n✘  Mislabeling the content (a trailer is not \"gameplay\")\r\n✘  Music that drowns out the\
+  \ original audio\r\n✘  AI voiceovers or AI-generated voices\r\nENGAGEMENT FRAUD\r\n✘  Bait posting: unrelated viral content\
+  \ to farm views\r\n✘  Spam posting: the same video on multiple accounts\r\n✘  Story boosting: story views do not count\r\
+  \n✘  Paid promotion or ads of any kind = permanent ban\r\n✘  Posting the same video more than 5 times\r\nPOST VIOLATIONS\r\
+  \n✘  Removing the post before 30 days\r\n✘  Hidden likes\r\nQuestions? Contact the Clipping Culture team, not Activision.\
+  \ We manage this campaign and are here to help."
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags:
+  - '#Ad'
+  - '#Advertisement'
+  - '#Sponsored'
+  - '#Spyro'
+  - '#SpyroARealmBeyond'
+  required_mentions:
+  - '@SpyroTheDragon'
+  - '@spyro'
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 Spyro A Realm Beyond - Reveal Clipping on stream: {title}'
+added_by: finder
