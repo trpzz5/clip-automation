@@ -1,0 +1,57 @@
+# Added automatically after you approved it on 2026-12-16. Review anytime.
+name: PC GAMING CLIPS
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/074f0bb2-d080-4b50-8798-7096afcf55b0
+active: false
+games: []
+rules_text: '
+
+  Caption must say “gaimin.gg”
+
+  Caption must mention @gaimin.gg, @gaimin_gg, @Gaimin
+
+  Content requirements
+
+  Use caption
+
+  "gaimin.gg"
+
+  The text goes in the caption, not a comment
+
+  Put it in the caption itself. A comment does not count. It can sit anywhere in a longer caption, and the brand looks for
+  it when reviewing your post.
+
+  Notion
+
+  JavaScript must be enabled in order to use Notion.
+
+  Please enable JavaScript to continue.'
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags: []
+  required_mentions:
+  - '@Gaimin'
+  - '@gaimin.gg'
+  - '@gaimin_gg'
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 PC GAMING CLIPS on stream: {title}'
+added_by: finder
