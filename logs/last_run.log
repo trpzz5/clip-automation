@@ -1,6 +1,13 @@
-next post allowed in 16 min (73 clip(s) waiting)
+posting clip 414 (Nogla $5,000 Clipping Campaign)
+  posted https://www.instagram.com/reel/DhESFHgBHB6/
+  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1797547618.png
+  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/DhESFHgBHB6/
+    reason: Locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
+
   stock plan: $15,000 CORE GAMING Campaign: 3 ready / target 25 (10 day(s) of posting left in the plan) -> make 22
-  stock plan: Nogla $5,000 Clipping Campaign: 26 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
+  stock plan: Nogla $5,000 Clipping Campaign: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
   stock plan: Star Wars: Knights of the Old Republic –: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
   stock plan: YourRAGE $7,500 Pool Campaign: 19 ready / target 18 (7 day(s) of posting left in the plan) -> make 0
 
@@ -27,10 +34,10 @@ next post allowed in 16 min (73 clip(s) waiting)
 == YourRAGE $7,500 Pool Campaign ==
   enough clips stored for its remaining slots
 
-== Star Wars: Knights of the Old Republic – Remake ==
+== Nogla $5,000 Clipping Campaign ==
   enough clips stored for its remaining slots
 
-== Nogla $5,000 Clipping Campaign ==
+== Star Wars: Knights of the Old Republic – Remake ==
   enough clips stored for its remaining slots
 
 == $15,000 CORE GAMING Campaign (leftover budget) ==
@@ -40,4 +47,10 @@ next post allowed in 16 min (73 clip(s) waiting)
   skip (already has 8 clips): https://www.twitch.tv/videos/2951606311
   1 stream(s) listed from https://www.twitch.tv/videos/2951636176
   skip (already has 8 clips): https://www.twitch.tv/videos/2951636176
-next post allowed in 16 min (73 clip(s) waiting)
+next post allowed in 69 min (72 clip(s) waiting)
+
+ALERTS:
+  submit failed for https://www.instagram.com/reel/DhESFHgBHB6/: Locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
+
