@@ -1,0 +1,50 @@
+# Added automatically after you approved it on 2026-12-18. Review anytime.
+name: 'Before Midnight: Interactive Creator Challenge'
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/27dadd54-7a6c-4ca6-b21f-b651dcc1e5c1
+active: false
+games: []
+rules_text: '
+
+  Open zerostreaming.com/i/before-midnight on your phone and film your real reaction as the wedding vows stop and you lock
+  Choice A or B. Show the 4-ending lock screen and challenge viewers, your partner, or your best friend to see what ending
+  they get. Show zerostreaming.com/i/before-midnight clearly on screen AND in your bio or pinned comment. Real face or voice
+  reactions only (no faceless clip reposts or bot views; min 2% like rate and real comments debating A vs B).
+
+  Content requirements
+
+  Add link in bio
+
+  https://zerostreaming.com/i/before-midnight/?utm_source=whop&utm_medium=creator&utm_campaign=before_midnight_whop
+
+  Copy link
+
+  0
+
+  views'
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags: []
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 Before Midnight: Interactive Creator Cha on stream: {title}'
+added_by: finder
