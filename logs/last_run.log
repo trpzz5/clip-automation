@@ -1,8 +1,15 @@
-next post allowed in 16 min (70 clip(s) waiting)
+posting clip 430 (YourRAGE $7,500 Pool Campaign)
+  posted https://www.instagram.com/reel/DhGc1OpBj_4/
+  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1797620363.png
+  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/DhGc1OpBj_4/
+    reason: Locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
+
   stock plan: $15,000 CORE GAMING Campaign: 2 ready / target 25 (10 day(s) of posting left in the plan) -> make 23
   stock plan: Nogla $5,000 Clipping Campaign: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
   stock plan: Star Wars: Knights of the Old Republic –: 25 ready / target 25 (10 day(s) of posting left in the plan) -> make 0
-  stock plan: YourRAGE $7,500 Pool Campaign: 18 ready / target 15 (6 day(s) of posting left in the plan) -> make 0
+  stock plan: YourRAGE $7,500 Pool Campaign: 17 ready / target 15 (6 day(s) of posting left in the plan) -> make 0
 
 == $15,000 Jynxzi Gaming Campaign ==
   skipped: paused on Content Rewards (Paused)
@@ -40,12 +47,13 @@ next post allowed in 16 min (70 clip(s) waiting)
   skip (already has 8 clips): https://www.twitch.tv/videos/2951606311
   1 stream(s) listed from https://www.twitch.tv/videos/2951636176
   skip (already has 8 clips): https://www.twitch.tv/videos/2951636176
-next post allowed in 16 min (70 clip(s) waiting)
+next post allowed in 69 min (69 clip(s) waiting)
   [views] 50 recent posts listed, views read for 0
-  [views] Instagram refused the view counts, first error: views: GET https://graph.facebook.com/v23.0/18613278895068765/insights -> 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"APp_MBa1qU1_rV_f7rM
+  [views] Instagram refused the view counts, first error: views: GET https://graph.facebook.com/v23.0/18149710762594252/insights -> 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AjjbCO0UZf65sOqIBte
   [views] Content Rewards: view counts for 87 submitted reel(s)
 
 Posted reels vs. campaign payout thresholds:
+  YourRAGE $7,500 Pool Campaign | MARVEL WTF?! 🔥OLD CONTENT VS NEW CONTNET | ? / 500 views | views not checked yet | https://www.instagram.com/reel/DhGc1OpBj_4/
   Nogla $5,000 Clipping Campaign | 🔴Checking out games in Fortnite with Eme | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/DhGQQNnNmvc/
   Star Wars: Knights of the Old Republic – Remake | !drops testing out and talking about dra | ? / 1000 views | views not checked yet | https://www.instagram.com/reel/DhGHx-AC7YD/
   $15,000 CORE GAMING Campaign | 🪂NOT ENDING STREAM UNTIL I GET A WIN ON  | ? / 10000 views | views not checked yet | https://www.instagram.com/reel/DhEpnU8NW-X/
@@ -199,3 +207,9 @@ Posted reels vs. campaign payout thresholds:
   Nogla $5,000 Clipping Campaign | PLAYING CREATOR MADE FORTNITE GAMES WITH | 110 / 10000 views | 9890 more views needed | https://www.instagram.com/noirplayxd/reel/DgXhTpnBFUt/
   Arkheron - Early Access Live | [DROPS ON] ARCHEAGE Chronicles New MMO E | ? / 1000 views | views not checked yet | https://www.instagram.com/noirplayxd/reel/DgXU2aVh8b5/
   CC - Minecraft | Minecraft Parkour Gameplay No Copyright | ? / 0 views | no campaign (Creative Commons) | https://www.instagram.com/noirplayxd/reel/DgXQTuSBt1G/
+
+ALERTS:
+  submit failed for https://www.instagram.com/reel/DhGc1OpBj_4/: Locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
+
