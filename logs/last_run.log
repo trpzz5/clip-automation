@@ -1,24 +1,7 @@
-
-== campaign status on Content Rewards ==
-  $15,000 CORE GAMING Campaign: live
-  $15,000 Jynxzi Gaming Campaign: PAUSED - Out of budget since Dec 18
-  Arkheron - Early Access Live: unknown (treated as live) - submit button unavailable, reason not shown
-  Freecash Christmas Road Trip – Clip the Chaos: live
-  Nogla $5,000 Clipping Campaign: live
-  $2,500 SkiiMaskTimmy Streamer Campaign: PAUSED - Out of budget since Dec 1
-  Star Wars: Knights of the Old Republic – Rema: PAUSED - Paused
-  YourRAGE $7,500 Pool Campaign: live
-posting clip 432 (YourRAGE $7,500 Pool Campaign)
-  posted https://www.instagram.com/reel/DhIz6QsBiaJ/
-  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1797699570.png
-  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/DhIz6QsBiaJ/
-    reason: Locator.fill: Timeout 30000ms exceeded.
-Call log:
-  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
-
+next post allowed in 16 min (51 clip(s) waiting)
   stock plan: $15,000 CORE GAMING Campaign: 0 ready / target 34 (10 day(s) of posting left in the plan) -> make 34
   stock plan: Nogla $5,000 Clipping Campaign: 34 ready / target 34 (10 day(s) of posting left in the plan) -> make 0
-  stock plan: YourRAGE $7,500 Pool Campaign: 16 ready / target 17 (5 day(s) of posting left in the plan) -> make 1
+  stock plan: YourRAGE $7,500 Pool Campaign: 17 ready / target 17 (5 day(s) of posting left in the plan) -> make 0
 
 == $15,000 CORE GAMING Campaign ==
   1 stream(s) listed from https://www.twitch.tv/videos/2951558522
@@ -44,7 +27,7 @@ Call log:
   skipped: paused on Content Rewards (Paused)
 
 == YourRAGE $7,500 Pool Campaign ==
-  0 stream(s) listed from https://www.twitch.tv/yourragegaming/videos?filter=archives&sort=time
+  enough clips stored for its remaining slots
 
 == Nogla $5,000 Clipping Campaign ==
   enough clips stored for its remaining slots
@@ -56,23 +39,4 @@ Call log:
   skip (already has 8 clips): https://www.twitch.tv/videos/2951606311
   1 stream(s) listed from https://www.twitch.tv/videos/2951636176
   skip (already has 8 clips): https://www.twitch.tv/videos/2951636176
-
-== YourRAGE $7,500 Pool Campaign (leftover budget) ==
-  6 stream(s) listed from https://www.twitch.tv/yourragegaming/videos?filter=archives&sort=time
-  skip (already has 8 clips): https://www.twitch.tv/videos/2955246137
-  skip (already has 8 clips): https://www.twitch.tv/videos/2954391037
-  skip (already has 8 clips): https://www.twitch.tv/videos/2951396504
-  'Silver Palace, an open-world detective action RPG ': 1 moment(s) used before, 7 more wanted
-  [highlights] picked 7 loudest moment(s)
-  clip 'Silver Palace, an open-world detective action RPG + YRG TNTL' 8918-8949s
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-    style: layout zoom (no facecam found), cold open no, captions yes
-    -> ready
-  stocked 1 new clip(s)
-next post allowed in 68 min (51 clip(s) waiting)
-
-ALERTS:
-  submit failed for https://www.instagram.com/reel/DhIz6QsBiaJ/: Locator.fill: Timeout 30000ms exceeded.
-Call log:
-  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
-
+next post allowed in 16 min (51 clip(s) waiting)
