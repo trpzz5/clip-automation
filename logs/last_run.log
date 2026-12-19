@@ -1,7 +1,24 @@
-next post allowed in 16 min (51 clip(s) waiting)
+
+== campaign status on Content Rewards ==
+  $15,000 CORE GAMING Campaign: live
+  $15,000 Jynxzi Gaming Campaign: PAUSED - Out of budget since Dec 18
+  Arkheron - Early Access Live: unknown (treated as live) - submit button unavailable, reason not shown
+  Freecash Christmas Road Trip – Clip the Chaos: live
+  Nogla $5,000 Clipping Campaign: live
+  $2,500 SkiiMaskTimmy Streamer Campaign: PAUSED - Out of budget since Dec 1
+  Star Wars: Knights of the Old Republic – Rema: PAUSED - Paused
+  YourRAGE $7,500 Pool Campaign: live
+posting clip 440 (YourRAGE $7,500 Pool Campaign)
+  posted https://www.instagram.com/reel/DhJKZO7o4A2/
+  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1797711360.png
+  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/DhJKZO7o4A2/
+    reason: Locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
+
   stock plan: $15,000 CORE GAMING Campaign: 0 ready / target 34 (10 day(s) of posting left in the plan) -> make 34
   stock plan: Nogla $5,000 Clipping Campaign: 34 ready / target 34 (10 day(s) of posting left in the plan) -> make 0
-  stock plan: YourRAGE $7,500 Pool Campaign: 17 ready / target 17 (5 day(s) of posting left in the plan) -> make 0
+  stock plan: YourRAGE $7,500 Pool Campaign: 16 ready / target 17 (5 day(s) of posting left in the plan) -> make 1
 
 == $15,000 CORE GAMING Campaign ==
   1 stream(s) listed from https://www.twitch.tv/videos/2951558522
@@ -27,7 +44,18 @@ next post allowed in 16 min (51 clip(s) waiting)
   skipped: paused on Content Rewards (Paused)
 
 == YourRAGE $7,500 Pool Campaign ==
-  enough clips stored for its remaining slots
+  6 stream(s) listed from https://www.twitch.tv/yourragegaming/videos?filter=archives&sort=time
+  skip (already has 8 clips): https://www.twitch.tv/videos/2955246137
+  skip (already has 8 clips): https://www.twitch.tv/videos/2954391037
+  skip (already has 8 clips): https://www.twitch.tv/videos/2951396504
+  'Silver Palace, an open-world detective action RPG ': 2 moment(s) used before, 6 more wanted
+  [highlights] picked 6 loudest moment(s)
+  clip 'Silver Palace, an open-world detective action RPG + YRG TNTL' 12853-12884s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-19 20:16:55.279153241 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+    style: layout zoom (no facecam found), cold open no, captions yes
+    -> ready
+  stocked 1 new clip(s)
 
 == Nogla $5,000 Clipping Campaign ==
   enough clips stored for its remaining slots
@@ -39,4 +67,10 @@ next post allowed in 16 min (51 clip(s) waiting)
   skip (already has 8 clips): https://www.twitch.tv/videos/2951606311
   1 stream(s) listed from https://www.twitch.tv/videos/2951636176
   skip (already has 8 clips): https://www.twitch.tv/videos/2951636176
-next post allowed in 16 min (51 clip(s) waiting)
+next post allowed in 68 min (51 clip(s) waiting)
+
+ALERTS:
+  submit failed for https://www.instagram.com/reel/DhJKZO7o4A2/: Locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
+
