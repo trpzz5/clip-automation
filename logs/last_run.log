@@ -1,24 +1,7 @@
-
-== campaign status on Content Rewards ==
-  $15,000 CORE GAMING Campaign: live
-  $15,000 Jynxzi Gaming Campaign: PAUSED - Out of budget since Dec 18
-  Arkheron - Early Access Live: unknown (treated as live) - submit button unavailable, reason not shown
-  Freecash Christmas Road Trip – Clip the Chaos: live
-  Nogla $5,000 Clipping Campaign: live
-  $2,500 SkiiMaskTimmy Streamer Campaign: PAUSED - Out of budget since Dec 1
-  Star Wars: Knights of the Old Republic – Rema: PAUSED - Paused  <- changed
-  YourRAGE $7,500 Pool Campaign: live
-posting clip 437 ($15,000 CORE GAMING Campaign)
-  posted https://www.instagram.com/reel/DhHVdPrhgrt/
-  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1797650041.png
-  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/DhHVdPrhgrt/
-    reason: Locator.fill: Timeout 30000ms exceeded.
-Call log:
-  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
-
+outside the posting hours (21:00-9:00 India time, US daytime); clips wait
   stock plan: $15,000 CORE GAMING Campaign: 0 ready / target 34 (10 day(s) of posting left in the plan) -> make 34
-  stock plan: Nogla $5,000 Clipping Campaign: 25 ready / target 34 (10 day(s) of posting left in the plan) -> make 9
-  stock plan: YourRAGE $7,500 Pool Campaign: 16 ready / target 17 (5 day(s) of posting left in the plan) -> make 1
+  stock plan: Nogla $5,000 Clipping Campaign: 32 ready / target 34 (10 day(s) of posting left in the plan) -> make 2
+  stock plan: YourRAGE $7,500 Pool Campaign: 17 ready / target 17 (5 day(s) of posting left in the plan) -> make 0
 
 == $15,000 CORE GAMING Campaign ==
   1 stream(s) listed from https://www.twitch.tv/videos/2951558522
@@ -44,35 +27,22 @@ Call log:
   skipped: paused on Content Rewards (Paused)
 
 == YourRAGE $7,500 Pool Campaign ==
-  6 stream(s) listed from https://www.twitch.tv/yourragegaming/videos?filter=archives&sort=time
-  skip (already has 8 clips): https://www.twitch.tv/videos/2955246137
-  skip (already has 8 clips): https://www.twitch.tv/videos/2954391037
-  skip (already has 8 clips): https://www.twitch.tv/videos/2951396504
-  'Silver Palace, an open-world detective action RPG ': 0 moment(s) used before, 8 more wanted
-  [highlights] scanning audio 0-37981s of v2959705852…
-  [highlights] picked 8 loudest moment(s)
-  clip 'Silver Palace, an open-world detective action RPG + YRG TNTL' 13058-13089s
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[0;93m2026-12-19 03:19:39.126592361 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-    style: layout zoom (no facecam found), cold open no, captions yes
-    -> ready
-  stocked 1 new clip(s)
+  enough clips stored for its remaining slots
 
 == Nogla $5,000 Clipping Campaign ==
   skip (already has 30 clips): https://www.twitch.tv/videos/2928889524
   skip (already has 30 clips): https://www.twitch.tv/videos/2928896805
-  '⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & t': 16 moment(s) used before, 18 more wanted
-  [highlights] picked 18 loudest moment(s)
-  clip '⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & then miami ' 8036-8067s
+  '⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & t': 24 moment(s) used before, 11 more wanted
+  [highlights] picked 11 loudest moment(s)
+  clip '⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & then miami ' 7608-7639s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-19 04:08:28.800689318 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
     style: layout zoom (no facecam found), cold open no, captions yes
     -> ready
-  clip '⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & then miami ' 5512-5543s
+  clip '⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & then miami ' 7377-7408s
     style: layout zoom (no facecam found), cold open no, captions yes
     -> ready
-  clip '⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & then miami ' 2265-2296s
-    style: layout zoom (no facecam found), cold open no, captions yes
-    -> ready
-  stocked 3 new clip(s)
+  stocked 2 new clip(s)
 
 == $15,000 CORE GAMING Campaign (leftover budget) ==
   1 stream(s) listed from https://www.twitch.tv/videos/2951558522
@@ -81,49 +51,4 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
   skip (already has 8 clips): https://www.twitch.tv/videos/2951606311
   1 stream(s) listed from https://www.twitch.tv/videos/2951636176
   skip (already has 8 clips): https://www.twitch.tv/videos/2951636176
-
-== Nogla $5,000 Clipping Campaign (leftover budget) ==
-  skip (already has 30 clips): https://www.twitch.tv/videos/2928889524
-  skip (already has 30 clips): https://www.twitch.tv/videos/2928896805
-  '⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & t': 19 moment(s) used before, 15 more wanted
-  [highlights] picked 15 loudest moment(s)
-  clip '⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & then miami ' 4422-4453s
-    style: layout zoom (no facecam found), cold open no, captions yes
-    -> ready
-  clip '⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & then miami ' 3686-3717s
-    -> skipped: lower half is a black/loading screen (30% of the clip)
-  clip '⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & then miami ' 6286-6317s
-    style: layout zoom (no facecam found), cold open no, captions yes
-    -> ready
-  clip '⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & then miami ' 7208-7239s
-    style: layout zoom (no facecam found), cold open no, captions yes
-    -> ready
-  clip '⭐ CRAZY NEW GAMES IN FORTNITE ft @moomooclover & then miami ' 3805-3836s
-    style: layout zoom (no facecam found), cold open no, captions yes
-    -> ready
-
-made 8 new clip(s) this run (limit reached); the rest continue next run
 outside the posting hours (21:00-9:00 India time, US daytime); clips wait
-
-== daily campaign finder ==
-[finder] 98 campaigns listed, 11 new to check
-  skip Viral Trends AI Video Clipping | Entertainment | ❌ category 'Entertainment' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
-  FIT  Fantasy Blacksmith Simulator | Roblox | ⚠️ source links not visible before joining (often in a rules doc)
-    -> notified: https://github.com/trpzz5/clip-automation/issues/107
-  skip Content Rewards Logo Campaign | Technology | ❌ does not pay for Instagram; ❌ category 'Technology' is not gaming/streamer; ❌ needs non-clip content (logo campaign); 
-  skip Usher "On me" On Stage - $2 per 1k Views | Music | ❌ does not pay for Instagram; ❌ category 'Music' is not gaming/streamer; ⚠️ source links not visible before joining (oft
-  skip HEY GIRLS PODCAST | Podcasts | ❌ category 'Podcasts' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
-  skip مطعم وك الكويتي WKWK | Food Brand | ❌ category 'Food Brand' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
-  skip Tiscore - So verdammt kaputt | Music | ❌ category 'Music' is not gaming/streamer; ❌ needs non-clip content (song); ⚠️ source links not visible before joining (
-  skip Chips Rips Big Hits: Insane Sports Card Pulls | Sports | ❌ category 'Sports' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
-  skip [EASY $$] SPANISH TIKTOK TREND | Music | ❌ does not pay for Instagram; ❌ category 'Music' is not gaming/streamer; ⚠️ source links not visible before joining (oft
-  FIT  ExoticLoot (Roblox) | Roblox | ⚠️ source links not visible before joining (often in a rules doc)
-    -> notified: https://github.com/trpzz5/clip-automation/issues/108
-  skip Cloud Girl Movie Clipping | Entertainment | ❌ category 'Entertainment' is not gaming/streamer; ❌ needs non-clip content (song); ⚠️ source links not visible before j
-daily report posted
-
-ALERTS:
-  submit failed for https://www.instagram.com/reel/DhHVdPrhgrt/: Locator.fill: Timeout 30000ms exceeded.
-Call log:
-  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
-
