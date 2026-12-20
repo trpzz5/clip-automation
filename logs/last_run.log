@@ -1,4 +1,56 @@
-next post allowed in 16 min (19 clip(s) waiting)
+posting clip 465 (YourRAGE $7,500 Pool Campaign)
+  posted https://www.instagram.com/reel/DhMFSOUSMIo/
+  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1797809344.png
+  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/DhMFSOUSMIo/
+    reason: Locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
 
-100 clips already stored and ready (target 100); not making more this run
-next post allowed in 16 min (19 clip(s) waiting)
+  stock plan: $15,000 CORE GAMING Campaign: 0 ready / target 50 (10 day(s) of posting left in the plan) -> make 50
+  stock plan: YourRAGE $7,500 Pool Campaign: 18 ready / target 20 (4 day(s) of posting left in the plan) -> make 2
+
+== $15,000 CORE GAMING Campaign ==
+  1 stream(s) listed from https://www.twitch.tv/videos/2951558522
+  skip (already has 8 clips): https://www.twitch.tv/videos/2951558522
+  1 stream(s) listed from https://www.twitch.tv/videos/2951606311
+  skip (already has 8 clips): https://www.twitch.tv/videos/2951606311
+  1 stream(s) listed from https://www.twitch.tv/videos/2951636176
+  skip (already has 8 clips): https://www.twitch.tv/videos/2951636176
+
+== $15,000 Jynxzi Gaming Campaign ==
+  skipped: paused on Content Rewards (Out of budget since Dec 18)
+
+== Arkheron - Early Access Live ==
+  skipped: campaign ended 2026-12-02
+
+== Freecash Christmas Road Trip – Clip the Chaos 🎅🚐 ==
+  skipped: YouTube-only sources and YouTube blocks the cloud without a YT_COOKIES secret
+
+== Nogla $5,000 Clipping Campaign ==
+  skipped: paused on Content Rewards (Out of budget since Dec 20)
+
+== $2,500 SkiiMaskTimmy Streamer Campaign ==
+  skipped: paused on Content Rewards (Out of budget since Dec 1)
+
+== Star Wars: Knights of the Old Republic – Remake ==
+  skipped: paused on Content Rewards (Paused)
+
+== YourRAGE $7,500 Pool Campaign ==
+  6 stream(s) listed from https://www.twitch.tv/yourragegaming/videos?filter=archives&sort=time
+  skip (already has 8 clips): https://www.twitch.tv/videos/2955246137
+  skip (still live, clipped once the VOD is finished): IRL CHRISTMAS SHOPPPING!!! 2026-12-20 23:29
+  'IM HOME + DOOMSDAY DEBATE/BREAKDOWN + CHIRSTMAS TR': 5 moment(s) used before, 4 more wanted
+  [highlights] picked 4 loudest moment(s)
+  clip 'IM HOME + DOOMSDAY DEBATE/BREAKDOWN + CHIRSTMAS TROLL TREE I' 20805-20836s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+    style: layout cam (facecam on top), cold open no, captions yes
+    -> ready
+
+made 1 new clip(s) this run (limit reached); the rest continue next run
+next post allowed in 68 min (19 clip(s) waiting)
+
+ALERTS:
+  submit failed for https://www.instagram.com/reel/DhMFSOUSMIo/: Locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
+
