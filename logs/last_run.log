@@ -1,11 +1,4 @@
-posting clip 468 (YourRAGE $7,500 Pool Campaign)
-  posted https://www.instagram.com/reel/DhMR6nBzwQZ/
-  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1797815968.png
-  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/DhMR6nBzwQZ/
-    reason: Locator.fill: Timeout 30000ms exceeded.
-Call log:
-  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
-
+next post allowed in 15 min (18 clip(s) waiting)
   stock plan: $15,000 CORE GAMING Campaign: 0 ready / target 50 (10 day(s) of posting left in the plan) -> make 50
   stock plan: YourRAGE $7,500 Pool Campaign: 18 ready / target 15 (3 day(s) of posting left in the plan) -> make 0
 
@@ -45,10 +38,4 @@ Call log:
   skip (already has 8 clips): https://www.twitch.tv/videos/2951606311
   1 stream(s) listed from https://www.twitch.tv/videos/2951636176
   skip (already has 8 clips): https://www.twitch.tv/videos/2951636176
-next post allowed in 69 min (18 clip(s) waiting)
-
-ALERTS:
-  submit failed for https://www.instagram.com/reel/DhMR6nBzwQZ/: Locator.fill: Timeout 30000ms exceeded.
-Call log:
-  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
-
+next post allowed in 15 min (18 clip(s) waiting)
