@@ -1,4 +1,70 @@
-next post allowed in 16 min (17 clip(s) waiting)
 
-100 clips already stored and ready (target 100); not making more this run
-next post allowed in 16 min (17 clip(s) waiting)
+== campaign status on Content Rewards ==
+  $15,000 CORE GAMING Campaign: PAUSED - Out of budget since Dec 21
+  $15,000 Jynxzi Gaming Campaign: PAUSED - Out of budget since Dec 18
+  Arkheron - Early Access Live: unknown (treated as live) - submit button unavailable, reason not shown
+  Freecash Christmas Road Trip – Clip the Chaos: live
+  Nogla $5,000 Clipping Campaign: PAUSED - Out of budget since Dec 20
+  $2,500 SkiiMaskTimmy Streamer Campaign: PAUSED - Out of budget since Dec 1
+  Star Wars: Knights of the Old Republic – Rema: live  <- changed
+  YourRAGE $7,500 Pool Campaign: live
+posting clip 590 (Star Wars: Knights of the Old Republic – Remake)
+  [ig] access token renewed for another 60 days
+  posted https://www.instagram.com/reel/DhOC6V_iS6G/
+  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1797875208.png
+  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/DhOC6V_iS6G/
+    reason: Locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
+
+  stock plan: Star Wars: Knights of the Old Republic –: 26 ready / target 50 (10 day(s) of posting left in the plan) -> make 24
+  stock plan: YourRAGE $7,500 Pool Campaign: 17 ready / target 15 (3 day(s) of posting left in the plan) -> make 0
+
+== $15,000 CORE GAMING Campaign ==
+  skipped: paused on Content Rewards (Out of budget since Dec 21)
+
+== $15,000 Jynxzi Gaming Campaign ==
+  skipped: paused on Content Rewards (Out of budget since Dec 18)
+
+== Arkheron - Early Access Live ==
+  skipped: campaign ended 2026-12-02
+
+== Freecash Christmas Road Trip – Clip the Chaos 🎅🚐 ==
+  skipped: YouTube-only sources and YouTube blocks the cloud without a YT_COOKIES secret
+
+== Nogla $5,000 Clipping Campaign ==
+  skipped: paused on Content Rewards (Out of budget since Dec 20)
+
+== $2,500 SkiiMaskTimmy Streamer Campaign ==
+  skipped: paused on Content Rewards (Out of budget since Dec 1)
+
+== YourRAGE $7,500 Pool Campaign ==
+  enough clips stored for its remaining slots
+
+== Star Wars: Knights of the Old Republic – Remake ==
+  1 stream(s) listed from https://www.twitch.tv/videos/2954680916
+  skip (already has 8 clips): https://www.twitch.tv/videos/2954680916
+  1 stream(s) listed from https://www.twitch.tv/videos/2954765651
+  skip (already has 8 clips): https://www.twitch.tv/videos/2954765651
+  1 stream(s) listed from https://www.twitch.tv/videos/2954869497
+  skip (already has 8 clips): https://www.twitch.tv/videos/2954869497
+  1 stream(s) listed from https://www.twitch.tv/videos/2954906711
+  skip (already has 8 clips): https://www.twitch.tv/videos/2954906711
+  1 stream(s) listed from https://www.twitch.tv/videos/2954973995
+  'Mike & Greg Explore Minecraft Now With NVIDIA RTX ': 8 moment(s) used before, 3 more wanted
+  [highlights] picked 3 loudest moment(s)
+  clip 'Mike & Greg Explore Minecraft Now With NVIDIA RTX Remix - !G' 10330-10361s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.04 < 0.06)
+  clip 'Mike & Greg Explore Minecraft Now With NVIDIA RTX Remix - !G' 10482-10513s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+    style: layout cam (facecam on top), cold open no, captions yes
+    -> ready
+
+made 1 new clip(s) this run (limit reached); the rest continue next run
+next post allowed in 67 min (44 clip(s) waiting)
+
+ALERTS:
+  submit failed for https://www.instagram.com/reel/DhOC6V_iS6G/: Locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
+
