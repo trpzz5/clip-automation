@@ -1,6 +1,13 @@
-next post allowed in 15 min (18 clip(s) waiting)
+posting clip 481 (YourRAGE $7,500 Pool Campaign)
+  posted https://www.instagram.com/reel/DhMepIFNDf_/
+  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1797822629.png
+  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/DhMepIFNDf_/
+    reason: Locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
+
   stock plan: $15,000 CORE GAMING Campaign: 0 ready / target 50 (10 day(s) of posting left in the plan) -> make 50
-  stock plan: YourRAGE $7,500 Pool Campaign: 18 ready / target 15 (3 day(s) of posting left in the plan) -> make 0
+  stock plan: YourRAGE $7,500 Pool Campaign: 17 ready / target 15 (3 day(s) of posting left in the plan) -> make 0
 
 == $15,000 CORE GAMING Campaign ==
   1 stream(s) listed from https://www.twitch.tv/videos/2951558522
@@ -38,4 +45,31 @@ next post allowed in 15 min (18 clip(s) waiting)
   skip (already has 8 clips): https://www.twitch.tv/videos/2951606311
   1 stream(s) listed from https://www.twitch.tv/videos/2951636176
   skip (already has 8 clips): https://www.twitch.tv/videos/2951636176
-next post allowed in 15 min (18 clip(s) waiting)
+next post allowed in 69 min (17 clip(s) waiting)
+
+== daily campaign finder ==
+[finder] 95 campaigns listed, 13 new to check
+  skip Vans Warped Tour '27 - Presale Live (All 4 Cities) | Music | ❌ category 'Music' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
+  skip Aladins Kliping | Entertainment | ❌ category 'Entertainment' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
+  skip AI Language Learn Clipping [Viral Slideshows] | Apps | ❌ category 'Apps' is not gaming/streamer; ❌ needs non-clip content (slideshow); ⚠️ source links not visible before joini
+  FIT  Call of Duty - MW4 DMZ Action Extraction Clipping | Gaming | ⚠️ source links not visible before joining (often in a rules doc)
+    -> notified: https://github.com/trpzz5/clip-automation/issues/125
+  skip [VIRAL] XSHOT V3 Clipping | Consumer Brand | ❌ category 'Consumer Brand' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
+  FIT  Tubi: Silent Fright Event Clipping | Movies & TV | ⚠️ source links not visible before joining (often in a rules doc)
+    -> notified: https://github.com/trpzz5/clip-automation/issues/126
+  skip J2 Hundred Clipping 2 | Personal Brand | ❌ does not pay for Instagram; ⚠️ source links not visible before joining (often in a rules doc)
+  skip Alvaro Gellings | Business | ❌ category 'Business' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
+  skip Clip and Post Business & Money Content | Finance | ❌ category 'Finance' is not gaming/streamer; ❌ needs non-clip content (original content); ⚠️ source links not visible be
+  FIT  GÖNRGY XMAS EVENT × mopla codriver · Stream-Clips | Test Prep | ⚠️ source links not visible before joining (often in a rules doc)
+    -> notified: https://github.com/trpzz5/clip-automation/issues/127
+  skip Sonic 4 Trailer Clipping | Movies & TV | ❌ category 'Movies & TV' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
+  FIT  Brenduh Kick Stream Clipping | Entertainment | ⚠️ source links not visible before joining (often in a rules doc)
+    -> notified: https://github.com/trpzz5/clip-automation/issues/128
+  skip DiMaggioVoss Clipping | Personal Brand | ❌ category 'Personal Brand' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
+daily report posted
+
+ALERTS:
+  submit failed for https://www.instagram.com/reel/DhMepIFNDf_/: Locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
+
