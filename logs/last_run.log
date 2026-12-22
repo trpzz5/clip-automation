@@ -1,4 +1,62 @@
-next post allowed in 20 min (44 clip(s) waiting)
+posting clip 561 (YourRAGE $7,500 Pool Campaign)
+  posted https://www.instagram.com/reel/DhQoqgqBPIA/
+  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1797962106.png
+  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/DhQoqgqBPIA/
+    reason: Locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
 
-100 clips already stored and ready (target 100); not making more this run
-next post allowed in 20 min (44 clip(s) waiting)
+  stock plan: Star Wars: Knights of the Old Republic –: 30 ready / target 50 (10 day(s) of posting left in the plan) -> make 20
+  stock plan: YourRAGE $7,500 Pool Campaign: 13 ready / target 10 (2 day(s) of posting left in the plan) -> make 0
+
+== $15,000 CORE GAMING Campaign ==
+  skipped: paused on Content Rewards (Paused)
+
+== $15,000 Jynxzi Gaming Campaign ==
+  skipped: paused on Content Rewards (Out of budget since Dec 18)
+
+== Arkheron - Early Access Live ==
+  skipped: campaign ended 2026-12-02
+
+== Freecash Christmas Road Trip – Clip the Chaos 🎅🚐 ==
+  skipped: YouTube-only sources and YouTube blocks the cloud without a YT_COOKIES secret
+
+== Nogla $5,000 Clipping Campaign ==
+  skipped: paused on Content Rewards (Out of budget since Dec 20)
+
+== $2,500 SkiiMaskTimmy Streamer Campaign ==
+  skipped: paused on Content Rewards (Out of budget since Dec 1)
+
+== YourRAGE $7,500 Pool Campaign ==
+  enough clips stored for its remaining slots
+
+== Star Wars: Knights of the Old Republic – Remake ==
+  1 stream(s) listed from https://www.twitch.tv/videos/2954680916
+  skip (already has 8 clips): https://www.twitch.tv/videos/2954680916
+  1 stream(s) listed from https://www.twitch.tv/videos/2954765651
+  skip (already has 8 clips): https://www.twitch.tv/videos/2954765651
+  1 stream(s) listed from https://www.twitch.tv/videos/2954869497
+  skip (already has 8 clips): https://www.twitch.tv/videos/2954869497
+  1 stream(s) listed from https://www.twitch.tv/videos/2954906711
+  skip (already has 8 clips): https://www.twitch.tv/videos/2954906711
+  1 stream(s) listed from https://www.twitch.tv/videos/2954973995
+  skip (already has 8 clips): https://www.twitch.tv/videos/2954973995
+  1 stream(s) listed from https://www.twitch.tv/videos/2955015596
+  'GLAM NIGHT - GAME AWARDS WEEE - !youtube !instagra': 10 moment(s) used before, 4 more wanted
+  [highlights] picked 4 loudest moment(s)
+  clip 'GLAM NIGHT - GAME AWARDS WEEE - !youtube !instagram' 12843-12874s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
+  clip 'GLAM NIGHT - GAME AWARDS WEEE - !youtube !instagram' 12290-12321s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-22 17:57:49.680698703 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+    style: layout cam (facecam on top), cold open no, captions yes
+    -> ready
+
+made 1 new clip(s) this run (limit reached); the rest continue next run
+next post allowed in 66 min (44 clip(s) waiting)
+
+ALERTS:
+  submit failed for https://www.instagram.com/reel/DhQoqgqBPIA/: Locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
+
