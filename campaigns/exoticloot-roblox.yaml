@@ -1,0 +1,67 @@
+# Added automatically after you approved it on 2026-12-22. Review anytime.
+name: ExoticLoot (Roblox)
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/927a5164-d7cd-48c9-9e0f-4c01d336877a
+active: false
+games: []
+rules_text: "\nRead the Guide.\nOnly Roblox-focused accounts.\nDedicated, positive ExoticLoot promotional videos only.\nGenerate\
+  \ your personal affiliate link at exoticloot.com/creators\nYour affiliate link MUST be a CLICKABLE link in your bio or channel\
+  \ description.\nVerbally encourage viewers to visit ExoticLoot through the link in your bio or channel description.\nContent\
+  \ requirements\nAdd link in bio\n(REQUIRED) Generate your affiliate link: https://exoticloot.com/creators\nCopy link\nFormats\
+  \ to follow\nNot sure what to post? Make one like these.\nPicked by ClipMatrix\nWatch all 4\n\uFEFF\U0001F381  CHRISTMAS\
+  \ BONUS    |    $1.50 per 1,000 eligible views    |    LIMITED TIME\r\n\t(REQUIRED) Add your personal affiliate link in\
+  \ your channel bio and ensure that it is CLICKABLE.\r\n(TUTORIAL) How to add a clickable link:     YouTube   ·   Instagram\
+  \   ·   TikTok \r\nCLIPMATRIX      \r\nExoticLoot Creator Campaign\r\nWHAT MAKES A STRONG EXOTICLOOT PROMO\r\n* Make a positive,\
+  \ dedicated ExoticLoot promo. Try a skit, a budget challenge or your own format.\r\n* Show ExoticLoot.com for at least 50%\
+  \ of the video. Use your own screen recording or clips from asset folder.\r\n* Give a reason to buy. Show the item’s appeal\
+  \ and any savings in the cart.\r\n\tExoticLoot is an independent marketplace for in-game items.\r\nStart here\r\n\tJoin\
+  \ ExoticLoot on Content Rewards    ExoticLoot.com\r\n\tGame pages\r\n\tAdopt Me! · Blox Fruits · Murder Mystery 2\r\n\t\
+  Total budget\r\n\t$1,000 USD across all three platforms\r\n\tBase rate\r\n\t$1.50 per 1,000 eligible views on TikTok, Reels\
+  \ and Shorts\r\n\tBefore you film\r\nAim for 20–45 seconds in 9:16. Make creative content in your own style. Use an English\
+  \ voiceover, quick cuts and synced captions. Enable the paid promotion label.\r\nLink, call to action and submission\r\n\
+  * Create your link. At exoticloot.com/creators, enter your details and channel username, pick a code and select Create my\
+  \ link and coupon.\r\n* Test your bio link. Use your personal affiliate link as the only clickable link in your channel\
+  \ bio/description. A code alone won’t qualify.\r\n* Say where to shop. Try your own version. “Want this pet? Get it from\
+  \ ExoticLoot.com from the link in my bio!”\r\n* For Blox Fruits, skip mentioning the 10% discount.\r\n* Post publicly. Open\
+  \ the campaign, select Submit clip and paste your post URL. Keep your video and link live during review and while earning.\r\
+  \nHow discounts and tracking work\r\n* 10% off, up to $25. Your link applies the coupon when a buyer opens the cart with\
+  \ eligible items. Blox Fruits is excluded.\r\n* Orders still track. Your link saves the referral to the buyer’s account,\
+  \ even without a coupon or on Blox Fruits. Orders using just your code also count.\r\nVideo ideas & examples\r\nMM2 filming\
+  \ tip: Record an unlocked skin in MMV, then show the matching listing. See the style\r\n01   MM2 · Find a knife fast\r\n\
+  “Get your dream MM2 weapon from exoticloot.com! \U0001F60E  Walkthrough ↗\r\n\t02   MM2 · Two-player skit\r\n“HOW DID HE\
+  \ GET THAT GODLY? \U0001F631(secret)” Let a friend ask, then show the listing and what the discount takes off in the cart.\
+  \  Skit ↗\r\n\t03   MM2 · The $5 challenge\r\n“How to get the cheapest godlies in MM2?! \U0001F911”  Budget search ↗\r\n\
+  \t04   Adopt Me! · Find a dream pet\r\n“Here’s how i get adopt me pets super fast \U0001F60F”  Pet showcase ↗\r\n\t05  \
+  \ Blox Fruits · Find your next fruit\r\n“Here’s the secret on how i get fruits effortlessly \U0001F60C” Show it in action,\
+  \ then open its listing and tell viewers where to check the current price. Fruit showcase ↗\r\n\tWhat gets rejected\r\n\
+  * Weak promos. Unrelated gameplay, a quick plug, under 50% site footage or no reason to buy.\r\n* Missing link or CTA. Plain\
+  \ text, broken, or no spoken invitation to shop through your bio.\r\n* Copied or misleading clips. No reposts, near-duplicates,\
+  \ competitor footage, staged orders, fake discounts, free-item bait, pressure to buy or claims of instant delivery, safety\
+  \ or Roblox endorsement.\r\n* Ineligible traffic. Under 30% Tier 1 viewers, under 1% engagement, bots, bought views or engagement\
+  \ exchanges.\r\nFor help or analytics checks, open a support ticket in our Discord."
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 45
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags: []
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 ExoticLoot (Roblox) on stream: {title}'
+added_by: finder
