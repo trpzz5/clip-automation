@@ -1,0 +1,39 @@
+# Added automatically after you approved it on 2026-12-22. Review anytime.
+name: builblox clipping
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/9fe04686-f4b9-4725-bbc3-5fab7e70d1ec
+active: false
+games: []
+rules_text: '
+
+  Toute les règles présentes sur le brief. Nécessite d''être dans le whop associé à la campagne.
+
+  0
+
+  views'
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags: []
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 builblox clipping on stream: {title}'
+added_by: finder
