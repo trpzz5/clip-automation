@@ -1,0 +1,67 @@
+# Added automatically after you approved it on 2026-12-22. Review anytime.
+name: GÖNRGY XMAS EVENT × mopla codriver · Stream-Clips
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/b6c4058b-112d-428f-8db2-fe74999902e7
+active: false
+games: []
+rules_text: '
+
+  mopla codriver ist im Clip zu sehen oder zu hören. Clips ohne mopla codriver geben wir nicht frei.
+
+  Nur Material aus unserem Ordner. Keine anderen Streams, keine fremden Clips.
+
+  Hochformat 9:16, 15 bis 90 Sekunden, deutsche Untertitel.
+
+  Die Caption nennt „mopla codriver“ und enthält #moplacodriver #führerschein #führerscheintheorie.
+
+  „Werbung“ am Anfang der Caption. Dazu die Werbe-Einstellung der Plattform: TikTok „Inhalte offenlegen“, Instagram „Bezahlte
+  Partnerschaft“, YouTube „Enthält bezahlte Werbung“.
+
+  Musik nur als Originalton aus dem Stream oder aus der kommerziellen Musikbibliothek der Plattform.
+
+  Euer Account erreicht vor allem Deutschland, Österreich und die Schweiz.
+
+  Keine Aussagen über Prüfungserfolg, Preise, die Führerscheinreform oder Fahrschulen.
+
+  Nie „codriver“ allein, nie „Fahrschule“ oder „Online-Fahrschule“ als Name für die App.
+
+  Keine Beleidigungen, keine bloßgestellten Gäste, keine sexualisierten Ausschnitte.
+
+  Keine Clips, die mopla codriver oder die App schlecht darstellen.
+
+  Keine gekauften Views, Bots oder Engagement-Gruppen.
+
+  English: German-speaking audience only. mopla codriver must be visible or audible. Label every clip as an ad.
+
+  Creator requirements
+
+  Deutschsprachige Clipper mit Publikum in Deutschland, Österreich und der Schweiz. Erfahrung mit Stream-Clips, starke Hooks
+  und saubere deutsche Untertitel.'
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags:
+  - '#f'
+  - '#moplacodriver'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 GÖNRGY XMAS EVENT × mopla codriver · Str on stream: {title}'
+added_by: finder
