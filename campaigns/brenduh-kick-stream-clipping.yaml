@@ -1,0 +1,70 @@
+# Added automatically after you approved it on 2026-12-22. Review anytime.
+name: Brenduh Kick Stream Clipping
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/58c0235c-b238-4117-9ead-6b1a7b6bb6d8
+active: false
+games: []
+rules_text: "\nDedicated fan page Required.\nNon-dedicated Pages allowed- stream clipping theme page only.\nMention her @\
+  \ in every post's caption.\nCheck Full guideline Doc link Below.\n\uFEFF\U0001F3AC Brenduh Stream Clipping Campaign — Guidelines-\
+  \  By Clipping Nest  \r\n1. PAGE REQUIREMENTS \r\n✅ Allowed Pages(Dedicated + Non Dedicated) \r\n* Platforms: Instagram\
+  \ Reels, TikTok, YouTube Shorts and X. \r\n* Dedicated pages: Create a Brenduh fan page (e.g., brenduh.clips, brenduh.extra).\r\
+  \n* Non-dedicated pages: Only stream-clipping theme pages are allowed.\r\n❌ Not Allowed\r\n* Non-dedicated pages unrelated\
+  \ to stream clipping.\r\n* Pages that haven't been properly warmed up.\r\n2. PAGE SETUP( for dedicated fan page) \r\n* Profile\
+  \ picture: Use an image from Brenduh's posts.\r\n* Bio must include: “Fan page,” “Not Impersonating,” and “more content\
+  \ below.”\r\n* Bio link: https://link.me/ily.brenduh (must be clickable).\r\n* Tag Brenduh's main account in your page bio/description.\
+  \ \r\n* Warm up new pages for 1–2 days before posting. Check the community page for warmup tips.\r\n3. APPROVED SOURCES\r\
+  \nOnly clip from Brenduh's official Kick. ( max 2 week old stream) \r\nKick: https://kick.com/ily_bre \r\nWhat to Look For\r\
+  \n* Focus on viral, funny, entertaining, and memorable moments.\r\n* Watch the full streams to find the best moments.\r\n\
+  * Create clips that make viewers curious to discover more about Brenduh.\r\nDo not take clips from other fan pages.\r\n\
+  4. CLIPPING & EDITING RULES\r\n* Minimum length: 10 seconds; 15–25 seconds recommended.\r\n* Brenduh must be clearly visible\
+  \ in every clip.\r\n* Keep the pacing tight and make clips understandable without the full stream.\r\n* Use clean, engaging,\
+  \ scroll-stopping on-screen text that includes “Brenduh.”\r\n* Low-effort edits and basic, unengaging text will be rejected.\r\
+  \n* Use relevant viral stream music and sound effects where appropriate: https://www.myinstants.com/ \r\n* Kick overlay:\
+  \ Must be included in every clip. Download overlays\r\n❌ Never Do These\r\n* No AI voiceovers or inaccurate AI-generated\
+  \ subtitles.\r\n* No lazy, repetitive, or unoriginal edits.\r\n* No stolen clips or clips containing another page's watermark.\r\
+  \n* No misleading edits or clips taken out of context.\r\n* No negative edits designed to make Brenduh look bad.\r\n* No\
+  \ NSFW, hate, harassment, doxxing, or offensive content.\r\n* No view bots, fake engagement, paid promotion, or engagement-boosting\
+  \ collaborations.\r\nKeep all content positive, funny, and curiosity-driven.\r\n5. POSTING REQUIREMENTS\r\n* Tag Brenduh's\
+  \ main account in every post caption.\r\n* Every caption must include #brenduh #streamer and other relevant hashtags.\r\n\
+  * Write a relevant caption according to the clip. \r\n* Keep comments and likes ON.\r\n* Maintain a minimum 1% engagement\
+  \ rate relative to views.\r\n* Tier-1 majority audience required (US, UK, CA, AU); Tier 2 accepted\r\n6. BRENDUH'S OFFICIAL\
+  \ SOCIALS (TAG THIS)\r\n* Instagram:https://www.instagram.com/ily.brenduh/  \r\n* TikTok: https://tiktok.com/@ily.bre \r\
+  \n* YouTube: https://www.youtube.com/@Brenkev/shorts \r\n* Kick: https://kick.com/ily_bre\r\n7. PAY RATE & CAMPAIGN BUDGET\r\
+  \n* CPM: $0.40 - $0.50  per 1,000 qualified views.\r\n* Minimum payout: $1\r\n* Maximum payout: $120 per clip.\r\n* Total\
+  \ campaign budget: $1,500. \r\n8. SUBMISSIONS & PAYOUTS\r\n* Submit all clips through Content Rewards only.\r\n* Payouts\
+  \ are processed automatically through Content Rewards.\r\n* Submitted clips may be reviewed within 1–2 days.\r\n9. NEED\
+  \ HELP?\r\n* Ask questions in the campaign chat, where other clippers and the campaign manager are active.\r\n* Open a support\
+  \ ticket anytime for assistance. Support is available 24/7.\r\n⚠️ Important: Follow all campaign guidelines. Clips that\
+  \ violate the rules or fail to meet quality requirements may be rejected for payout."
+sources:
+- https://www.youtube.com/@Brenkev/shorts
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 35
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  - x
+  required_hashtags:
+  - '#brenduh'
+  - '#streamer'
+  required_mentions:
+  - '@Brenkev'
+  - '@ily.bre'
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 Brenduh Kick Stream Clipping on stream: {title}'
+added_by: finder
