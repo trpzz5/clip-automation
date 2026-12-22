@@ -1,0 +1,61 @@
+# Added automatically after you approved it on 2026-12-22. Review anytime.
+name: Terror on Tubi Clipping
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/8b5b59b6-2171-4353-a148-f8b52c4b0dba
+active: false
+games: []
+rules_text: '
+
+  Caption must include #tubi, #terrorontubi, #ad
+
+  Caption must mention @tubi
+
+  Creator requirements
+
+  Core theme page fit (highest priority)
+
+  Horror: horror movie fans, scary clips, creepy content
+
+  Movies & film: movie recommendations, film clips, what-to-watch pages
+
+  Streaming & TV: streaming picks, "what''s new to watch," free streaming tips
+
+  Entertainment: general entertainment news and viral clips
+
+  Holiday & Christmas: festive content, Christmas vibes, holiday movies
+
+  Notion
+
+  JavaScript must be enabled in order to use Notion.
+
+  Please enable JavaScript to continue.'
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags:
+  - '#ad'
+  - '#terrorontubi'
+  - '#tubi'
+  required_mentions:
+  - '@tubi'
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 Terror on Tubi Clipping on stream: {title}'
+added_by: finder
