@@ -2418,5 +2418,57 @@
   "title": "DiMaggioVoss Clipping",
   "fits": false,
   "checked": "2026-12-21"
+ },
+ "3e947a48-1ff4-42b3-a7e6-33539fa36c9b": {
+  "title": "Coach RAC",
+  "fits": false,
+  "checked": "2026-12-22"
+ },
+ "cf35a4d1-bc1b-4806-9ea3-4562328254a4": {
+  "title": "$20,000 TFUE Tournament Campaign",
+  "fits": true,
+  "checked": "2026-12-22",
+  "issue": "https://github.com/trpzz5/clip-automation/issues/136"
+ },
+ "067e5679-a21d-401a-92ea-96a587fcd4b0": {
+  "title": "FACE TO FACE \u2013 KHAMZAT CHIMAEV x JOSH HOKIT",
+  "fits": false,
+  "checked": "2026-12-22"
+ },
+ "f8a2c413-1420-4504-a398-95c651ba10be": {
+  "title": "TwinClips AI: Clone Yourself With AI",
+  "fits": false,
+  "checked": "2026-12-22"
+ },
+ "5866c50e-cccc-493c-ab08-159b138dac1a": {
+  "title": "Vale La Pena (Afro Mix) - Sonido en TikTok",
+  "fits": false,
+  "checked": "2026-12-22"
+ },
+ "5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe": {
+  "title": "Sydeon, QuarterJade & Masayoshi Gaming Campaign",
+  "fits": true,
+  "checked": "2026-12-22",
+  "issue": "https://github.com/trpzz5/clip-automation/issues/137"
+ },
+ "382a827c-4bcf-4f1c-bc79-66c88a3d5021": {
+  "title": "Afterlight",
+  "fits": false,
+  "checked": "2026-12-22"
+ },
+ "d286059b-767b-4b53-a807-8a965c3b6fca": {
+  "title": "POLITICIAN PODCAST CAMPAIGN",
+  "fits": false,
+  "checked": "2026-12-22"
+ },
+ "0920f245-8601-407a-8531-c1ecd26233de": {
+  "title": "Howard Lutnick Clipping",
+  "fits": false,
+  "checked": "2026-12-22"
+ },
+ "1845ff40-a3ea-4e43-b8be-bc97e648723f": {
+  "title": "Winning Friends Podcast Clipping",
+  "fits": false,
+  "checked": "2026-12-22"
  }
 }
