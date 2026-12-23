@@ -1,117 +1,21 @@
+next post allowed in 17 min (44 clip(s) waiting)
 
-== campaign status on Content Rewards ==
-  $15,000 CORE GAMING Campaign: PAUSED - Paused
-  $15,000 Jynxzi Gaming Campaign: PAUSED - Out of budget since Dec 18
-  Arkheron - Early Access Live: unknown (treated as live) - submit button unavailable, reason not shown
-  Freecash Christmas Road Trip – Clip the Chaos: live
-  Nogla $5,000 Clipping Campaign: PAUSED - Out of budget since Dec 20
-  $2,500 SkiiMaskTimmy Streamer Campaign: PAUSED - Out of budget since Dec 1
-  Star Wars: Knights of the Old Republic – Rema: unknown (treated as live) - submit button unavailable, reason not shown
-  YourRAGE $7,500 Pool Campaign: live
-posting clip 598 (Star Wars: Knights of the Old Republic – Remake)
-  posted https://www.instagram.com/reel/DhRiQaUhuuX/
-  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1797992300.png
-  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/DhRiQaUhuuX/
-    reason: Locator.click: Timeout 30000ms exceeded.
-Call log:
-  - waiting for get_by_role("button", name="Submit clip", exact=True).first
-    - locator resolved to <button disabled type="button" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium tracking-display outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none text-white h-[var(--cr-height-control-lg)] flex-none px-[var(--cr-space-14)] text-[14px] leading-none tracking-display transition-transform duration-150 hover:scale-[1.02] hover:opacity-100 active:scale-[0.98] active:opacity-100">Submit clip</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not enabled
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not enabled
-    - retrying click action
-      - waiting 100ms
-    56 × waiting for element to be visible, enabled and stable
-       - element is not enabled
-     - retrying click action
-       - waiting 500ms
+100 clips already stored and ready (target 100); not making more this run
+next post allowed in 17 min (44 clip(s) waiting)
 
-  stock plan: Star Wars: Knights of the Old Republic –: 32 ready / target 50 (10 day(s) of posting left in the plan) -> make 18
-  stock plan: YourRAGE $7,500 Pool Campaign: 11 ready / target 5 (1 day(s) of posting left in the plan) -> make 0
-
-== $15,000 CORE GAMING Campaign ==
-  skipped: paused on Content Rewards (Paused)
-
-== $15,000 Jynxzi Gaming Campaign ==
-  skipped: paused on Content Rewards (Out of budget since Dec 18)
-
-== Arkheron - Early Access Live ==
-  skipped: campaign ended 2026-12-02
-
-== Freecash Christmas Road Trip – Clip the Chaos 🎅🚐 ==
-  skipped: YouTube-only sources and YouTube blocks the cloud without a YT_COOKIES secret
-
-== Nogla $5,000 Clipping Campaign ==
-  skipped: paused on Content Rewards (Out of budget since Dec 20)
-
-== $2,500 SkiiMaskTimmy Streamer Campaign ==
-  skipped: paused on Content Rewards (Out of budget since Dec 1)
-
-== YourRAGE $7,500 Pool Campaign ==
-  enough clips stored for its remaining slots
-
-== Star Wars: Knights of the Old Republic – Remake ==
-  1 stream(s) listed from https://www.twitch.tv/videos/2954680916
-  skip (already has 8 clips): https://www.twitch.tv/videos/2954680916
-  1 stream(s) listed from https://www.twitch.tv/videos/2954765651
-  skip (already has 8 clips): https://www.twitch.tv/videos/2954765651
-  1 stream(s) listed from https://www.twitch.tv/videos/2954869497
-  skip (already has 8 clips): https://www.twitch.tv/videos/2954869497
-  1 stream(s) listed from https://www.twitch.tv/videos/2954906711
-  skip (already has 8 clips): https://www.twitch.tv/videos/2954906711
-  1 stream(s) listed from https://www.twitch.tv/videos/2954973995
-  skip (already has 8 clips): https://www.twitch.tv/videos/2954973995
-  1 stream(s) listed from https://www.twitch.tv/videos/2955015596
-  skip (already has 8 clips): https://www.twitch.tv/videos/2955015596
-  1 stream(s) listed from https://www.twitch.tv/videos/2955020382
-  '🔴GOD GAMER GAUNTLET IRL 🔴THE GAME AWARDS WATCH PAR': 3 moment(s) used before, 7 more wanted
-  [highlights] picked 7 loudest moment(s)
-  clip '🔴GOD GAMER GAUNTLET IRL 🔴THE GAME AWARDS WATCH PARTY AT 4 PT' 8385-8416s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.01 < 0.06)
-  clip '🔴GOD GAMER GAUNTLET IRL 🔴THE GAME AWARDS WATCH PARTY AT 4 PT' 8295-8326s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.01 < 0.06)
-  clip '🔴GOD GAMER GAUNTLET IRL 🔴THE GAME AWARDS WATCH PARTY AT 4 PT' 8487-8518s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.01 < 0.06)
-  clip '🔴GOD GAMER GAUNTLET IRL 🔴THE GAME AWARDS WATCH PARTY AT 4 PT' 8434-8465s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.01 < 0.06)
-  clip '🔴GOD GAMER GAUNTLET IRL 🔴THE GAME AWARDS WATCH PARTY AT 4 PT' 8537-8568s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.01 < 0.06)
-  clip '🔴GOD GAMER GAUNTLET IRL 🔴THE GAME AWARDS WATCH PARTY AT 4 PT' 8620-8651s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.01 < 0.06)
-  clip '🔴GOD GAMER GAUNTLET IRL 🔴THE GAME AWARDS WATCH PARTY AT 4 PT' 11762-11793s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.00 < 0.06)
-  1 stream(s) listed from https://www.twitch.tv/videos/2955067798
-  "THE GAME AWARDS 2026 w/ @PeachSaliva ! Let's See S": 0 moment(s) used before, 8 more wanted
-  [highlights] scanning audio 0-33528s of v2955067798…
-  [highlights] picked 8 loudest moment(s)
-  clip "THE GAME AWARDS 2026 w/ @PeachSaliva ! Let's See Some Cool S" 11883-11914s
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-    style: layout cam (facecam on top), cold open no, captions yes
-    -> ready
-
-made 1 new clip(s) this run (limit reached); the rest continue next run
-next post allowed in 59 min (44 clip(s) waiting)
-
-ALERTS:
-  submit failed for https://www.instagram.com/reel/DhRiQaUhuuX/: Locator.click: Timeout 30000ms exceeded.
-Call log:
-  - waiting for get_by_role("button", name="Submit clip", exact=True).first
-    - locator resolved to <button disabled type="button" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium tracking-display outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none text-white h-[var(--cr-height-control-lg)] flex-none px-[var(--cr-space-14)] text-[14px] leading-none tracking-display transition-transform duration-150 hover:scale-[1.02] hover:opacity-100 active:scale-[0.98] active:opacity-100">Submit clip</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not enabled
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not enabled
-    - retrying click action
-      - waiting 100ms
-    56 × waiting for element to be visible, enabled and stable
-       - element is not enabled
-     - retrying click action
-       - waiting 500ms
-
+== daily campaign finder ==
+[finder] 94 campaigns listed, 12 new to check
+  skip Clip for Sharp AI [Looksmaxxing Slideshows] | Mobile App | ❌ does not pay for Instagram; ❌ category 'Mobile App' is not gaming/streamer; ❌ needs non-clip content (slideshow); ⚠️ s
+  FIT  CAYLUS GTA 6 | Gaming | ⚠️ source links not visible before joining (often in a rules doc)
+    -> notified: https://github.com/trpzz5/clip-automation/issues/146
+  skip Film your food with Solin for $3 per 1K views | Health & Wellness | ❌ category 'Health & Wellness' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
+  skip Inkitt CandyJar - Get A Room Microdrama Clipping | Entertainment | ❌ category 'Entertainment' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
+  skip GTA 6 x Foltyn | Gaming | ❌ does not pay for Instagram; ⚠️ source links not visible before joining (often in a rules doc)
+  skip BABEL - AKIRA | Music | ❌ category 'Music' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
+  skip Rascals Diapers - Real Parenting Clipping | Entertainment | ❌ category 'Entertainment' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
+  skip CrownCards (Easy clipping!) | Gambling | ❌ category 'Gambling' is not gaming/streamer; ❌ needs non-clip content (create original); ⚠️ source links not visible be
+  skip Groups Watcher | Technology | ❌ category 'Technology' is not gaming/streamer; ❌ needs non-clip content (slideshow); ⚠️ source links not visible before
+  skip My Mini Christmas Clipping | Consumer Brand | ❌ category 'Consumer Brand' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
+  skip SEGA - STRANGER THAN HEAVEN Prologue Demo Clipping | Entertainment | ❌ category 'Entertainment' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
+  skip GLP-1 Animation Clipping • $3 CPM | Weight Loss | ❌ category 'Weight Loss' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
+daily report posted
