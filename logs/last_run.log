@@ -3,7 +3,7 @@ outside the posting hours (21:00-9:00 India time, US daytime); clips wait
 100 clips already stored and ready (target 100); not making more this run
 outside the posting hours (21:00-9:00 India time, US daytime); clips wait
   [views] 50 recent posts listed, views read for 0
-  [views] Instagram refused the view counts, first error: views: GET https://graph.facebook.com/v23.0/17926784160528077/insights -> 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AeySD6BMsMr2z9bzUGs
+  [views] Instagram refused the view counts, first error: views: GET https://graph.facebook.com/v23.0/17926784160528077/insights -> 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AYVhjK2ndOrqROjlbgQ
   [views] Content Rewards: view counts for 55 submitted reel(s)
 
 Posted reels vs. campaign payout thresholds:
