@@ -1,0 +1,91 @@
+# Added automatically after you approved it on 2026-12-27. Review anytime.
+name: MikeyBreathes Clippers
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/edd1667e-1c99-44c8-8fee-def048118da9
+active: false
+games: []
+rules_text: '
+
+  THE DEAL — HOW YOU GET PAID
+
+  We run our clipping campaign through Content Rewards (Whop) so all view tracking and payouts are automated and guaranteed
+  by escrow.
+
+  Per-View Payout (CPM):
+
+  $1.00 per 1,000 verified organic views (note: Content Rewards deducts a standard 10% platform fee, so you net $0.90 per
+  1,000 views)
+
+  Minimum to earn: 5,000 views per clip
+
+  Allowed platforms: TikTok, Instagram Reels, YouTube Shorts, X, Facebook Reels
+
+  Affiliate Commission (10%): For any product they sell from our store (Life Guides and Discord Memberships)
+
+  Once you have 3 approved clips, DM a mod to get your personal 10% affiliate promo code to join our Shopify Collabs program
+  and get your unique link/code. Receive 10% commission auto-paid by Shopify Collabs 7 days after each sale.
+
+  Put your code in your bio/pinned comment or caption to earn 10% on every sale your clips generate.
+
+  Mandatory Rules to Get Paid:
+
+  Connect your account on Content Rewards before posting.
+
+  ONLY Clips from Livestreams or Podcasts are accepted. NO reposting vids from Mikey''s Account or other people''s accounts.
+
+  Bio or Caption Addition: Clip from @mikeybreathes (on 𝐗 it''s @mikeybreathesX)
+
+  Compelling Hook in first 3 seconds: Use proven hooks. (i.e. 300+ DAYS NO FOOD, I''M NOT FASTING, NO GYM. NO DIET., I’M NOT
+  A BREATHARIAN)
+
+  Do NOT misrepresent the message: Do not frame Mikey as promoting fasting, water fasting, breatharianism, vegan/carnivore
+  diets, or giving medical advice. His actual message is self-awareness and actualization that results into the outcome. Frame
+  the message around consciousness, awareness, energy, knowing yourself, and the higher way.
+
+  Cut out pauses, "ums," throat clearing, and slow intros. Keep the video high pacing and high energy.
+
+  Add a Call to Action: Either in Video or in the Caption
+
+  Instagram & Facebook: You can utilize ManyChat to create a trigger word that auto DMs them a message to either visit your
+  Collabs link and to follow @mikeybreathes
+
+  YouTube: Pin a comment with their Shopify Collabs link/promo code and tag @mikeybreathes
+
+  Submit within 30 minutes of posting on a connected TikTok, IG Reels, or YouTube Shorts, or Facebook account.
+
+  Tag @mikeybreathes (on 𝐗 it''s @mikeybreathesX) in the caption of the video and keep the clip grounded in Mikey’s actual
+  message.
+
+  Clean formatting: 30-90 second, Vertical 9:16, bold readable captions, no heavy watermarks from other editing apps.
+
+  Organic views only: Zero bots, zero paid boosts/ads, and no cross-submitting the same clip to multiple campai'
+sources:
+- https://www.youtube.com/@mikeybreathes
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  - x
+  required_hashtags: []
+  required_mentions:
+  - '@mikeybreathes'
+  - '@mikeybreathesX'
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 5000
+caption_template: '🎮 MikeyBreathes Clippers on stream: {title}'
+added_by: finder
