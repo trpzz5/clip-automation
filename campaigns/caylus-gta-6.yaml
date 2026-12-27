@@ -1,0 +1,56 @@
+# Added automatically after you approved it on 2026-12-27. Review anytime.
+name: CAYLUS GTA 6
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/f7ccafae-9229-4271-a843-e1356139c066
+active: false
+games: []
+rules_text: "\nRead guidelines attached\nAny GTA 6 content from Caylus can be used\n0\nviews\n\uFEFFCaylus GTA 6 Clipping\
+  \ Brief\r\nContent: Caylus YouTube Channel (REAL GTA 6 CONTENT ONLY)\r\nPromote Good Kernel through Caylus GTA Clips. PLACE\
+  \ THE WATERMARKS ORGANICALLY SO IT LOOKS LIKE PART OF THE CLIP!\r\nCAMPAIGN SPECIFIC GUIDELINES (REQUIRED)\r\nDO\r\n* MUST\
+  \ TAG @goodkernelsnacks first line of description/caption\r\n* YouTube clippers: MUST TAG @goodkernelsnacks in the video\
+  \ TITLE, not the description\r\n* MUST add #GoodKernelPartner as first hashtag \r\n* MUST ADD AT LEAST ONE ON SCREEN WATERMARK\r\
+  \n* Watermarks: Logos\r\n* Follow Placement Guide: placement-guide.jpg\r\nDON’T\r\n* DO NOT drive negativity toward the\
+  \ brand or creator\r\n* DO NOT create clickbait captions or mislead viewers\r\n* DO NOT upload the same moment more than\
+  \ once (even if they are edited differently)\r\nACCOUNT REQUIREMENTS (REQUIRED)\r\n* Accounts you are posting on MUST be\
+  \ relevant to the content (e.g pop culture, gaming)\r\n* DO NOT COLLAB RANDOM ACCOUNTS\r\n   * You can collab post, but\
+  \ accounts MUST be relevant to the content\r\nPOST REQUIREMENTS (REQUIRED)\r\n* ALL CLIPS MUST REACH MINIMUM 0.6% Engagement\
+  \ to be Approved\r\n* DO NOT repeat post the same clips/ low effort submissions\r\n   * No stealing clips (use your own\
+  \ cuts of footage if using an identical clip to someone else)\r\n   * No stealing captions (this includes rewording) - if\
+  \ using the same clip you must edit, have a unique caption \r\n   * If you own multiple accounts on 1 platform, only post\
+  \ once, the only exception is if you post the same post across multiple platforms\r\n   * No story boosting/repost boosting\
+  \ (no view boosting of any form)\r\nGENERAL CAMPAIGN GUIDELINES (REQUIRED)\r\n✅ By entering this campaign, you agree to\
+  \ make your post FTC Compliant\r\n✅ REVIEW CONTENT PROVIDED\r\n* If you have been provided with a cut down of content, this\
+  \ does not mean it is ready to post\r\n* You must ensure content provided meets guidelines of the campaign, this could be\
+  \ cursing, hiding logos or other\r\n* ❌ No NSFW Content\r\n* ❌ Don’t Mention Other Brands\r\n   * The brand is paying to\
+  \ promote their content, not someone else's\r\n* ❌ No low quality, rushed posts \r\n   * This includes but is not limited\
+  \ to poor audio quality, poor video quality. (quality>quantity)\r\n* ❌ No 18+ inappropriate Accounts\r\n   * The accounts\
+  \ you are posting on matter, any posts made to an unacceptable account will have their submission denied\r\n* ❌ NO STEALING\
+  \ POSTS\r\n   * Posts taken from other users will be denied"
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags:
+  - '#GoodKernelPartner'
+  required_mentions:
+  - '@goodkernelsnacks'
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 CAYLUS GTA 6 on stream: {title}'
+added_by: finder
