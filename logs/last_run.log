@@ -1,16 +1,38 @@
+posting clip 787 (Sydeon, QuarterJade & Masayoshi Gaming Campaign)
+  posted https://www.instagram.com/reel/Dhd5h6QP7C_/
+  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1798407157.png
+  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/Dhd5h6QP7C_/
+    reason: Locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
 
-== campaign status on Content Rewards ==
-  $15,000 CORE GAMING Campaign: PAUSED - Paused
-  $15,000 Jynxzi Gaming Campaign: PAUSED - Out of budget since Dec 18
-  $30,000 Lacy Pool Campaign: live
-  Arkheron - Early Access Live: unknown (treated as live) - submit button unavailable, reason not shown
-  Freecash Christmas Road Trip – Clip the Chaos: PAUSED - Out of budget since Dec 25
-  Nogla $5,000 Clipping Campaign: PAUSED - Out of budget since Dec 20
-  $2,500 SkiiMaskTimmy Streamer Campaign: PAUSED - Out of budget since Dec 1
-  Star Wars: Knights of the Old Republic – Rema: unknown (treated as live) - submit button unavailable, reason not shown
-  Sydeon, QuarterJade & Masayoshi Gaming Campai: live
-  YourRAGE $7,500 Pool Campaign: unknown (treated as live) - submit button unavailable, reason not shown
-next post allowed in 14 min (44 clip(s) waiting)
+  stock plan: $30,000 Lacy Pool Campaign: 1 ready / target 34 (10 day(s) of posting left in the plan) -> make 33
+  stock plan: Star Wars: Knights of the Old Republic –: 42 ready / target 34 (10 day(s) of posting left in the plan) -> make 0
+  stock plan: Sydeon, QuarterJade & Masayoshi Gaming C: 0 ready / target 34 (10 day(s) of posting left in the plan) -> make 34
 
-100 clips already stored and ready (target 100); not making more this run
-next post allowed in 14 min (44 clip(s) waiting)
+== Sydeon, QuarterJade & Masayoshi Gaming Campaign ==
+  6 stream(s) listed from https://www.twitch.tv/masayoshi/videos?filter=archives&sort=time
+  '🎄 HAPPY HOLIDAYS 🎄': 8 moment(s) used before, 8 more wanted
+  [highlights] picked 8 loudest moment(s)
+  clip '🎄 HAPPY HOLIDAYS 🎄' 2088-2119s
+    -> skipped: lower half is a black/loading screen (70% of the clip)
+  clip '🎄 HAPPY HOLIDAYS 🎄' 908-939s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.02 < 0.06)
+  clip '🎄 HAPPY HOLIDAYS 🎄' 15647-15678s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.05 < 0.06)
+  clip '🎄 HAPPY HOLIDAYS 🎄' 15497-15528s
+    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.04 < 0.06)
+  clip '🎄 HAPPY HOLIDAYS 🎄' 4128-4159s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-27 21:36:46.746562022 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+    style: layout cam (facecam on top), cold open no, captions yes
+    -> ready
+
+made 1 new clip(s) this run (limit reached); the rest continue next run
+next post allowed in 65 min (44 clip(s) waiting)
+
+ALERTS:
+  submit failed for https://www.instagram.com/reel/Dhd5h6QP7C_/: Locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
+
