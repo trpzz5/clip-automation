@@ -1,0 +1,83 @@
+# Added automatically after you approved it on 2026-12-27. Review anytime.
+name: 16MB Games - Terra Campaign
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/16372325-26c7-4171-876b-d345899673f1
+active: false
+games: []
+rules_text: '
+
+  Start with a powerful hook within the first 2 seconds.
+
+  Show exciting, satisfying or unexpected destruction gameplay.
+
+  Clearly mention the game name Demolition Earth.
+
+  Highlight that the game is completely FREE to play.
+
+  Mention that no download, installation or account is required.
+
+  Show 16MBgames.com clearly on screen for at least 5 seconds.
+
+  Include 16MBgames.com in the caption or description.
+
+  End with a clear call to action encouraging viewers to play.
+
+  Create content in English using captions or voice-over.
+
+  Keep videos between 15 and 60 seconds long.
+
+  Use vertical 9:16 high-quality gameplay footage.
+
+  Use our provided footage or record your own gameplay.
+
+  We strongly encourage original gameplay and creative storytelling.
+
+  Experiment with upgrades, explosives, automation and destruction challenges.
+
+  Make the video feel entertaining, engaging and authentic.
+
+  Add your own creative editing, commentary or storytelling.
+
+  Do not simply repost the provided footage.
+
+  Do not promote other gaming websites or competing platforms.
+
+  Do not use misleading gameplay or fake features.
+
+  Only use music and content you have permission to use.
+
+  Clearly disclose the paid partnership using #ad and platform disclosure tools.
+
+  No purchased views, bots, paid promotion or artificial engagement.
+
+  Multiple unique video submissions are welcome.
+
+  Keep your video publicly available for at least 30 days.
+
+  The game Lava Royale is also allowed'
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 60
+  platforms:
+  - instagram
+  - youtube
+  required_hashtags:
+  - '#ad'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 16MB Games - Terra Campaign on stream: {title}'
+added_by: finder
