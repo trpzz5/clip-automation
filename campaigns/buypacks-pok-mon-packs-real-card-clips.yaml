@@ -1,0 +1,67 @@
+# Added automatically after you approved it on 2026-12-27. Review anytime.
+name: BuyPacks - Pokémon Packs & Real Card Clips
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/401d05a9-5b6a-4d21-b95e-e593cced9f31
+active: false
+games: []
+rules_text: '
+
+  Hook viewers in the first 2 seconds with real Pokémon card excitement (e.g. "Your first online Pokémon pack is FREE" or
+  "Real Near Mint Pokémon cards posted for £1").
+
+  Clipping creators: remix, react to, or add voiceover/captions over our 3 official videos in Reference Materials.
+
+  UGC creators: film face-to-camera (holding a Pokémon card, binder, or parcel works best) and optionally cut into our official
+  pack-rip footage.
+
+  Highlight key collector perks: FREE first pack (no deposit needed), real authentic NM/LP Pokémon cards shipped to your door,
+  £1 first-card shipping, and chase vintage sets like Base Set & Evolving Skies from £2.49.
+
+  Display "buypacks.co.uk" clearly on-screen AND write it in the caption or pinned comment.
+
+  DOUBLE-DIP BONUS: Grab your own instant partner code at buypacks.co.uk/partners and link it in your bio/pinned comment to
+  earn 10%–30% revenue share on top of your Whop CPM payouts.
+
+  STRICT NO-GAMBLING RULE (AUTO-REJECT): Never use words like "bet", "gamble", "slots", "free spins", "jackpot", "bonus buy",
+  "wager", or "win cash" anywhere in the video, text overlays, or captions.
+
+  Keep clips 15–35 seconds long, English-speaking (UK/US/EU audience preferred), and public for at least 7 days.
+
+  Zero botted views, fake engagement, or reused watermarked reposts—every submission is checked manually before payout.
+
+  Creator requirements
+
+  Looking for established UK, US & EU Pokémon TCG, gaming & unboxing creators (500+ real followers/subs & organic engagement
+  — no burner accounts or raw re-uploads) to promote BuyPacks.co.uk: real NM/LP Pokémon cards opened online & shipped to your
+  door (FREE first pack + £1 first shipping). Make it yours with original hooks, voiceovers, or face-cam reactions using our
+  clips or real cards. Strictly collector-focused: NO gambling terms (bet, slots, spins, jackpot, bonus buy). Double-dip at
+  buypacks.co.uk/partners for 10%–30% rev-share on top of Whop CPM!
+
+  0
+
+  views'
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 35
+  platforms:
+  - instagram
+  - youtube
+  required_hashtags: []
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 BuyPacks - Pokémon Packs & Real Card Cli on stream: {title}'
+added_by: finder
