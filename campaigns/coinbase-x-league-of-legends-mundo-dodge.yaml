@@ -1,0 +1,61 @@
+# Added automatically after you approved it on 2026-12-27. Review anytime.
+name: COINBASE x LEAGUE OF LEGENDS - Mundo Dodgeball
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/736e22e1-bc63-4ff7-b6d2-679db5414744
+active: false
+games: []
+rules_text: '
+
+  Caption must say one of “League of Legends”, “Mundo Dodgeball”, “Coinbase”, “Dr. Mundo” or “LoL”
+
+  Caption must include #ad, #coinbase
+
+  Caption must mention @coinbase
+
+  Say “Tag @coinbase”, “include #ad at the start of the caption and geotag your city or region.” out loud
+
+  Content requirements
+
+  Use caption
+
+  "League of Legends Mundo Dodgeball Coinbase Dr. Mundo LoL"
+
+  The text goes in the caption, not a comment
+
+  Put it in the caption itself. A comment does not count. It can sit anywhere in a longer caption, and the brand looks for
+  it when reviewing your post.
+
+  Notion
+
+  JavaScript must be enabled in order to use Notion.
+
+  Please enable JavaScript to continue.'
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags:
+  - '#ad'
+  - '#coinbase'
+  required_mentions:
+  - '@coinbase'
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 COINBASE x LEAGUE OF LEGENDS - Mundo Dod on stream: {title}'
+added_by: finder
