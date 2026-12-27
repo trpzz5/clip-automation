@@ -1,0 +1,45 @@
+# Added automatically after you approved it on 2026-12-27. Review anytime.
+name: Sydeon, QuarterJade & Masayoshi Gaming Campaign
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/5758a2a6-0fb5-49d4-92a3-cdbc14a3cdfe
+active: true
+games: []
+rules_text: '
+
+  Caption must include #fortnitecreative, #uefn'
+sources:
+- https://www.twitch.tv/masayoshi/videos?filter=archives&sort=time
+- https://www.twitch.tv/quarterjade/videos?filter=archives&sort=time
+- https://www.twitch.tv/sydeon/videos?filter=archives&sort=time
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  - x
+  required_hashtags:
+  - '#fortnitecreative'
+  - '#uefn'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+  caption_must_include_any:
+  - masayoshi
+  - quarterjade
+  - sydeon
+caption_template: '🎮 masayoshi on stream: {title}'
+added_by: finder
