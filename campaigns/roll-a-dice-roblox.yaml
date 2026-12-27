@@ -1,0 +1,59 @@
+# Added automatically after you approved it on 2026-12-27. Review anytime.
+name: Roll a Dice (Roblox)
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/f8ec7833-3295-42d0-98b5-0bf3e2025926
+active: false
+games: []
+rules_text: "\nRead the Guide.\nYour entire video must be dedicated to Roll a Dice on Roblox. No rants.\nAdd the clickable\
+  \ game link to your bio or channel description.\nInclude a clear CTA encouraging viewers to play.\nCreative edits, skits,\
+  \ challenges and funny moments are encouraged.\nContent requirements\nAdd link in bio\nhttps://www.roblox.com/games/105533602549092/Roll-a-Dice\n\
+  Copy link\n\uFEFFREQUIRED   Add the CLICKABLE Roll a Dice link to your channel description or bio.  \r\n(TUTORIAL) How to\
+  \ add a clickable link   YouTube   ·   Instagram   ·   TikTok\r\nCLIPMATRIX\r\nROLL A DICE\r\nCLIPPING CAMPAIGN · CREATOR\
+  \ GUIDE\r\nPAYOUT & POOL\r\n\t$1 per 1,000 eligible views · $1,500 total budget\r\n\tPER VIDEO\r\n\t$1 minimum · $150 maximum\r\
+  \n\tPLATFORMS\r\n\tTikTok, YouTube Shorts and Instagram Reels\r\n\tPUT LINK IN BIO\r\n\thttps://www.roblox.com/games/105533602549092/Roll-a-Dice\r\
+  \n\tCAMPAIGN ASSETS\r\n\tPre-Made Clips\r\n\tSUPPORT\r\n\tCreator support\r\n\t\U0001F3AE What is Roll a Dice?\r\nIn Roll\
+  \ a Dice on Roblox, you train to throw farther. Upgrade and enchant your dice, collect over 80 pets and see how many worlds\
+  \ you can unlock.\r\n\U0001F3AC What should you post?\r\nMake the whole video about Roll a Dice. Try a challenge, a skit\
+  \ with a friend or a quick walkthrough. Record your own gameplay or use clips from the asset folder.\r\n\U0001F4A1 Hook\
+  \ ideas\r\n* “How far can I throw in this roblox game? \U0001F631”\r\n* “This Roblox game is SO SATISFYING!”\r\n* “I got\
+  \ ADDICTED to this roblox game… \U0001F62D”\r\n\U0001F3AC Video examples\r\nTap a title to watch. Use the format with Roll\
+  \ a Dice footage. Don’t copy the clips.\r\nQuick walkthrough   Cut from training to an upgrade, then show the next throw.\r\
+  \nRivalry hook   \r\nReel · Play with friends   \r\nReel · Caption timing   Time the words to the throw. Keep it all about\
+  \ Roll a Dice.\r\n“In this Roblox game…”   Explain the game and showcase features.\r\n✅ Requirements\r\nKeep it about Roll\
+  \ a Dice. Show or say the game name in the video and include it in your title or caption. Use real Roll a Dice gameplay\
+  \ for at least half the video.\r\nMake the link clickable. Put the Roblox game link in your channel description/bio. URLs\
+  \ in Shorts descriptions and comments aren’t clickable. Test your link before you post.\r\nTell people where to play. Say\
+  \ it or put it on screen in the video. For example, “Play Roll a Dice on Roblox from the link in my bio!”\r\nCheck your\
+  \ audience. Post from a Roblox or gaming account.\r\nMake your own edit. Use your gameplay or the campaign assets. Add your\
+  \ own voice, captions or story.\r\n❌ Your video will be rejected if\r\n* It's a rant, the game only gets a quick mention,\
+  \ the clickable link is missing or the video never tells viewers where to play.\r\n* Fewer than 30% of viewers are from\
+  \ Tier 1 countries or engagement is below 1%.\r\n* You use someone else’s edit without permission, post raw footage or submit\
+  \ the same edit twice on one platform.\r\n* You invent codes, rewards, giveaways, features or results.\r\n* You buy views,\
+  \ use bots or fake engagement. Confirmed botting leads to a ban.\r\nNeed help or an appeal? Open a support ticket in ClipMatrix\
+  \ Discord with your post link and any requested analytics. Allow up to 24 hours for a reply."
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags: []
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 Roll a Dice (Roblox) on stream: {title}'
+added_by: finder
