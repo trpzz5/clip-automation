@@ -2,42 +2,52 @@
  "Arkheron - Early Access Live": {
   "live": null,
   "note": "submit button unavailable, reason not shown",
-  "checked": 1798351809.7001545
+  "checked": 1798365163.1548064
  },
  "Freecash Christmas Road Trip \u2013 Clip the Chaos \ud83c\udf85\ud83d\ude90": {
   "live": false,
   "note": "Out of budget since Dec 25",
-  "checked": 1798351809.7001615
+  "checked": 1798365163.1548116
  },
  "Nogla $5,000 Clipping Campaign": {
   "live": false,
   "note": "Out of budget since Dec 20",
-  "checked": 1798351809.7001736
+  "checked": 1798365163.154818
  },
  "$2,500 SkiiMaskTimmy Streamer Campaign": {
   "live": false,
   "note": "Out of budget since Dec 1",
-  "checked": 1798351809.7001784
+  "checked": 1798365163.1548223
  },
  "YourRAGE $7,500 Pool Campaign": {
   "live": null,
   "note": "submit button unavailable, reason not shown",
-  "checked": 1798351809.700196
+  "checked": 1798365163.154855
  },
- "_checked": 1798351809.7002032,
+ "_checked": 1798365163.1548598,
  "$15,000 CORE GAMING Campaign": {
   "live": false,
   "note": "Paused",
-  "checked": 1798351809.7001443
+  "checked": 1798365163.154784
  },
  "$15,000 Jynxzi Gaming Campaign": {
   "live": false,
   "note": "Out of budget since Dec 18",
-  "checked": 1798351809.7001507
+  "checked": 1798365163.1547945
  },
  "Star Wars: Knights of the Old Republic \u2013 Remake": {
   "live": null,
   "note": "submit button unavailable, reason not shown",
-  "checked": 1798351809.7001836
+  "checked": 1798365163.15483
+ },
+ "$30,000 Lacy Pool Campaign": {
+  "live": true,
+  "note": "",
+  "checked": 1798365163.1548011
+ },
+ "Sydeon, QuarterJade & Masayoshi Gaming Campaign": {
+  "live": true,
+  "note": "",
+  "checked": 1798365163.1548479
  }
 }
