@@ -1,4 +1,4 @@
-## 📊 Last 24 hours (26 Dec)
+## 📊 Last 24 hours (27 Dec)
 
 **Reels posted:** 7 (limit 10 a day)
 - Star Wars: Knights of the Old Republic – Remake: 7 posted, 0 submitted to the campaign ⚠️ 7 not submitted
@@ -9,7 +9,7 @@
 - $2,500 SkiiMaskTimmy Streamer Campaign: 282 views over 19 reels (best reel 120)
 - Arkheron - Early Access Live: 48 views over 7 reels (best reel 19)
 - Nogla $5,000 Clipping Campaign: 1,465 views over 51 reels (best reel 197)
-- Star Wars: Knights of the Old Republic – Remake: 2,132 views over 35 reels (best reel 1,436)
+- Star Wars: Knights of the Old Republic – Remake: 2,132 views over 42 reels (best reel 1,436)
 - YourRAGE $7,500 Pool Campaign: 4,567 views over 66 reels (best reel 500)
 
 **Campaigns:**
