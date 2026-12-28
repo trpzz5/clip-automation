@@ -1,33 +1,35 @@
-posting clip 792 (Sydeon, QuarterJade & Masayoshi Gaming Campaign)
-  posted https://www.instagram.com/reel/Dheb0qvRph0/
-  [submit] failure screenshot: /home/runner/work/clip-automation/clip-automation/logs/submit_fail_1798425141.png
-  SUBMIT FAILED - submit this link by hand within 30 min: https://www.instagram.com/reel/Dheb0qvRph0/
-    reason: Locator.fill: Timeout 30000ms exceeded.
-Call log:
-  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
 
-  stock plan: $30,000 Lacy Pool Campaign: 2 ready / target 34 (10 day(s) of posting left in the plan) -> make 32
-  stock plan: Star Wars: Knights of the Old Republic –: 41 ready / target 34 (10 day(s) of posting left in the plan) -> make 0
-  stock plan: Sydeon, QuarterJade & Masayoshi Gaming C: 0 ready / target 34 (10 day(s) of posting left in the plan) -> make 34
+== campaign status on Content Rewards ==
+  $15,000 CORE GAMING Campaign: PAUSED - Paused
+  $15,000 Jynxzi Gaming Campaign: PAUSED - Out of budget since Dec 18
+  $30,000 Lacy Pool Campaign: live
+  Arkheron - Early Access Live: unknown (treated as live) - submit button unavailable, reason not shown
+  Freecash Christmas Road Trip – Clip the Chaos: PAUSED - Out of budget since Dec 25
+  Nogla $5,000 Clipping Campaign: PAUSED - Out of budget since Dec 20
+  $2,500 SkiiMaskTimmy Streamer Campaign: PAUSED - Out of budget since Dec 1
+  Star Wars: Knights of the Old Republic – Rema: unknown (treated as live) - submit button unavailable, reason not shown
+  Sydeon, QuarterJade & Masayoshi Gaming Campai: live
+  YourRAGE $7,500 Pool Campaign: unknown (treated as live) - submit button unavailable, reason not shown
+next post allowed in 15 min (44 clip(s) waiting)
 
-== Sydeon, QuarterJade & Masayoshi Gaming Campaign ==
-  6 stream(s) listed from https://www.twitch.tv/masayoshi/videos?filter=archives&sort=time
-  skip (still live, clipped once the VOD is finished): DEADLOCK ERAAAAA 2026-12-28 02:32
-  '🎄 HAPPY HOLIDAYS 🎄': 13 moment(s) used before, 7 more wanted
-  [highlights] picked 7 loudest moment(s)
-  clip '🎄 HAPPY HOLIDAYS 🎄' 7924-7955s
-    -> skipped: lower half barely moves (chat/menu/static scene; motion 0.04 < 0.06)
-  clip '🎄 HAPPY HOLIDAYS 🎄' 12765-12796s
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-[0;93m2026-12-28 02:34:40.515691168 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-    style: layout cam (facecam on top), cold open no, captions yes
-    -> ready
+100 clips already stored and ready (target 100); not making more this run
+next post allowed in 15 min (44 clip(s) waiting)
 
-made 1 new clip(s) this run (limit reached); the rest continue next run
-next post allowed in 67 min (44 clip(s) waiting)
-
-ALERTS:
-  submit failed for https://www.instagram.com/reel/Dheb0qvRph0/: Locator.fill: Timeout 30000ms exceeded.
-Call log:
-  - waiting for get_by_role("dialog", name="Submit clip").get_by_role("textbox", name="Clip link")
-
+== daily campaign finder ==
+[finder] 93 campaigns listed, 12 new to check
+  FIT  Dragon Egg Escape [ROBLOX] | Roblox | ⚠️ source links not visible before joining (often in a rules doc)
+    -> notified: https://github.com/trpzz5/clip-automation/issues/191
+  skip WHALE BUSTS THROUGH BOAT DOOR | Entertainment | ❌ category 'Entertainment' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
+  skip GROWEFX Youth Clips: $1.50 per 1,000 views | Personal Development | ❌ category 'Personal Development' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules d
+  skip Bullseye Basketball [FORTNITE MAP] | Fortnite | ❌ needs non-clip content (your own gameplay); ⚠️ source links not visible before joining (often in a rules doc)
+  skip Smart Money Tracking | Finance | ❌ does not pay for Instagram; ❌ category 'Finance' is not gaming/streamer; ⚠️ source links not visible before joining (o
+  skip HybridMax: HYROX training Reels, $2 per 1K views | Fitness | ❌ category 'Fitness' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
+  skip Quilspace | Technology | ❌ category 'Technology' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
+  FIT  Tesana Gaming Clips | Gaming | ⚠️ source links not visible before joining (often in a rules doc)
+    -> notified: https://github.com/trpzz5/clip-automation/issues/192
+  skip Repost ALLIN Show Clips | Entertainment | ❌ category 'Entertainment' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules doc)
+  FIT  MoorHouse Media Network - $2.50 CPM | Entertainment | ⚠️ source links not visible before joining (often in a rules doc)
+    -> notified: https://github.com/trpzz5/clip-automation/issues/193
+  skip The Up Next Fighting Clipping Campaign | 519 | ❌ category '519' is not gaming/streamer; ❌ needs non-clip content (ugc, song); ⚠️ source links not visible before joinin
+  skip Ryan Zofay - Clipping Campaign | Coaching & Consulting | ❌ category 'Coaching & Consulting' is not gaming/streamer; ⚠️ source links not visible before joining (often in a rules 
+daily report posted
