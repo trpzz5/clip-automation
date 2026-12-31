@@ -1,6 +1,9 @@
 # Submission checks
 
-The incident pause blocks scheduled and manual publishing. The forms workflow mode checks the live submission dialog without filling, accepting or submitting anything. It does not update production state. Read the result for each campaign individually.
+The scheduler runs hourly. Setting publishing_paused to true blocks scheduled and manual publishing. Only exact owner approvals on campaign issues can join a campaign. A single specified VOD with a completely understood brief, including the submission window, can be verified automatically. The bot checks the live brief again before publishing. Other clips need evidence and remain held. No legacy clip is automatically cleared.
+
+The daily update mentions the repository owner after 09:00 India time. The digest mode can also run discovery and reporting without posting.
+ The forms workflow mode checks the live submission dialog without filling, accepting or submitting anything. It does not update production state. Read the result for each campaign individually.
 
 ## Review before release
 
@@ -15,4 +18,4 @@ With STATE_DIR pointing to a private working copy of the state branch and a down
 
 ## Verification
 
-Run `python -m unittest -v test_submission` with Chrome installed. The tests intercept browser requests. Keep publishing paused until a controlled eligible live trial is authorized. Verify the exact permalink in My submissions before enabling routine posting. If an attempt is uncertain, reconcile the Instagram publication and Content Rewards record manually. Never retry a click blindly. A confirmed submission does not imply payout approval.
+Run `python -m unittest -v test_submission` with Chrome installed. The tests intercept browser requests. Never clear a campaign until its requirements are met. For audience-gated campaigns, verified_audience needs account, expires (Unix seconds), and eligible_percent from verified country evidence. Do not infer geography from time of day. Verify the exact permalink in My submissions before enabling routine posting. If an attempt is uncertain, reconcile the Instagram publication and Content Rewards record manually. Never retry a click blindly. A confirmed submission does not imply payout approval.

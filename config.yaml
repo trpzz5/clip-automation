@@ -1,5 +1,5 @@
-# Incident pause applies to all posting paths, including post_now.
-publishing_paused: true
+# Auto scheduling is enabled. Unverified clips never enter the publishing queue.
+publishing_paused: false
 reviewed_clips: {}
 # Global settings for the clip pipeline.
 
@@ -75,7 +75,7 @@ poster: browser
 cloud:
   post_in_cloud: false          # TEMPORARY: Meta blocked the API on 2026-12-02; the PC posts (run.py pc-post) until fixed
   max_new_clips_per_run: 8      # new clips made per hourly run (each run stays well under its time limit)
-  ready_stock: 100              # overall cap on stored, ready clips (~2 GB)
+  ready_stock: 100              # target for active inventory, excluding paused campaigns
   stock_days: 10                # each campaign keeps clips for its share of posts until its deadline, max 10 days ahead
 
 # One-time: stored clips made before this moment were picked the old way and get replaced by smart picks.

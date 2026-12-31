@@ -1,6 +1,6 @@
 # ClipAutomation
 
-> **Submission repair, 31 December 2026.** Publishing is paused. The safeguards in [Submission checks](SUBMISSION.md) supersede the automatic posting instructions below. Manual posting also requires review.
+> **Publishing safeguards.** The cloud automatically handles owner-approved campaigns with fully checkable rules. Unverified clips stay held. See [Submission checks](SUBMISSION.md).
 
 Clips approved streams for paid clipping campaigns, posts them as Instagram Reels on **@noirplayxd**, and
 submits each reel to its campaign on **Content Rewards**. It runs **in the cloud (GitHub Actions)**, so your PC
@@ -14,8 +14,8 @@ can be off.
    no posts and no new clips until it is live again (posting there would earn nothing).
 2. **Submit** it to its campaign on Content Rewards straight away (some campaigns require it within 30 minutes).
 3. **Make new clips** until each campaign has enough for its remaining slots: its deadline, or 10 days ahead.
-   Moments are picked from each stream's **loudest spikes** (reactions, fights, hype), with the big moment about 12 s in.
-   **Reel style:** 2-second cold open on the peak moment; the **streamer's facecam large on top** with the game below
+   Moments are picked from each stream's **loudest spikes** (reactions, fights, hype), with the big moment about 1 s in.
+   **Reel style:** peak first, with a single portrait crop for campaigns prohibiting split-screen; the **streamer's facecam large on top** with the game below
    (or, with no facecam, the gameplay zoomed to fill the middle of the screen); big **word-by-word captions with the
    spoken word in yellow**; an on-screen hook; audio levelled to Instagram's loudness; everything kept clear of
    Instagram's buttons and caption area. The cover image is the peak moment with the hook on it.
@@ -75,6 +75,6 @@ From the review of the account's first 24 reels (`style_label: standout-v3`):
 - **post_now = SkiiMaskTimmy** (any campaign name): post that campaign's next clip right away.
 
 ## Rules this system follows
-Only campaign-approved sources; every campaign rule is checked before posting; no misleading hooks; no posting
+Only campaign-approved sources; unverified requirements block posting; no misleading hooks; no posting
 after a campaign ends; 10 posts/day max; the PC schedule is **disabled** (never turn it back on while the cloud
 runs, or posts double).

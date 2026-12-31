@@ -3,6 +3,9 @@ name: 'Star Wars: Knights of the Old Republic – Remake'
 platform: Content Rewards
 campaign_url: https://contentrewards.com/c/campaigns/3d795017-57d5-41b6-9bec-d848f38697c6
 active: true
+audience_check: true
+prefer_famous: false
+source_hold: "Submissions closed. Never clip full watch parties as campaign footage."
 games: []
 rules_text: '
 

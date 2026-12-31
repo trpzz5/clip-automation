@@ -42,6 +42,12 @@ def layout(has_facecam: bool, full_frame: bool) -> dict:
     return {"mode": "zoom", "hook_y": 290, "cap_y": 1320, "overlay_y": 1445}
 
 
+def portrait_crop(cam):
+    w = min(cam["w"], int(cam["h"] * 9 / 16)) // 2 * 2
+    x = cam["x"] + (cam["w"] - w) // 2
+    return f"crop={w}:{cam['h']}:{x}:{cam['y']}"
+
+
 def render_reel(src: str, out_path: str, *, facecam: dict | None, cold_open_at: float | None,
                 ass_name: str | None, overlay_png: str | None, lay: dict) -> None:
     """The stand-out reel format:
@@ -73,6 +79,8 @@ def render_reel(src: str, out_path: str, *, facecam: dict | None, cold_open_at: 
                   "crop=1080:700[top]",
                   "[s2]crop='min(iw,ih*1080/1220)':ih,scale=1080:1220[bot]",
                   "[top][bot]vstack=inputs=2,setsar=1[base]"]
+    elif mode == "portrait":
+        parts += [f"{vin}{portrait_crop(facecam)},scale=1080:1920,setsar=1[base]"]
     elif mode == "zoom":
         # No facecam: crop tight to the action and fill the whole reel with it (no blurred copy on top).
         parts += [f"{vin}crop='min(iw,ih*9/16)':ih,scale=1080:1920,setsar=1[base]"]

@@ -3,6 +3,12 @@ name: YourRAGE $10,000 Pool Campaign
 platform: Content Rewards
 campaign_url: https://contentrewards.com/c/campaigns/0649d617-c731-43ea-a825-5860c7e2b59f
 active: true
+audience_check: true
+prefer_famous: false
+ends: "2027-01-22"
+brief_url: https://reachclipping.whop.site/brief/He88OtOXA7F1hy5AtJTq6tB0
+single_frame: true
+pool_minimum_views: 250000
 games: []
 rules_text: "\nCaption must include #YourRAGE\n29M\nviews\n\uFEFF\U0001F4B0 How Pool Campaigns Work\r\nPool campaigns don't\
   \ use a fixed CPM. The campaign has a set budget (the pool), and every clipper gets a cut based on their share of the total\
@@ -40,7 +46,7 @@ rules:
   - nigger
   - porn
   - nsfw
-  min_views_for_payout: 1000
+  min_views_for_payout: 500
   caption_must_include_any:
   - yourragegaming
 caption_template: '🎮 yourragegaming on stream: {title}'

@@ -119,10 +119,17 @@ def process_clip(cfg, db, *, label, rules: Rules, info, cues, start, end, game=N
             # A campaign that requires the facecam on screen never gets the zoomed crop (it could cut the cam off).
             full_frame = bool(re.search(r"face ?cam", (campaign or {}).get("rules_text") or "", re.I))
             lay = render.layout(bool(cam), full_frame)
+            if (campaign or {}).get("single_frame"):
+                # Use only the creator camera. Never stack gameplay beneath it.
+                lay = render.layout(False, False)
+                if cam:
+                    lay["mode"] = "portrait"
             if cfg.get("motion_check", True):
                 # The reel's lower half must show live gameplay / IRL action - not chat, a menu, a scoreboard,
                 # a black/loading screen or a still scene (those reels got almost no views).
                 crop, mask = motion.region(lay["mode"], src_w, src_h, cam)
+                if lay["mode"] == "portrait":
+                    crop, mask = render.portrait_crop(cam), None
                 m = motion.measure(seg, crop, mask)
                 why = motion.verdict(m)
                 if why:
@@ -248,7 +255,7 @@ def clip_video(cfg, db, info, *, label, rules, game=None, campaign=None, credit=
             raise StopMaking
         if time.time() - cfg.get("_t0", time.time()) > cfg.get("max_minutes_making", 45) * 60:
             raise StopMaking  # keep each run well inside GitHub's time limit; the rest continues next run
-        if cfg.get("ready_stock") and len(db.ready()) >= cfg["ready_stock"]:
+        if cfg.get("ready_stock") and active_stock(db) >= cfg["ready_stock"]:
             raise StopMaking
         if process_clip(cfg, db, label=label, rules=rules, info=info, cues=cues, start=start, end=end,
                         game=game, campaign=campaign, credit=credit, peak_at=peak_at) == "ready":
@@ -332,8 +339,15 @@ def game_mode(cfg, db, game: str, want: int) -> None:
 
 # ---------------- campaign mode ----------------
 
+def active_stock(db):
+    if not cloud.IS_CLOUD:
+        return len(db.ready())
+    states = _status()
+    return sum(states.get(row[1], {}).get("live") is True for row in db.ready())
+
+
 def campaign_mode(cfg, db) -> None:
-    stock = len(db.ready())
+    stock = active_stock(db)
     if cfg.get("ready_stock") and stock >= cfg["ready_stock"]:
         print(f"\n{stock} clips already stored and ready (target {cfg['ready_stock']}); not making more this run")
         return
@@ -350,6 +364,8 @@ class CampaignStocked(Exception):
 def can_make_here(cfg, camp: dict) -> bool:
     """YouTube refuses GitHub's servers ("confirm you're not a bot") unless yt-dlp has a YouTube login (the
     optional YT_COOKIES secret). Campaigns marked youtube_only can only be clipped in the cloud with it."""
+    if camp.get("source_hold"):
+        return False
     if not camp.get("youtube_only") or not cloud.IS_CLOUD or cfg.get("_pc_clip"):
         return True
     return bool(os.environ.get("YT_COOKIES"))
@@ -381,7 +397,8 @@ def refresh_campaign_status(cfg, camps: list[dict]) -> None:
     if not cloud.IS_CLOUD:
         return
     st = _status()
-    if time.time() - st.get("_checked", 0) < cfg.get("status_check_hours", 3) * 3600:
+    if (all(c["name"] in st for c in camps) and not cfg.get("_force_status") and
+            time.time() - st.get("_checked", 0) < cfg.get("status_check_hours", 3) * 3600):
         return
     sf = cloud.rewards_storage_state_path()
     if not sf:
@@ -473,7 +490,7 @@ def _stock_pass(cfg, db, camps, targets, made_for, share, quiet=False) -> None:
             print(f"  skipped: paused on Content Rewards ({_status().get(camp['name'], {}).get('note', '')})")
             continue
         if not can_make_here(cfg, camp):
-            print("  skipped: YouTube-only sources and YouTube blocks the cloud without a YT_COOKIES secret")
+            print("  skipped:", camp.get("source_hold") or "Missing YouTube access")
             continue
         if cfg.get("_only_camp") and camp["name"] != cfg["_only_camp"]:
             continue
@@ -576,7 +593,9 @@ def post_ready(cfg, db: DB) -> None:
                 continue
             if campaign_paused(campaign):
                 continue  # paused on Content Rewards (e.g. out of budget): keep the clip for when it resumes
-            if str(clip_id) in reviews:
+            if all_camps[campaign].get("source_hold"):
+                continue
+            if str(clip_id) in reviews or review.automated_window(all_camps[campaign]):
                 queue.append((clip_id, campaign, path, caption))
         if not queue:
             break
@@ -619,12 +638,18 @@ def post_ready(cfg, db: DB) -> None:
         if not cfg.get("auto_submit") or cfg.get("poster") != "api" or not cloud.IS_CLOUD or cfg.get("_local_submit"):
             raise submitter.Blocked("Verified submission requires cloud mode with auto_submit")
         row = db.con.execute('SELECT video_url,start,"end",caption FROM clips WHERE id=?', (clip_id,)).fetchone()
-        window_seconds = review.validate(camp, cfg, row, path, reviews[str(clip_id)])
+        proof = reviews.get(str(clip_id))
+        automatic = proof is None
+        if automatic:
+            proof = review.auto_review(camp, cfg, row, path)
+        window_seconds = review.validate(camp, cfg, row, path, proof)
         sf = cloud.rewards_storage_state_path()
         if not sf:
             raise submitter.Blocked("Missing Content Rewards session")
         try:
             target = camp["campaign_url"]
+            if automatic:
+                finder.verify_simple(camp, sf)
             state = submitter.campaign_states([target], sf)[target]
             if state["live"] is not True:
                 raise submitter.Blocked(state["note"])
@@ -956,17 +981,32 @@ def daily_report(cfg, db: DB) -> None:
     """Once a day (first cloud run after 9 AM India time) post a plain-language report as a comment on the
     "📊 Daily clip report" GitHub issue, so the owner sees it in the GitHub app."""
     import subprocess
-    if not cloud.IS_CLOUD or time.gmtime().tm_hour < 3:
+    if not cloud.IS_CLOUD or (time.gmtime().tm_hour * 60 + time.gmtime().tm_min < 210 and not cfg.get("_digest")):
         return
     marker = os.path.join(cloud.STATE_DIR, "last_report.txt")
     today = time.strftime("%Y-%m-%d", time.gmtime())
-    if os.path.exists(marker) and open(marker).read().strip() == today:
+    if not cfg.get("_digest") and os.path.exists(marker) and open(marker).read().strip() == today:
         return
     since = time.time() - 86400
     rows = db.con.execute("SELECT campaign, post_url, views, submitted, submit_error FROM clips "
                           "WHERE status='posted' AND posted>=?", (since,)).fetchall()
     st = _status()
     lines = [f"## 📊 Last 24 hours ({time.strftime('%d %b', time.gmtime())})", ""]
+    owner = os.environ.get("GITHUB_REPOSITORY_OWNER")
+    if owner:
+        lines.append(f"@{owner} · Daily campaign update")
+    issues = subprocess.run(["gh", "issue", "list", "--state", "open", "--label", "campaign",
+                             "--limit", "100", "--json", "number,title"], capture_output=True, text=True, check=True)
+    waiting = json.loads(issues.stdout)
+    lines += ["", "### Awaiting your decision", "Reply `approve` or `skip` on the individual campaign issue."]
+    lines.extend(f"- #{i['number']} {i['title'].replace('@','')}" for i in waiting)
+    if not waiting:
+        lines.append("No open campaign invitations.")
+    lines += ["", "### Publishing"]
+    if not cfg.get("reviewed_clips") and not any(review.automated_window(c) for c in load_campaigns(cfg)):
+        lines.append("No clips cleared for publishing. Stored clips still require eligibility checks.")
+    if not cfg.get("verified_audience"):
+        lines.append("Country distribution unverified. Campaigns requiring audience evidence are blocked.")
     lines.append(f"**Reels posted:** {len(rows)} (limit {cfg['max_posts_per_day']} a day)")
     per: dict[str, list] = {}
     for r in rows:
@@ -982,7 +1022,7 @@ def daily_report(cfg, db: DB) -> None:
         lines.append("- no view counts yet (read from Content Rewards 4x a day)")
     for camp, n, total, best, known in vrows:
         if known:
-            lines.append(f"- {camp}: {total or 0:,} views over {n} reels (best reel {best or 0:,})")
+            lines.append(f"- {camp}: {total or 0:,} recorded views ({known}/{n} reels measured) (best reel {best or 0:,})")
     lines += ["", "**Campaigns:**"]
     for c in load_campaigns(cfg):
         s = st.get(c["name"], {})
@@ -992,12 +1032,15 @@ def daily_report(cfg, db: DB) -> None:
             word = "⚠️ unknown — posting blocked"
         elif s.get("live") is False:
             word = f"⏸️ paused on Content Rewards ({s.get('note', '')}) - not posting it until it's live again"
+        elif c.get("source_hold"):
+            word = "Held — " + c["source_hold"]
         elif not can_make_here(cfg, c):
             word = "⏸️ needs YouTube access (YT_COOKIES secret) to make clips"
         else:
-            word = "Form available — clip review required"
+            word = ("Form available — automatic checks" if review.automated_window(c)
+                    else "Form available — clip review required")
         ready = sum(1 for r in db.ready() if r[1] == c["name"])
-        lines.append(f"- {c['name']}: {word} · {ready} clips ready")
+        lines.append(f"- {c['name']}: {word} · {ready} stored")
     lines += ["", "_Nothing to do unless something above says ⚠️. This comment is posted automatically every "
               "morning._"]
     body = "\n".join(lines)
@@ -1017,7 +1060,7 @@ def daily_report(cfg, db: DB) -> None:
         open(marker, "w").write(today)
         print("daily report posted")
     else:
-        print(f"daily report failed: {r.stderr[:200]}")
+        raise RuntimeError("GitHub daily report failed")
 
 
 def catch_missed_replies() -> None:
@@ -1057,11 +1100,11 @@ def catch_missed_replies() -> None:
 
 def daily_find(cfg) -> None:
     """Once a day (first cloud run after 03:30 UTC / 9 AM India), check Content Rewards for new campaigns."""
-    if not cloud.IS_CLOUD or time.gmtime().tm_hour < 3:
+    if not cloud.IS_CLOUD or (time.gmtime().tm_hour * 60 + time.gmtime().tm_min < 210 and not cfg.get("_digest")):
         return
     marker = os.path.join(cloud.STATE_DIR, "last_find.txt")
     today = time.strftime("%Y-%m-%d", time.gmtime())
-    if os.path.exists(marker) and open(marker).read().strip() == today:
+    if not cfg.get("_digest") and os.path.exists(marker) and open(marker).read().strip() == today:
         return
     print("\n== daily campaign finder ==")
     try:
@@ -1072,7 +1115,7 @@ def daily_find(cfg) -> None:
             os.remove(sf)
         open(marker, "w").write(today)
     except Exception as e:
-        print(f"finder failed: {e}")
+        cfg.setdefault("_alerts", []).append(f"Campaign discovery failed: {type(e).__name__}")
 
 
 def campaign_reply(issue: int, body: str) -> None:
@@ -1080,6 +1123,8 @@ def campaign_reply(issue: int, body: str) -> None:
     import subprocess
     gh = lambda *a, **k: subprocess.run(["gh", *a], capture_output=True, text=True, **k)
     words = body.strip().lower()
+    if words not in {"approve", "skip"}:
+        return
     issue_text = gh("issue", "view", str(issue), "--json", "body", "--jq", ".body").stdout
     if "test-notification" in issue_text:
         if words.startswith("approve") or words.startswith("skip"):
@@ -1093,6 +1138,9 @@ def campaign_reply(issue: int, body: str) -> None:
         print("not a campaign issue")
         return
     cid = m.group(1)
+    if cid in finder.known_campaign_urls(ROOT):
+        print("Campaign already configured")
+        return
     if words.startswith("skip"):
         gh("issue", "close", str(issue), "--comment", "Skipped 👍 I won't join this one.")
         return
@@ -1103,7 +1151,7 @@ def campaign_reply(issue: int, body: str) -> None:
     try:
         if not sf:
             raise RuntimeError("no Content Rewards login available (CR_STATE)")
-        res = finder.approve(ROOT, cid, sf)
+        res = finder.approve(ROOT, cid, sf, issue=issue)
     except Exception as e:
         gh("issue", "comment", str(issue), "--body", f"❌ Couldn't set it up: {e}\n\nReply `approve` to try again.")
         raise
@@ -1126,7 +1174,7 @@ def campaign_reply(issue: int, body: str) -> None:
         # Start clip-making for it now instead of waiting for the next hourly run (makes clips, posts nothing).
         started = gh("workflow", "run", "clip-pipeline", "-f", "mode=dry_run").returncode == 0
     r = camp["rules"]
-    when = "clip-making started now; its first reel posts in the normal rotation" if started else \
+    when = "preparation requested; publishing requires verified campaign and clip criteria" if started else \
         "clips start in the next hourly run"
     msg = [
         f"✅ {'Already joined' if res['joined_before'] else 'Joined'} **{camp['name']}** and set it up (`{rel}`).", "",
@@ -1191,6 +1239,11 @@ def main():
         want = int(args[2]) if len(args) > 2 else (cfg.get("game_mode") or {}).get("clips_per_request", 3)
         game_mode(cfg, db, args[1], want)
         post_ready(cfg, db)
+    elif cmd == "run" and os.environ.get("CLIP_MODE") == "digest":
+        cfg.update(_digest=True, _force_status=True, mode="dry_run")
+        refresh_campaign_status(cfg, load_campaigns(cfg))
+        daily_find(cfg)
+        daily_report(cfg, db)
     elif cmd == "run" and os.environ.get("CLIP_MODE") == "find":
         sf = cloud.rewards_storage_state_path()
         finder.scan(ROOT, cloud.STATE_DIR, sf)
@@ -1231,10 +1284,14 @@ def main():
             apply_pc_clips(db, cloud.STATE_DIR)
         replace_old_stock(cfg, db)
         refresh_campaign_status(cfg, load_campaigns(cfg))   # skip campaigns that are paused / out of budget
+        daily_find(cfg)
+        try:
+            daily_report(cfg, db)
+        except Exception as e:
+            cfg.setdefault("_alerts", []).append(f"Daily report failed: {type(e).__name__}")
         post_ready(cfg, db)      # post what's already waiting first (keeps the posting rhythm)
         campaign_mode(cfg, db)   # then make new clips
         post_ready(cfg, db)
-        daily_find(cfg)
         try:
             catch_missed_replies()
         except Exception as e:
@@ -1244,10 +1301,7 @@ def main():
                 update_views(cfg, db)
             except Exception as e:
                 print(f"views update failed: {e}")
-        try:
-            daily_report(cfg, db)
-        except Exception as e:
-            print(f"daily report failed: {e}")
+
     elif cmd == "find":  # look for new campaigns and open a GitHub issue for each good one
         sf = cloud.rewards_storage_state_path() if cloud.IS_CLOUD else None
         finder.scan(ROOT, cloud.STATE_DIR or ROOT, sf)

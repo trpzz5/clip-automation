@@ -8,6 +8,7 @@ import os
 import re
 import subprocess
 import urllib.request
+from urllib.parse import urlsplit
 
 import yaml
 from playwright.sync_api import sync_playwright
@@ -50,10 +51,13 @@ def _links(page) -> list[str]:
 def list_campaign_ids(page) -> list[str]:
     page.goto(DISCOVER, wait_until="domcontentloaded")
     page.wait_for_timeout(5000)
-    for _ in range(6):
-        page.mouse.wheel(0, 4000)
-        page.wait_for_timeout(800)
-    hrefs = page.eval_on_selector_all("a[href*='/c/campaigns/']", "els => els.map(a => a.href)")
+    hrefs = []
+    for _ in range(8):
+        hrefs.extend(page.eval_on_selector_all("a[href*='/c/campaigns/']", "els => els.map(a => a.href)"))
+        page.mouse.wheel(0, 1400)
+        page.wait_for_timeout(700)
+    if not hrefs:
+        raise RuntimeError("No campaign links found. Verify Discover and login.")
     ids = []
     for h in hrefs:
         m = re.search(r"/c/campaigns/([0-9a-f-]{36})", h)
@@ -77,7 +81,8 @@ def parse_campaign(text: str, links: list[str], cid: str) -> dict:
     m = re.search(r"Launched [^\n]+\n([^\n]+)\n", body)
     if m:
         cat = m.group(1).strip()
-    accepting = "Accepting clips" in body and "Not accepting clips" not in body
+    accepting = bool(re.search(r"(?im)^(accepting clips|join campaign|submit clip)$", body)) and not re.search(
+        r"(?im)^(not accepting|submissions closed|paused|out of budget|campaign ended)", body)
     platforms = [p for p in ("TikTok", "Instagram", "YouTube", "X") if re.search(rf"\n{p}\nPer 1K views", body)]
     rates = re.findall(r"Instagram\nPer 1K views\n([^\n]+)\nMin payout\n([^\n]+)\nMax payout\n([^\n]+)", body)
     left = None
@@ -88,8 +93,10 @@ def parse_campaign(text: str, links: list[str], cid: str) -> dict:
     m = re.search(r"\$([\d.,]+)(K?) pool", body)
     if m:
         pool = float(m.group(1).replace(",", "")) * (1000 if m.group(2) else 1)
-    desc_end = body.find("Accepting clips") if "Accepting clips" in body else body.find("Not accepting")
-    desc = body[body.find(title) + len(title): desc_end].strip() if desc_end > 0 else ""
+    desc = body.partition(title)[2] or body
+    desc = re.split(r"\n(?:Accepting clips|Not accepting|Show more|Show less|Joined|Closes |Launched )", desc)[0].strip()
+    if pool and "Instagram" not in platforms and re.search(r"\bInstagram(?: Reels)?\b", desc, re.I):
+        platforms.append("Instagram")
     brief = ""
     if "Brief" in body:
         brief = body.split("Brief", 1)[1].split("Top clippers")[0].split("Views across")[0].strip()
@@ -110,10 +117,25 @@ def parse_campaign(text: str, links: list[str], cid: str) -> dict:
             ends = dt.date(dt.date.today().year, int(m.group(1)), int(m.group(2))).isoformat()
         except ValueError:
             pass
+    closes = re.search(r"Closes ([A-Za-z]{3}) (\d{1,2})\b", body)
+    if closes:
+        today = dt.date.today()
+        try:
+            end = dt.datetime.strptime(f"{closes[1]} {closes[2]} {today.year}", "%b %d %Y").date()
+            if end.month == 1 and today.month == 12:
+                end = end.replace(year=end.year + 1)
+            ends = end.isoformat()
+        except ValueError:
+            pass
     twitch = sorted({l for l in links if "twitch.tv" in l})
-    youtube = sorted({l for l in links if "youtube.com" in l or "youtu.be" in l})
-    rules_links = sorted({l for l in links if any(k in l for k in ("docs.google.com", "reachclipping.com", "notion", "drive.google.com"))})
-    return {"id": cid, "url": CAMPAIGN.format(cid), "title": title, "category": cat, "accepting": accepting,
+    youtube = sorted({l for l in links if urlsplit(l).hostname in {"www.youtube.com", "youtube.com", "youtu.be", "m.youtube.com"}})
+    rules_links = sorted({l for l in links if any(k in l for k in ("docs.google.com", "reachclipping.com", "reachclipping.whop.site/brief/", "notion", "drive.google.com"))})
+    simple = ""
+    if (not rules_links and not pool and not youtube and len(twitch) == 1 and "Instagram" in platforms
+            and title in body and "Brief" in body and len(brief) < 2000 and len(desc) < 1400
+            and not re.search(r"rules|requirements|restrictions|dedicated|only accounts", body, re.I)):
+        simple = desc + "\n" + re.sub(r"\n[\d.,KM]+\s*views\s*$", "", brief).strip()
+    return {"simple_brief": simple, "id": cid, "url": CAMPAIGN.format(cid), "title": title, "category": cat, "accepting": accepting,
             "platforms": platforms, "instagram_rate": rates[0] if rates else None, "budget_left": left,
             "pool": pool, "description": desc[:1500], "brief": brief[:2500], "ends": ends,
             "twitch": twitch, "youtube": youtube, "rules_links": rules_links}
@@ -139,7 +161,7 @@ def assess(c: dict) -> tuple[bool, list[str]]:
     if c["twitch"]:
         notes.append("✅ Twitch sources found (works in the cloud)")
     elif c["youtube"]:
-        notes.append("⚠️ only YouTube sources (YouTube blocks the cloud; clips would need your PC)")
+        notes.append("⚠️ YouTube sources require configured cloud access")
     else:
         notes.append("⚠️ source links not visible before joining (often in a rules doc)")
     if "overlay" in text:
@@ -153,6 +175,7 @@ def issue_body(c: dict, notes: list[str]) -> str:
            (f"${c['pool']:,.0f} prize pool split by views" if c["pool"] else "see page"))
     lines = [
         f"<!-- campaign-id:{c['id']} -->",
+        "@" + os.environ.get("GITHUB_REPOSITORY_OWNER", "owner"),
         f"## {c['title']}",
         f"**Link:** {c['url']}",
         "",
@@ -172,7 +195,7 @@ def issue_body(c: dict, notes: list[str]) -> str:
         lines += ["### Links", *[f"- {l}" for l in c["twitch"] + c["youtube"] + c["rules_links"]], ""]
     lines += ["---",
               "**Reply `approve`** to join this campaign: I'll join it on Content Rewards, read the full rules, "
-              "set it up and start clip → post → submit automatically.",
+              "prepare eligible clips and hold publication whenever a requirement cannot be verified.",
               "**Reply `skip`** to ignore it."]
     return "\n".join(lines)
 
@@ -192,6 +215,8 @@ def scan(root: str, state_dir: str, storage_state: str | None, max_new: int = 40
     seen_path = os.path.join(state_dir, "seen_campaigns.json")
     seen = json.load(open(seen_path)) if os.path.exists(seen_path) else {}
     known = known_campaign_urls(root)
+    if not storage_state:
+        raise RuntimeError("Content Rewards session missing")
     _gh("label", "create", "campaign", "--color", "7E3AF2", "--description", "New campaign found", check=False)
     with sync_playwright() as p:
         b = p.chromium.launch(headless=True)
@@ -203,6 +228,8 @@ def scan(root: str, state_dir: str, storage_state: str | None, max_new: int = 40
                 seen[i] = {"baseline": True, "checked": dt.date.today().isoformat()}
             print(f"[finder] first run: recorded {len(ids)} existing campaigns; new ones will be announced from now on")
             ids = []
+        if "/login" in page.url:
+            raise RuntimeError("Content Rewards session expired")
         new = [i for i in ids if i not in seen and i not in known][:max_new]
         print(f"[finder] {len(ids)} campaigns listed, {len(new)} new to check")
         for cid in new:
@@ -218,7 +245,8 @@ def scan(root: str, state_dir: str, storage_state: str | None, max_new: int = 40
                     seen[cid]["issue"] = r.stdout.strip()
                     print(f"    -> notified: {r.stdout.strip()}")
             except Exception as e:
-                print(f"  error on {cid}: {e}")
+                seen.pop(cid, None)
+                print(f"  error on {cid}: {type(e).__name__}")
         ctx.close()
         b.close()
     json.dump(seen, open(seen_path, "w"), indent=1)
@@ -228,6 +256,10 @@ def scan(root: str, state_dir: str, storage_state: str | None, max_new: int = 40
 
 def _doc_text(url: str) -> str:
     """Public text of a rules page / Google Doc (best effort)."""
+    if urlsplit(url).scheme != "https" or urlsplit(url).hostname not in {
+            "docs.google.com", "reachclipping.com", "www.reachclipping.com", "reachclipping.whop.site",
+            "notion.so", "www.notion.so"}:
+        return "(could not read unrecognized brief host)"
     try:
         m = re.search(r"docs\.google\.com/document/d/([\w-]+)", url)
         if m:
@@ -239,7 +271,7 @@ def _doc_text(url: str) -> str:
             raw = re.sub(r"<[^>]+>", "\n", raw)
         import html
         raw = html.unescape(re.sub(r"\n\s*\n+", "\n", raw))
-        return raw.strip()[:6000]
+        return raw.strip()[:18000]
     except Exception as e:
         return f"(could not read {url}: {e})"
 
@@ -254,7 +286,19 @@ def _twitch_archive(url: str) -> str | None:
     return None
 
 
-def approve(root: str, cid: str, storage_state: str) -> dict:
+def restrictions(text):
+    low = text.lower()
+    return {
+        "single_frame": bool(re.search(r"no split[- ]screen|must fill the full frame", low)),
+        "restricted_source": bool(re.search(
+            r"eligible (?:footage|timestamps)|event stream|streams? beginning|only (?:this|the following) (?:stream|vod)|"
+            r"only (?:use|clip) (?:the |these )?(?:provided|listed|linked)|\d+:\d+\s*[-–]", low)),
+        "audience_check": bool(re.search(r"audience.{0,100}(?:%|countries)|geo(?:graphical)? requirement", low)),
+        "overlay": bool(re.search(r"(?:must|require[sd]?|mandatory).{0,35}(?:add|use|include|show) (?:the |a )?(?:logo|watermark|overlay)", low)),
+    }
+
+
+def approve(root: str, cid: str, storage_state: str, issue=None) -> dict:
     """Join the campaign on Content Rewards, read its full rules, write campaigns/<slug>.yaml. Returns a summary."""
     with sync_playwright() as p:
         b = p.chromium.launch(headless=True)
@@ -265,6 +309,8 @@ def approve(root: str, cid: str, storage_state: str) -> dict:
             raise RuntimeError("Content Rewards session expired")
         joined_before = bool(re.search(r"\nJoined\n", text))
         if not joined_before:
+            if re.search(r"submissions closed|no longer accepting|out of budget", text, re.I):
+                raise RuntimeError("Campaign no longer accepting clips")
             page.get_by_role("button", name="Join Campaign").last.click()
             page.wait_for_timeout(5000)
             text = _page_text(page, CAMPAIGN.format(cid))
@@ -276,22 +322,29 @@ def approve(root: str, cid: str, storage_state: str) -> dict:
     if not joined:
         raise RuntimeError("could not join (the page may need a step only you can do)")
 
-    rules_docs = {l: _doc_text(l) for l in c["rules_links"] if "drive.google.com" not in l}
+    rules_docs = {l: _doc_text(l) for l in c["rules_links"] if l}
     all_text = "\n".join([c["description"], c["brief"], *rules_docs.values()])
     # more source links may be inside the rules docs
     extra_links = re.findall(r"https?://[^\s)\]>\"']+", all_text)
     # channel names written as plain text, e.g. "twitch.tv/skiimasktimmy"
     extra_links += [f"https://www.twitch.tv/{h}" for h in re.findall(r"twitch\.tv/([A-Za-z0-9_]{3,25})\b", all_text)
                     if h.lower() not in ("videos", "directory", "downloads")]
-    twitch = sorted({t for t in (_twitch_archive(l) for l in c["twitch"] + extra_links if "twitch.tv" in l) if t})
-    youtube = sorted({l for l in c["youtube"] + extra_links if "youtube.com" in l or "youtu.be" in l})
+    twitch = sorted({t for t in (_twitch_archive(l) for l in c["twitch"] + extra_links
+                                if urlsplit(l).hostname in {"twitch.tv", "www.twitch.tv"}) if t})
+    youtube = sorted({l for l in c["youtube"] + extra_links if urlsplit(l).hostname in {"www.youtube.com", "youtube.com", "youtu.be", "m.youtube.com"}})
     sources = twitch or youtube
 
     from .rules import parse_with_patterns
     r = parse_with_patterns(all_text, 30, 75)
     low = all_text.lower()
-    needs_overlay = any(k in low for k in ("overlay", "watermark"))
-    needs_specific = bool(re.search(r"(must|only) be sourced from|from when the stream starts|event stream", low))
+    flags = restrictions(all_text)
+    needs_overlay = flags["overlay"]
+    needs_specific = flags["restricted_source"]
+    unreadable = any(len(v) < 80 or "(could not read" in v or
+                     ("reachclipping.whop.site" in k and "requirements" not in v.lower())
+                     for k,v in rules_docs.items())
+    if "rules & requirements" in low and not rules_docs:
+        unreadable = True
     name = c["title"]
     slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40] or cid[:8]
     handle_names = sorted({re.sub(r".*twitch\.tv/([A-Za-z0-9_]+).*", r"\1", l) for l in c["twitch"] + extra_links
@@ -303,9 +356,16 @@ def approve(root: str, cid: str, storage_state: str) -> dict:
         # Only Twitch sources can be clipped in the cloud (YouTube blocks GitHub's servers).
         # Stays off if the rules need an overlay/watermark image (it must be added first) — otherwise every clip
         # would be rejected.
-        "active": bool(twitch) and "Instagram" in (c["platforms"] or ["Instagram"]) and not needs_overlay,
+        "active": bool(sources) and "Instagram" in c["platforms"] and not (
+            needs_overlay or needs_specific or unreadable or not all_text.strip()),
+        "youtube_only": bool(youtube and not twitch),
+        "brief_urls": list(rules_docs),
+        "single_frame": flags["single_frame"],
+        "audience_check": flags["audience_check"],
+        "prefer_famous": False,
+        "credit_streamer": True,
         "games": [],
-        "rules_text": all_text[:5000],
+        "rules_text": all_text,
         "sources": sources,
         "videos_per_source": 6,
         "clips_per_video": 8,
@@ -313,23 +373,47 @@ def approve(root: str, cid: str, storage_state: str) -> dict:
         "rules": {"min_seconds": max(30, r.min_seconds), "max_seconds": min(75, max(r.max_seconds, 35)),
                   "platforms": ["instagram"] + [p.lower() for p in c["platforms"] if p != "Instagram"],
                   "required_hashtags": r.required_hashtags, "required_mentions": r.required_mentions,
-                  "captions_required": False,
+                  "captions_required": r.captions_required,
                   "banned_words": ["fuck", "shit", "bitch", "cunt", "nigga", "nigger", "porn", "nsfw"],
                   "min_views_for_payout": r.min_views_for_payout or 1000},
-        "caption_template": "🎮 " + (handle_names[0] if handle_names else name[:40]) + " on stream: {title}",
+        "caption_template": "{title}",
         "added_by": "finder",
+        "approval_issue": issue,
+        "simple_brief": c["simple_brief"],
     }
     if c["ends"]:
         camp["ends"] = c["ends"]
     if handle_names:
         camp["rules"]["caption_must_include_any"] = handle_names
     path = os.path.join(root, "campaigns", f"{slug}.yaml")
-    with open(path, "w", encoding="utf-8") as f:
+    if os.path.exists(path):
+        path = os.path.join(root, "campaigns", f"{slug}-{cid[:8]}.yaml")
+    with open(path, "x", encoding="utf-8") as f:
         f.write(f"# Added automatically after you approved it on {dt.date.today()}. Review anytime.\n")
         yaml.safe_dump(camp, f, sort_keys=False, allow_unicode=True, width=120)
     return {"path": path, "camp": camp, "joined_before": joined_before, "rules_docs": list(rules_docs),
-            "warnings": ([] if twitch else ["No Twitch sources found" + (" (only YouTube, which needs your PC)" if youtube else "")])
+            "warnings": ([] if sources else ["No supported sources found"])
+                        + (["Brief unavailable. Preparation blocked."] if unreadable else [])
+                        + (["Single frame required. Split-screen disabled."] if flags["single_frame"] else [])
+                        + (["Audience eligibility must be verified before publishing."] if flags["audience_check"] else [])
                         + (["Needs an overlay/logo watermark on every clip — kept OFF until it's added (ask Claude)"]
                            if needs_overlay else [])
                         + (["Rules limit footage to a specific stream/event — check the sources before turning it on"]
                            if needs_specific else [])}
+
+
+def verify_simple(camp, storage_state):
+    """Re-read the current campaign before automatic clearance."""
+    from .submitter import Blocked
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        ctx = browser.new_context(storage_state=storage_state)
+        page = ctx.new_page()
+        url = camp["campaign_url"]
+        text = _page_text(page, url)
+        current = parse_campaign(text, _links(page), url.rsplit("/", 1)[-1])
+        browser.close()
+    if (not current["simple_brief"] or current["simple_brief"] != camp["simple_brief"]
+            or current["title"] != camp["name"] or current["twitch"] != camp["sources"]
+            or current["ends"] != camp.get("ends") or "Joined" not in text):
+        raise Blocked("Campaign changed. Review before publishing.")

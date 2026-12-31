@@ -3,6 +3,9 @@ name: $30,000 Lacy Pool Campaign
 platform: Content Rewards
 campaign_url: https://contentrewards.com/c/campaigns/9994e5a7-0b76-4ff9-92ee-3d86a9640abf
 active: true
+audience_check: true
+prefer_famous: false
+pool_minimum_views: 1500000
 ends: "2027-01-21"
 brief_url: https://reachclipping.whop.site/brief/Vv9Z2oFFG0FCtPJY8ovUhXtY
 games: []
@@ -42,7 +45,7 @@ rules:
   - nigger
   - porn
   - nsfw
-  min_views_for_payout: 1000
+  min_views_for_payout: 500
   caption_must_include_any:
   - lacy
 caption_template: '🎮 lacy on stream: {title}'
