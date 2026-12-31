@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import sys
+import os
 
 from playwright.sync_api import sync_playwright
 from . import cloud
@@ -113,6 +114,31 @@ def cohort(path):
         raise ValueError("Campaign mapping changed")
     return data
 
+
+def history(page):
+    """Include zero-view, rejected and pending records, including virtualized cards."""
+    import sqlite3
+    with sqlite3.connect("file:state/state.db?mode=ro",uri=True) as db:
+        baseline = {x[0].rstrip("/") for x in db.execute(
+            "SELECT post_url FROM clips WHERE id IN (578,416,418,410,577)")}
+    page.goto("https://contentrewards.com/c/submissions",wait_until="domcontentloaded")
+    links = page.locator('a[href*="instagram.com/reel/"]')
+    links.first.wait_for(state="attached")
+    seen = set()
+    same = 0
+    for _ in range(120):
+        size = len(seen)
+        seen.update(links.evaluate_all("""els=>els.map(a=>a.href.split('?')[0].replace(/\\/$/,'').replace('://instagram.', '://www.instagram.'))"""))
+        same = same+1 if size == len(seen) else 0
+        if same >= 5:
+            if len(baseline) != 5 or not baseline <= seen:
+                raise RuntimeError("Submission history incomplete")
+            return seen
+        links.last.scroll_into_view_if_needed(timeout=5000)
+        page.wait_for_timeout(950)
+    raise RuntimeError("History scan incomplete")
+
+
 def run():
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=False)
@@ -129,6 +155,9 @@ def run():
                   "A new message arrived. Open the support conversation to review it. A reply alone does not establish eligibility.")
         candidates = cohort("state/state.db")
         print("Monitor result: verified candidate set",len(candidates))
+        if os.environ.get("CHECK_HISTORY") == "workflow_dispatch":
+            seen = history(ctx.new_page())
+            print("Monitor result: historical matches",sum(url.rstrip("/") in seen for url in candidates))
         browser.close()
 
 

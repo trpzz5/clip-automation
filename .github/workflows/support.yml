@@ -33,6 +33,7 @@ jobs:
       - run: pip install playwright cryptography pyyaml && python -m playwright install chromium
       - run: xvfb-run -a python -m clipper.support
         env:
+          CHECK_HISTORY: ${{ github.event_name }}
           STATE_DIR: state
           STATE_KEY: ${{ secrets.STATE_KEY }}
           CR_STATE: ${{ secrets.CR_STATE }}
