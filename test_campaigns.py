@@ -49,6 +49,10 @@ class CampaignChecks(unittest.TestCase):
         with self.assertRaisesRegex(submitter.Blocked,"audience evidence"):
             review.validate(camp,dict(instagram_username="fixture"),(VOD,0,31,"#game"),"x",None)
 
+    def test_restricted_episode(self):
+        r = finder.restrictions("Only episode to clip. Start a dedicated clip page. Post every clip on TikTok, Reels and Shorts.")
+        self.assertTrue(r["account_check"] and r["restricted_source"])
+
     def test_storage(self):
         db = run.DB(":memory:")
         self.addCleanup(db.con.close)

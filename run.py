@@ -997,7 +997,9 @@ def daily_report(cfg, db: DB) -> None:
         lines.append(f"@{owner} · Daily campaign update")
     issues = subprocess.run(["gh", "issue", "list", "--state", "open", "--label", "campaign",
                              "--limit", "100", "--json", "number,title"], capture_output=True, text=True, check=True)
-    waiting = json.loads(issues.stdout)
+    # A newly created issue may not be indexed by GitHub search yet.
+    by_number = {i["number"]: i for i in json.loads(issues.stdout) + cfg.get("_created_issues", [])}
+    waiting = sorted(by_number.values(), key=lambda i: i["number"], reverse=True)
     lines += ["", "### Awaiting your decision", "Reply `approve` or `skip` on the individual campaign issue."]
     lines.extend(f"- #{i['number']} {i['title'].replace('@','')}" for i in waiting)
     if not waiting:
@@ -1109,7 +1111,7 @@ def daily_find(cfg) -> None:
     print("\n== daily campaign finder ==")
     try:
         sf = cloud.rewards_storage_state_path()
-        finder.scan(ROOT, cloud.STATE_DIR, sf)
+        cfg["_created_issues"] = finder.scan(ROOT, cloud.STATE_DIR, sf)
         if sf:
             cloud.save_rewards_storage_state(sf)
             os.remove(sf)

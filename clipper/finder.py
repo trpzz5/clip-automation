@@ -164,8 +164,12 @@ def assess(c: dict) -> tuple[bool, list[str]]:
         notes.append("⚠️ YouTube sources require configured cloud access")
     else:
         notes.append("⚠️ source links not visible before joining (often in a rules doc)")
-    if "overlay" in text:
-        notes.append("⚠️ needs an overlay image (I'll fetch it if the rules link it)")
+    if restrictions(text)["overlay"]:
+        notes.append("⚠️ Requires a campaign overlay")
+    if restrictions(text)["restricted_source"]:
+        notes.append("⚠️ Restricted event or episode. Verify exact source before clipping.")
+    if restrictions(text)["account_check"]:
+        notes.append("⚠️ Dedicated account, niche or multiple platforms required. Check eligibility.")
     return fits, notes
 
 
@@ -211,7 +215,8 @@ def known_campaign_urls(root: str) -> set[str]:
     return out
 
 
-def scan(root: str, state_dir: str, storage_state: str | None, max_new: int = 40) -> None:
+def scan(root: str, state_dir: str, storage_state: str | None, max_new: int = 40) -> list[dict]:
+    created = []
     seen_path = os.path.join(state_dir, "seen_campaigns.json")
     seen = json.load(open(seen_path)) if os.path.exists(seen_path) else {}
     known = known_campaign_urls(root)
@@ -243,6 +248,9 @@ def scan(root: str, state_dir: str, storage_state: str | None, max_new: int = 40
                     r = _gh("issue", "create", "--title", f"New campaign: {c['title'][:80]}", "--label", "campaign",
                             "--body-file", "-", input_text=issue_body(c, notes))
                     seen[cid]["issue"] = r.stdout.strip()
+                    number = r.stdout.strip().rsplit("/", 1)[-1]
+                    if number.isdigit():
+                        created.append({"number": int(number), "title": "New campaign: " + c["title"][:80]})
                     print(f"    -> notified: {r.stdout.strip()}")
             except Exception as e:
                 seen.pop(cid, None)
@@ -250,6 +258,7 @@ def scan(root: str, state_dir: str, storage_state: str | None, max_new: int = 40
         ctx.close()
         b.close()
     json.dump(seen, open(seen_path, "w"), indent=1)
+    return created
 
 
 # ---------------- approve: join + set up ----------------
@@ -290,8 +299,11 @@ def restrictions(text):
     low = text.lower()
     return {
         "single_frame": bool(re.search(r"no split[- ]screen|must fill the full frame", low)),
+        "account_check": bool(re.search(
+            r"(?:must|require[d]?|only|start a).{0,40}dedicated.{0,30}(?:page|account)|"
+            r"post every clip on|(?:roblox|gaming)[ -]only accounts", low)),
         "restricted_source": bool(re.search(
-            r"eligible (?:footage|timestamps)|event stream|streams? beginning|only (?:this|the following) (?:stream|vod)|"
+            r"only (?:video|episode) to clip|eligible (?:footage|timestamps)|event stream|streams? beginning|only (?:this|the following) (?:stream|vod)|"
             r"only (?:use|clip) (?:the |these )?(?:provided|listed|linked)|\d+:\d+\s*[-–]", low)),
         "audience_check": bool(re.search(r"audience.{0,100}(?:%|countries)|geo(?:graphical)? requirement", low)),
         "overlay": bool(re.search(r"(?:must|require[sd]?|mandatory).{0,35}(?:add|use|include|show) (?:the |a )?(?:logo|watermark|overlay)", low)),
@@ -357,7 +369,7 @@ def approve(root: str, cid: str, storage_state: str, issue=None) -> dict:
         # Stays off if the rules need an overlay/watermark image (it must be added first) — otherwise every clip
         # would be rejected.
         "active": bool(sources) and "Instagram" in c["platforms"] and not (
-            needs_overlay or needs_specific or unreadable or not all_text.strip()),
+            needs_overlay or needs_specific or flags["account_check"] or unreadable or not all_text.strip()),
         "youtube_only": bool(youtube and not twitch),
         "brief_urls": list(rules_docs),
         "single_frame": flags["single_frame"],
@@ -373,7 +385,7 @@ def approve(root: str, cid: str, storage_state: str, issue=None) -> dict:
         "rules": {"min_seconds": max(30, r.min_seconds), "max_seconds": min(75, max(r.max_seconds, 35)),
                   "platforms": ["instagram"] + [p.lower() for p in c["platforms"] if p != "Instagram"],
                   "required_hashtags": r.required_hashtags, "required_mentions": r.required_mentions,
-                  "captions_required": r.captions_required,
+                  "captions_required": r.captions_required or "add captions" in low,
                   "banned_words": ["fuck", "shit", "bitch", "cunt", "nigga", "nigger", "porn", "nsfw"],
                   "min_views_for_payout": r.min_views_for_payout or 1000},
         "caption_template": "{title}",
@@ -393,6 +405,7 @@ def approve(root: str, cid: str, storage_state: str, issue=None) -> dict:
         yaml.safe_dump(camp, f, sort_keys=False, allow_unicode=True, width=120)
     return {"path": path, "camp": camp, "joined_before": joined_before, "rules_docs": list(rules_docs),
             "warnings": ([] if sources else ["No supported sources found"])
+                        + (["Check account or cross-platform requirements."] if flags["account_check"] else [])
                         + (["Brief unavailable. Preparation blocked."] if unreadable else [])
                         + (["Single frame required. Split-screen disabled."] if flags["single_frame"] else [])
                         + (["Audience eligibility must be verified before publishing."] if flags["audience_check"] else [])
