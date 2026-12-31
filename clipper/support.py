@@ -7,8 +7,15 @@ from . import cloud
 
 
 def conversation(page):
-    page.goto("https://contentrewards.com/c/support", wait_until="domcontentloaded")
-    page.get_by_role("button", name=re.compile("Content Rewards Support")).click()
+    resp = page.goto("https://contentrewards.com/c/support", wait_until="domcontentloaded")
+    page.wait_for_timeout(6500)
+    print("Messenger status",resp.status, "/login" in page.url, "/c/support" in page.url,
+          page.get_by_text("Inbox", exact=False).count(), page.locator("iframe").count(),
+          page.get_by_text("Content Rewards Support",exact=False).count())
+    launcher = page.get_by_role("button", name=re.compile("Content Rewards Support",re.I))
+    if not launcher.count():
+        launcher = page.get_by_role("button", name="Open chat", exact=True)
+    launcher.first.click(timeout=12000)
     print("Support page reached")
     frame = page.frame_locator('iframe[name="intercom-messenger-frame"]')
     frame.get_by_role("main").wait_for()
@@ -53,6 +60,7 @@ if __name__ == "__main__":
     try:
         run()
     except Exception as exc:
-        print("Support check failed:", type(exc).__name__)
+        import traceback
+        print("Support check failed:", type(exc).__name__, [f.lineno for f in traceback.extract_tb(exc.__traceback__) if f.filename.endswith("support.py")])
         sys.exit(1)
 
