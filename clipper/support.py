@@ -7,27 +7,16 @@ from . import cloud
 
 
 def conversation(page):
-    resp = page.goto("https://contentrewards.com/c/support", wait_until="domcontentloaded")
-    page.wait_for_timeout(6500)
-    print("Messenger status",resp.status, "/login" in page.url, "/c/support" in page.url,
-          page.get_by_text("Inbox", exact=False).count(), page.locator("iframe").count(),
-          page.get_by_text("Content Rewards Support",exact=False).count())
+    page.goto("https://contentrewards.com/c/support", wait_until="domcontentloaded")
     launcher = page.get_by_role("button", name=re.compile("Content Rewards Support",re.I))
-    if not launcher.count():
-        launcher = page.get_by_role("button", name="Open chat", exact=True)
-    print('Messenger launcher',launcher.count(),launcher.first.is_enabled() if launcher.count() else None)
-    print("Messenger UI", page.get_by_role("dialog").count(),launcher.first.is_visible(),
-          page.locator("button:visible").evaluate_all("""els=>els.map(e=>e.innerText.trim())
-          .filter(t=>/^(close|accept all|got it|dismiss|later|skip|continue|allow all|reject all|not now|maybe later|ok|i understand)$/i.test(t))"""))
-    if launcher.count() and launcher.first.is_enabled():
-        try:
-            launcher.first.click(timeout=8000)
-        except Exception as e:
-            print('Messenger click', 'intercepts pointer events' in str(e), 'not visible' in str(e),
-                  launcher.first.evaluate("""el=>{let r=el.getBoundingClientRect();let x=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return [x?.tagName,x?.getAttribute('role'),x?.className?.toString().slice(0,55)]}"""))
-            raise
-    else:
-        page.get_by_text("Content Rewards Support", exact=True).first.click(timeout=12000)
+    launcher.wait_for()
+    dialog = page.get_by_role("dialog")
+    page.wait_for_timeout(5000)
+    if dialog.count() == 1:
+        close = dialog.get_by_role("button", name=re.compile("^(close|dismiss|reject all|only necessary|not now)$",re.I))
+        if close.count() == 1:
+            close.click(timeout=4000)
+    launcher.press("Enter")
     print("Support page reached")
     frame = page.frame_locator('iframe[name="intercom-messenger-frame"]')
     frame.get_by_role("main").wait_for()
@@ -57,7 +46,7 @@ def conversation(page):
 def run():
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=False)
-        ctx = browser.new_context(storage_state=cloud.rewards_storage_state_path())
+        ctx = browser.new_context(viewport={"width":1920,"height":1080}, storage_state=cloud.rewards_storage_state_path())
         frame, anchor = conversation(ctx.new_page())
         print(anchor.evaluate("""el => {
           let out=[];
@@ -75,4 +64,6 @@ if __name__ == "__main__":
         import traceback
         print("Support check failed:", type(exc).__name__, [f.lineno for f in traceback.extract_tb(exc.__traceback__) if f.filename.endswith("support.py")])
         sys.exit(1)
+
+
 
