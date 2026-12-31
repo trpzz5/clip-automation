@@ -1,5 +1,7 @@
 name: Content Rewards support
 on:
+  schedule:
+    - cron: "8,23,38,53 * * * *"
   workflow_dispatch:
 permissions:
   contents: read
@@ -9,6 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   monitor:
+    if: github.ref == 'refs/heads/main' && vars.CR_SUPPORT_PAUSED != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -19,17 +22,21 @@ jobs:
         with:
           ref: state
           path: state
-          sparse-checkout: cr_state.enc
+          sparse-checkout: |
+            cr_state.enc
+            state.db
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install playwright cryptography && python -m playwright install chromium
+      - run: pip install playwright cryptography pyyaml && python -m playwright install chromium
       - run: xvfb-run -a python -m clipper.support
         env:
           STATE_DIR: state
           STATE_KEY: ${{ secrets.STATE_KEY }}
           CR_STATE: ${{ secrets.CR_STATE }}
           GH_TOKEN: ${{ github.token }}
+
+
 

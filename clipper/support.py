@@ -1,5 +1,10 @@
 """Private Creator support conversation. Never log messenger contents."""
 import re
+import subprocess
+import time
+from datetime import datetime, timezone
+import hashlib
+import json
 import sys
 
 from playwright.sync_api import sync_playwright
@@ -43,17 +48,87 @@ def conversation(page):
     return frame, anchor
 
 
+
+def messages(frame):
+    parts = frame.get_by_role("article").evaluate_all("""els => els.map(el => {
+        const body = [...el.querySelectorAll('[data-testid="paragraph-block"]')]
+            .map(p => p.innerText.trim()).join('\\n');
+        const labels = el.innerText.slice(el.innerText.lastIndexOf(body.split('\\n').at(-1))+
+            body.split('\\n').at(-1).length).split('\\n').filter(s => s.includes(' • '));
+        return [body || (el.querySelector('img,video') ? '[attachment]' : ''),
+                labels.length ? labels[0].split(' • ')[0].trim() : ''];
+    })""")
+    start = [i for i,(body,author) in enumerate(parts)
+             if "I can provide all 99 links" in body and "Could you reopen" in body]
+    if len(start) != 1 or not parts[start[0]][1]:
+        raise ValueError("Original message unavailable")
+    owner = parts[start[0]][1]
+    return [(body, author) for body, author in parts[start[0]+1:] if body and author != owner]
+
+
+def gh(*args):
+    return subprocess.run(["gh", *args], capture_output=True, text=True,
+                          check=True, timeout=45).stdout.strip()
+
+
+def issues():
+    return [i for batch in json.loads(gh("api","--paginate","--slurp",
+            "repos/{owner}/{repo}/issues?state=all&per_page=100&creator=github-actions%5Bbot%5D"))
+            for i in batch if i["user"]["login"]=="github-actions[bot]"]
+
+
+def alert(key, title, text):
+    marker = f"<!-- cr-case-v1-{key} -->"
+    for issue in issues():
+        if marker in (issue.get("body") or ""):
+            return False
+    result = gh("issue","create","--title",title,"--body",
+                f"@trpzz5 {text}\n\n[Open Content Rewards Support](https://contentrewards.com/c/support)\n\n{marker}")
+    if not result.startswith("https://github.com/trpzz5/clip-automation/issues/"):
+        raise RuntimeError("Delivery unconfirmed")
+    return True
+
+
+
+def cohort(path):
+    import sqlite3
+    import pathlib
+    import yaml
+    with sqlite3.connect(pathlib.Path(path).resolve().as_uri() + "?mode=ro", uri=True) as db:
+        rows = db.execute("""SELECT id,post_url,campaign,posted FROM clips
+           WHERE id BETWEEN 412 AND 818 AND posted IS NOT NULL AND
+           id NOT IN (416,418,518,520,521,522,523,565,567,573,575,576,577,578)
+           ORDER BY id""").fetchall()
+    if len(rows) != 99 or hashlib.sha256(json.dumps(rows).encode()).hexdigest() != (
+            "3264f4eab6c1adace548ce7af92f1879587944f87ea1ab7433419ae5ee1742c6"):
+        raise ValueError("Posting ledger changed")
+    campaigns = {c["name"]: c["campaign_url"] for c in (
+        yaml.safe_load(p.read_text(encoding="utf-8-sig")) for p in
+        pathlib.Path("campaigns").glob("*.yaml")) if c and c.get("campaign_url")}
+    data = {url: campaigns[name] for _, url, name, _ in rows}
+    if len(data) != 99 or len(set(data.values())) != 6:
+        raise ValueError("Original campaigns unavailable")
+    if hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest() != (
+            "801424f271f9b185bfc648542eb17a243bdd40e7f486f5a422237cacd095ba98"):
+        raise ValueError("Campaign mapping changed")
+    return data
+
 def run():
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=False)
-        ctx = browser.new_context(viewport={"width":1920,"height":1080}, storage_state=cloud.rewards_storage_state_path())
-        frame, anchor = conversation(ctx.new_page())
-        print(anchor.evaluate("""el => {
-          let out=[];
-          for(;el && out.length<12;el=el.parentElement)
-            out.push([el.tagName,el.getAttribute('role'),el.childElementCount,
-                el.nextElementSibling!==null,el.getAttributeNames().filter(x=>x.startsWith('data-'))])
-          return out}"""))
+        ctx = browser.new_context(viewport={"width":1920,"height":1080},
+                                  storage_state=cloud.rewards_storage_state_path())
+        frame, _ = conversation(ctx.new_page())
+        replies = messages(frame)
+        print("Monitor result: inbound messages", len(replies))
+        if not replies:
+            issues()
+        for index, (body, author) in enumerate(replies):
+            key = hashlib.sha256(f"{index}-{body}".encode()).hexdigest()
+            alert(key, "Content Rewards support replied",
+                  "A new message arrived. Open the support conversation to review it. A reply alone does not establish eligibility.")
+        candidates = cohort("state/state.db")
+        print("Monitor result: verified candidate set",len(candidates))
         browser.close()
 
 
