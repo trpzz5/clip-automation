@@ -1,0 +1,36 @@
+# Added automatically after you approved it on 2026-12-31. Review anytime.
+name: $10,000 PBInvesting Dedicated Account Campaign
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/65c6d11e-b2c6-43a0-bdd7-07eef65d6e3b
+active: false
+games: []
+rules_text: '
+
+  Caption must include #PBInvesting'
+sources:
+- https://www.youtube.com/@PBInvesting/videos
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  required_hashtags:
+  - '#PBInvesting'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 $10,000 PBInvesting Dedicated Account Ca on stream: {title}'
+added_by: finder
