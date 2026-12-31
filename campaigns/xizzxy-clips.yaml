@@ -1,0 +1,79 @@
+# Added automatically after you approved it on 2026-12-31. Review anytime.
+name: Xizzxy Clips
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/027f8e38-8b9e-467a-967f-83aba816ce89
+active: false
+games: []
+rules_text: "\nOnly post Xizzxy, Videos focused on any other creator will be rejected\nMake edits of her, or clip funny, viral\
+  \ or memorable moments from her streams\nOnly use footage from her official Twitch, TikTok, Instagram or YouTube\nXizzxy\
+  \ must be the main focus and clearly visible for the whole video\nHook viewers in the first 2 seconds: open edits on her\
+  \ strongest shot and start clips right at the moment\nVideos must be at least 10 seconds long (15–25 seconds performs best)\n\
+  Add clean, scroll-stopping on-screen text and an @xizzxy handle overlay\nCaption must tag @xizzxy, say \"follow @xizzxy\"\
+  , and include #xizzxy #streamer\nPin a comment that repeats your caption with her @\nPost on a dedicated Xizzxy page, an\
+  \ edit page, or a stream/entertainment clipping page\nBio must say \"Fan page\", tag @xizzxy, say \"Follow her main \U0001F497\
+  \", and link xizzxy.com\nKeep likes and comments ON, with at least a 1% engagement rate\nAt least 50% of your audience must\
+  \ be 18+ and in the US, UK, CA, AU or NZ\nVideos must be positive, fun or flattering. Never make her look bad or take moments\
+  \ out of context\nEach video needs at least 5,000 views to count toward payout\nNo stolen videos, watermarks, lazy edits,\
+  \ AI voiceovers, AI footage or AI-altered images of her\nNever mention or link any adult platform, or any paid platform\
+  \ other than FanSuite\nNo bots, fake engagement, reposts, or collab posts\nSubmit every video within 30 minutes of posting\n\
+  Content requirements\nAdd link in bio\nhttps://www.instagram.com/xizzxy/\nCopy link\n\uFEFFXizzxy Clipping Campaign Guidelines\r\
+  \n28 Dec 2026 \r\nThis campaign pays for two things: edits of Xizzxy and clips from her streams. Read every section before\
+  \ you post. Videos that don’t meet every requirement won’t be approved for payout.\r\nRequirements\r\n* Format: Every video\
+  \ must be an edit of Xizzxy or a clip from one of her streams.\r\n* Source: Use only footage from her official Twitch, TikTok,\
+  \ Instagram or YouTube (links in Resources). Don’t take videos from other fan pages.\r\n* Focus: Xizzxy must be the main\
+  \ focus and clearly visible throughout. Videos that only show her in the intro will be rejected.\r\n* Platforms: Post only\
+  \ on TikTok, Instagram Reels and YouTube Shorts.\r\n* Length: At least 10 seconds; 15–25 seconds performs best. Stream clips\
+  \ have to make sense without the full stream.\r\n* Audience: At least 50% of your audience must be in the US, UK, CA, AU\
+  \ or NZ, and 18+.\r\n* Niche: Your page must be a dedicated Xizzxy page, an edit page, or a stream/entertainment clipping\
+  \ page. Videos on unrelated pages will be rejected.\r\n* On-screen text: Clean, readable and scroll-stopping. Must include\
+  \ an overlay with her handle (@xizzxy).\r\n* Caption: Must tag @xizzxy, tell viewers to follow her, and include #xizzxy\
+  \ and #streamer.\r\n* Pinned comment: Pin a comment that repeats your caption, including her @.\r\n* Engagement: Comments\
+  \ and likes must stay ON. Each video needs at least a 1% engagement rate (likes + comments ÷ views).\r\n* Tone: Positive,\
+  \ fun or flattering only. Videos can’t make Xizzxy look bad through editing, captions or titles.\r\n* Platform rules: Follow\
+  \ TikTok, Instagram and YouTube community guidelines. Never mention, link or hint at any adult platform, or any paid platform\
+  \ other than FanSuite, on your page, in captions, comments or on screen.\r\n* Link in bio: Your page must have Xizzxy’s\
+  \ website in the bio: https://www.xizzxy.com/ \r\nOnly approved views count toward payout, and each video must reach at\
+  \ least 5,000 views to count.\r\nWhat to make\r\nEvery video should make viewers curious about her and want to follow her\
+  \ main account.\r\nEdits of her\r\nShort, polished edits set to music, built from her TikToks, Instagram posts and stream\
+  \ footage.\r\n* Open on her strongest shot; the first second decides whether people keep watching\r\n* Cut on the beat of\
+  \ a trending sound\r\n* Keep color, text and transitions consistent through the whole edit\r\n* Lean into her look: makeup,\
+  \ beauty,  styling, outfits\r\nClips from her streams\r\nShe streams Just Chatting and IRL on Twitch at xizzxys.\r\n* Funny\
+  \ moments and reactions\r\n* Memorable quotes and one-liners\r\n* Stories and unexpected answers from Just Chatting streams\r\
+  \n* Chaotic or unplanned moments from IRL streams\r\n* Chat interactions and moments where she’s caught off guard\r\nGetting\
+  \ stream footage: Watch and clip her past streams from the Videos tab on her Twitch, xizzxys. You can also clip while she’s\
+  \ live or start from her Clips tab. Re-edit anything you take from the Clips tab; a raw re-upload counts as a lazy edit.\r\
+  \nStreams with other creators: Some of her IRL streams feature other streamers, such as Oxillery. You can use those moments\
+  \ as long as Xizzxy is the main focus.\r\nAccount setup\r\nIf you already have an edit, stream or entertainment clipping\
+  \ page with 100+ followers, skip to the bio step. Otherwise, set up a dedicated Xizzxy page.\r\n1. Create fresh accounts\
+  \ on TikTok, Instagram and YouTube.\r\n2. Pick a Xizzxy username, such as xizzxy.clips, xizzxy.edits, xizzxy_daily or xizzxy.moments.\r\
+  \n3. Set a profile photo"
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 35
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  - x
+  required_hashtags:
+  - '#streamer'
+  - '#xizzxy'
+  required_mentions:
+  - '@xizzxy'
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 5000
+caption_template: '🎮 Xizzxy Clips on stream: {title}'
+added_by: finder
