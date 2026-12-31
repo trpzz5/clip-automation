@@ -123,31 +123,38 @@ def history(page):
             "SELECT post_url FROM clips WHERE id IN (578,416,418,410,577)")}
     page.goto("https://contentrewards.com/c/submissions",wait_until="domcontentloaded")
     page.wait_for_timeout(4000)
-    print("Monitor result: history filters",page.locator('button,[role=tab],h1,h2').evaluate_all("""els => els.map(e=>e.innerText.trim()).filter(t=>/^(all|pending|approved|rejected|submitted|submissions|in review|archived|show more|load more|next|filters?)[ (0-9)]*$/i.test(t))"""))
-    print("Monitor result: totals",re.findall(r"\b\d+ (?:submissions|clips|results|videos)\b",page.locator('body').inner_text(),re.I)[:3])
-    links = page.locator('a[href*="instagram.com/"]')
-    links.first.wait_for(state="attached")
+    page.get_by_role("tab", name=re.compile(r"^Pending \d+$")).wait_for()
     seen = set()
-    same = 0
-    for _ in range(120):
-        size = len(seen)
-        for href in links.evaluate_all("els=>els.map(a=>a.href)"):
-            match = re.search(r"instagram\.com/(?:[^/]+/)?(?:reels?|p)/([\w-]+)", href)
-            if match:
-                seen.add("https://www.instagram.com/reel/"+match[1])
-        same = same+1 if size == len(seen) else 0
-        if same >= 5:
-            print("Monitor result: records and baseline matches",len(seen),len(baseline & seen))
-            with sqlite3.connect("file:state/state.db?mode=ro",uri=True) as db:
-                print("Monitor result: reference positions", [v[0].rstrip("/") in seen for v in db.execute("SELECT post_url FROM clips WHERE id IN (410,416,418,577,578) ORDER BY id")])
-            if len(baseline) != 5 or not baseline <= seen:
-                raise RuntimeError("Submission history incomplete")
-            return seen
-        page.mouse.move(900, 620)
-        page.mouse.wheel(0, 600)
-        page.wait_for_timeout(950)
-    raise RuntimeError("History scan incomplete")
-
+    total = int(page.get_by_role("tab",name=re.compile(r"^Clips \d+$")).inner_text().strip().split()[-1])
+    for status in ("Pending","Rejected","Approved","Deleted"):
+        tab = page.get_by_role("tab", name=re.compile(r"^"+status+r" \d+$"))
+        expected = int(tab.inner_text().strip().split()[-1])
+        if not expected:
+            continue
+        if tab.get_attribute("aria-selected") != "true":
+            tab.click(timeout=8000)
+            page.wait_for_timeout(2400)
+        if tab.get_attribute("aria-selected") != "true":
+            raise RuntimeError("Wrong history tab")
+        links = page.locator('a[href*="instagram.com/"]')
+        found = set()
+        for _ in range(120):
+            for href in links.evaluate_all("els=>els.map(a=>a.href)"):
+                match = re.search(r"instagram\.com/(?:[^/]+/)?(?:reels?|p)/([\w-]+)", href)
+                if match:
+                    found.add("https://www.instagram.com/reel/"+match[1])
+            if len(found) >= expected:
+                break
+            page.mouse.move(900,620)
+            page.mouse.wheel(0,790)
+            page.wait_for_timeout(750)
+        print("Monitor result: complete tab",status,len(found)==expected)
+        if len(found) != expected or seen.intersection(found):
+            raise RuntimeError("Incomplete history tab")
+        seen.update(found)
+    if len(seen) != total or len(baseline) != 5 or not baseline <= seen:
+        raise RuntimeError("Submission history incomplete")
+    return seen
 
 
 def permission(body, author, candidates):
