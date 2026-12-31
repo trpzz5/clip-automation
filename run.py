@@ -255,7 +255,7 @@ def clip_video(cfg, db, info, *, label, rules, game=None, campaign=None, credit=
             raise StopMaking
         if time.time() - cfg.get("_t0", time.time()) > cfg.get("max_minutes_making", 45) * 60:
             raise StopMaking  # keep each run well inside GitHub's time limit; the rest continues next run
-        if cfg.get("ready_stock") and active_stock(db) >= cfg["ready_stock"]:
+        if cfg.get("ready_stock") and active_stock(db, cfg) >= cfg["ready_stock"]:
             raise StopMaking
         if process_clip(cfg, db, label=label, rules=rules, info=info, cues=cues, start=start, end=end,
                         game=game, campaign=campaign, credit=credit, peak_at=peak_at) == "ready":
@@ -339,15 +339,21 @@ def game_mode(cfg, db, game: str, want: int) -> None:
 
 # ---------------- campaign mode ----------------
 
-def active_stock(db):
+def active_stock(db, cfg=None):
     if not cloud.IS_CLOUD:
         return len(db.ready())
     states = _status()
-    return sum(states.get(row[1], {}).get("live") is True for row in db.ready())
+    eligible = None
+    if cfg and cfg.get("mode") == "auto":
+        eligible = {c["name"] for c in load_campaigns(cfg) if review.automated_window(c)
+                    and not campaign_ended(c) and c["_rules"].allows_instagram()}
+    return sum(states.get(row[1], {}).get("live") is True and
+               (eligible is None or row[1] in eligible or
+                str(row[0]) in (cfg.get("reviewed_clips") or {})) for row in db.ready())
 
 
 def campaign_mode(cfg, db) -> None:
-    stock = active_stock(db)
+    stock = active_stock(db, cfg)
     if cfg.get("ready_stock") and stock >= cfg["ready_stock"]:
         print(f"\n{stock} clips already stored and ready (target {cfg['ready_stock']}); not making more this run")
         return
@@ -450,6 +456,11 @@ def stock_targets(cfg, db, camps) -> dict:
 
 def _campaign_mode(cfg, db) -> None:
     camps = load_campaigns(cfg)
+    if cloud.IS_CLOUD and cfg.get("mode") == "auto" and not cfg.get("_pc_clip"):
+        camps = [c for c in camps if review.automated_window(c)]
+        if not camps:
+            print("No campaigns cleared for unattended clipping. Stored clips retained for review.")
+            return
     targets = stock_targets(cfg, db, camps)
     for name, t in targets.items():
         print(f"  stock plan: {name[:40]}: {t['waiting']} ready / target {t['target']} "
@@ -598,6 +609,7 @@ def post_ready(cfg, db: DB) -> None:
             if str(clip_id) in reviews or review.automated_window(all_camps[campaign]):
                 queue.append((clip_id, campaign, path, caption))
         if not queue:
+            print("No reviewed or automatically eligible reels in the live queue.")
             break
         # Rotate: the campaign that posted least recently goes next; Creative Commons (unpaid) clips last.
         last = db.last_post_by_campaign()
@@ -1216,6 +1228,20 @@ def main():
                                        fingerprint=review.fingerprint(camp, row, path, cfg["instagram_username"]))}))
         return
     if cmd == "forms":
+        if cloud.IS_CLOUD:
+            token = cloud.instagram_token()
+            if not token or igapi.me(token)["username"].lower() != cfg["instagram_username"].lower():
+                raise SystemExit("Instagram account not verified")
+            print("Instagram account verified")
+            try:
+                metrics = igapi._call("GET", f"{igapi._graph(token)}/{igapi.API_VERSION}/{igapi.me(token)['user_id']}/insights",
+                    {"metric": "reached_audience_demographics", "period": "lifetime",
+                     "timeframe": "last_30_days", "breakdown": "country", "metric_type": "total_value",
+                     "access_token": token})
+                rows = metrics["data"][0]["total_value"]["breakdowns"][0]["results"]
+                print("Audience country breakdown available for review" if rows else "No audience breakdown available")
+            except Exception:
+                print("Audience breakdown unavailable. Audience-gated campaigns remain blocked.")
         sf = cloud.rewards_storage_state_path()
         if not sf:
             raise SystemExit("Missing Content Rewards session")

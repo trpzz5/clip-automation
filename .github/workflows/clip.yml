@@ -22,7 +22,7 @@ permissions:
 jobs:
   run:
     # Hourly runs only start once the repo variable CLOUD_ENABLED is set to "true" (at switch-over).
-    if: github.event_name == 'workflow_dispatch' || vars.CLOUD_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && (vars.CLOUD_ENABLED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'auto'))
     # Only the working part takes turns; the hour-long wait lives in the separate "timer" job below.
     concurrency:
       group: clip-pipeline
@@ -102,7 +102,7 @@ jobs:
     # Backup for GitHub's hourly cron: about an hour after a normal run started, start the next one
     # unless one is already waiting. Runs as its own job so its wait doesn't hold up other runs.
     needs: run
-    if: always() && vars.CLOUD_ENABLED == 'true' && (github.event_name == 'schedule' || github.event.inputs.mode == 'auto')
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && vars.CLOUD_ENABLED == 'true' && (github.event_name == 'schedule' || github.event.inputs.mode == 'auto')
     runs-on: ubuntu-latest
     timeout-minutes: 70
     env:
@@ -114,11 +114,24 @@ jobs:
           [ -z "$JOB_START" ] && JOB_START=$(date +%s)
           wait=$(( JOB_START + 3300 - $(date +%s) ))
           if [ "$wait" -gt 0 ]; then echo "waiting ${wait}s"; sleep "$wait"; fi
-          others=$(gh run list --workflow clip-pipeline --repo "$GITHUB_REPOSITORY" --limit 20                    --json databaseId,status,displayTitle --jq "[.[] | select(.databaseId != ${GITHUB_RUN_ID}) |
-                   select(.displayTitle | contains(\"(auto\")) |
-                   select(.status==\"queued\" or .status==\"pending\" or .status==\"waiting\" or .status==\"in_progress\")] | length")
-          if [ "$others" = "0" ]; then
-            gh workflow run clip-pipeline --repo "$GITHUB_REPOSITORY" -f mode=auto && echo "next run started"
-          else
-            echo "another run is already queued ($others); not starting one"
-          fi
+          # Resolve by file, independent of workflow display name. Recheck
+          # the queue on every retry, including after ambiguous dispatch errors.
+          endpoint="repos/$GITHUB_REPOSITORY/actions/workflows/clip.yml"
+          for delay in 0 20 60 120; do
+            sleep "$delay"
+            if ! others=$(gh api "$endpoint/runs?branch=main&per_page=50" \
+              --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and .display_title == \"clip-pipeline (auto)\" and .status != \"completed\")] | length"); then
+              continue
+            fi
+            if [ "$others" -gt 0 ]; then
+              echo "Another auto run already exists"
+              exit 0
+            fi
+            if gh api -X POST "$endpoint/dispatches" -f ref=main -f 'inputs[mode]=auto'; then
+              echo "Next auto run dispatched"
+              exit 0
+            fi
+          done
+          echo "::error::Backup dispatch failed. Hourly schedule remains enabled."
+          exit 1
+
