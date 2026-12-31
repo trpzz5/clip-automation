@@ -122,21 +122,96 @@ def history(page):
         baseline = {x[0].rstrip("/") for x in db.execute(
             "SELECT post_url FROM clips WHERE id IN (578,416,418,410,577)")}
     page.goto("https://contentrewards.com/c/submissions",wait_until="domcontentloaded")
-    links = page.locator('a[href*="instagram.com/reel/"]')
+    page.wait_for_timeout(4000)
+    links = page.locator('a[href*="instagram.com/"]')
     links.first.wait_for(state="attached")
     seen = set()
     same = 0
     for _ in range(120):
         size = len(seen)
-        seen.update(links.evaluate_all("""els=>els.map(a=>a.href.split('?')[0].replace(/\\/$/,'').replace('://instagram.', '://www.instagram.'))"""))
+        for href in links.evaluate_all("els=>els.map(a=>a.href)"):
+            match = re.search(r"instagram\.com/(?:[^/]+/)?(?:reels?|p)/([\w-]+)", href)
+            if match:
+                seen.add("https://www.instagram.com/reel/"+match[1])
         same = same+1 if size == len(seen) else 0
         if same >= 5:
+            print("Monitor result: records and baseline matches",len(seen),len(baseline & seen))
             if len(baseline) != 5 or not baseline <= seen:
                 raise RuntimeError("Submission history incomplete")
             return seen
-        links.last.scroll_into_view_if_needed(timeout=5000)
+        page.mouse.move(900, 620)
+        page.mouse.wheel(0, 790)
         page.wait_for_timeout(950)
     raise RuntimeError("History scan incomplete")
+
+
+
+def permission(body, author, candidates):
+    """Only auto-process complete decisions with explicit eligibility and exact scope.
+    Everything else goes to review, including ordinary window extensions.
+    """
+    if not author or re.search(r"bot|automated|assistant|^Content Rewards Support$", author, re.I):
+        return [], 0
+    text = " ".join(body.split())
+    match = re.fullmatch(
+        r"(?:(?:Hi|Hey|Hello) \w+[,!.] )?"
+        r"(?:(?:We(?: have|'ve)? approved (?:your|the) |(?:Your|The) )"
+        r"(?:one-time )?(?:late[- ]submission )?exception(?: (?:is|has been) approved)?)[.!] "
+        r"(?:We (?:have )?(?:verified|confirmed) (?:that )?)?(All 99 reels|The following reels) "
+        r"(?:meet|satisfy) all (?:original )?campaign (?:requirements|criteria),? including (?:the )?audience (?:requirements|criteria)[.!] "
+        r"(?:You (?:can|may) |Please )?submit (?:them |these reels )?(?:through|via|using) (?:the )?(?:original |normal |usual )?"
+        r"(?:campaign |submission )?forms? (?:before|by|until) (\d{4}-\d\d-\d\d \d\d:\d\d) UTC[.:!]?"
+        r"((?: https://(?:www\.)?instagram\.com/reel/[\w-]+/?)*)", text, re.I)
+    if not match or "approved" not in text.lower():
+        return [], 0
+    scope, until, links = match.groups()
+    deadline = datetime.strptime(until, "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc).timestamp()
+    if deadline <= time.time() + 30:
+        return [], 0
+    if scope.lower() == "all 99 reels" and not links:
+        return list(candidates), deadline
+    urls = [u.rstrip("/") + "/" for u in links.split()]
+    if scope.lower() == "the following reels" and urls and set(urls) <= candidates.keys():
+        return list(dict.fromkeys(urls)), deadline
+    return [], 0
+
+
+def process(ctx, frame, replies, key, candidates, seen):
+    from .submitter import _send, Blocked
+    approved, deadline = permission(*replies[-1], candidates)
+    if not approved:
+        print("Monitor result: private review needed")
+        return
+    if seen is None:
+        seen = history(ctx.new_page())
+    marker = f"<!-- cr-case-v1-{key} -->"
+    ledger = issues()
+    item, = [i for i in ledger if marker in (i["body"] or "")]
+    records = "\n".join(i["body"] or "" for i in ledger)
+    page = ctx.new_page()
+    for url in approved:
+        code = hashlib.sha256(url.encode()).hexdigest()
+        reservation = f"<!-- cr-attempt-{code} -->"
+        if reservation in records or url.rstrip("/") in seen:
+            continue
+        if time.time()+30 >= deadline or messages(frame) != replies:
+            break
+        # Reserve before any possible click, even across runner cancellation.
+        endpoint = "repos/{owner}/{repo}/issues/" + str(item["number"])
+        item["body"] += "\n" + reservation
+        saved = json.loads(gh("api", endpoint, "-X", "PATCH", "-f", "body="+item["body"]))
+        if reservation not in saved["body"]:
+            raise RuntimeError("Reservation missing")
+        try:
+            _send(page, candidates[url], url, deadline)
+        except Blocked:
+            alert("blocked-"+key, "Content Rewards submission needs review",
+                  "A form was unavailable or confirmation was unclear. Check submission history before retrying.")
+            return
+        seen.add(url.rstrip("/"))
+    if all(u.rstrip("/") in seen for u in approved):
+        alert("complete-"+key, "Content Rewards submission check complete",
+              "The verified set has submission records or confirmations. Review status is available in Content Rewards.")
 
 
 def run():
@@ -155,9 +230,12 @@ def run():
                   "A new message arrived. Open the support conversation to review it. A reply alone does not establish eligibility.")
         candidates = cohort("state/state.db")
         print("Monitor result: verified candidate set",len(candidates))
+        seen = None
         if os.environ.get("CHECK_HISTORY") == "workflow_dispatch":
             seen = history(ctx.new_page())
             print("Monitor result: historical matches",sum(url.rstrip("/") in seen for url in candidates))
+        if replies:
+            process(ctx, frame, replies, key, candidates, seen)
         browser.close()
 
 
@@ -167,6 +245,9 @@ if __name__ == "__main__":
     except Exception as exc:
         import traceback
         print("Support check failed:", type(exc).__name__, [f.lineno for f in traceback.extract_tb(exc.__traceback__) if f.filename.endswith("support.py")])
+        if os.environ.get("CHECK_HISTORY") == "schedule":
+            alert("access", "Content Rewards monitor needs attention",
+                  "The scheduled check could not finish. Check the latest Actions run and verify support access.")
         sys.exit(1)
 
 
