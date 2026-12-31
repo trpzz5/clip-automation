@@ -16,8 +16,16 @@ def conversation(page):
     if not launcher.count():
         launcher = page.get_by_role("button", name="Open chat", exact=True)
     print('Messenger launcher',launcher.count(),launcher.first.is_enabled() if launcher.count() else None)
+    print("Messenger UI", page.get_by_role("dialog").count(),launcher.first.is_visible(),
+          page.locator("button:visible").evaluate_all("""els=>els.map(e=>e.innerText.trim())
+          .filter(t=>/^(close|accept all|got it|dismiss|later|skip|continue|allow all|reject all|not now|maybe later|ok|i understand)$/i.test(t))"""))
     if launcher.count() and launcher.first.is_enabled():
-        launcher.first.click(timeout=12000)
+        try:
+            launcher.first.click(timeout=8000)
+        except Exception as e:
+            print('Messenger click', 'intercepts pointer events' in str(e), 'not visible' in str(e),
+                  launcher.first.evaluate("""el=>{let r=el.getBoundingClientRect();let x=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return [x?.tagName,x?.getAttribute('role'),x?.className?.toString().slice(0,55)]}"""))
+            raise
     else:
         page.get_by_text("Content Rewards Support", exact=True).first.click(timeout=12000)
     print("Support page reached")
