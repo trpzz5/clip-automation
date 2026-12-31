@@ -1,0 +1,46 @@
+# Added automatically after you approved it on 2026-12-31. Review anytime.
+name: Tesana Gaming Clips
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/c6d78679-30b0-4c8b-ae19-84b4a78f8ca6
+active: false
+games: []
+rules_text: '
+
+  Visit tesana.com and choose any game to play.
+
+  Record your own gameplay and turn the best moments into an engaging clip.
+
+  Tell viewers they can play the game on Tesana or that it is a free web game.
+
+  Creator requirements
+
+  Gaming creators who can record and edit engaging short-form gameplay from Tesana for TikTok or Instagram.
+
+  0
+
+  views'
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  required_hashtags: []
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 Tesana Gaming Clips on stream: {title}'
+added_by: finder
