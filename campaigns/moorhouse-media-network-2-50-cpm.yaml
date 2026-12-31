@@ -1,0 +1,78 @@
+# Added automatically after you approved it on 2026-12-31. Review anytime.
+name: MoorHouse Media Network - $2.50 CPM
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/d425dd80-81d0-41ca-8d1e-b9a91660fd62
+active: false
+games: []
+rules_text: '
+
+  Clip official August Moor reaction streams and podcast moments to earn $2.50 CPM (3,000-view payout trigger).
+
+  Mandatory Rules:
+
+  Submit live links within 30 minutes of publishing (pre-existing high-view posts will be rejected).
+
+  Watermark: Clearly legible white @AugustMoor text in a top corner at 10%–30% opacity.
+
+  Assets & Format: Use official Google Drive drops (primary source). If Drive hits download quota limits, click "Make a copy"
+  to your own Drive or pull directly from @AugustMoor on YouTube. 9:16 vertical only; no bulky solid-color top/bottom banners.
+
+  Traffic & Syndication: 100% organic traffic only (bot/low-engagement flags auto-reject). Cross-posting one edit across TikTok,
+  Shorts, and Reels is allowed; duplicate uploads on the same platform are prohibited.
+
+  Caption Tag Required: Tag my official handle in the post caption (@AugustMoor on TikTok / @AugustMoor on Instagram / @AugustMoor
+  on YouTube Shorts).
+
+  Content requirements
+
+  No reposted or recycled content
+
+  Creator requirements
+
+  Clip high-retention content from official reaction streams, podcasts, and Kick footage!
+
+  • Rate: 2.50CPM(250 cap) | Floor: 3,000 views
+
+   • Submission: Must submit link within 30 minutes of posting
+
+  • Platforms: TikTok, Reels, Shorts 
+
+  • Details: Native commercial toggle OK (no #ad in caption); mixed accounts OK; AI tools OK (no raw rips); 10%–30% opacity
+  watermark in Top-Left or Top-Right corner.
+
+  Join the portal, grab the assets, follow the watermark rules, and submit your live links to get paid!
+
+  Dos
+
+  Must feature a clean top-left or top-right corner watermark at 10–30% opacity (clearly legible, never washed out). Active
+  editing required (no raw or unedited re-uploads). Aggressive 3-second hook and accurate captions mandatory. Must tag @AugustMoor
+  in the post caption on TikTok, Instagram Reels, and YouTube Shorts.'
+sources:
+- https://www.youtube.com/@augustmoor
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags:
+  - '#ad'
+  required_mentions:
+  - '@AugustMoor'
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '🎮 MoorHouse Media Network - $2.50 CPM on stream: {title}'
+added_by: finder
