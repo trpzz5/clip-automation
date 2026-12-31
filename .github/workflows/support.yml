@@ -25,8 +25,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install playwright cryptography && python -m playwright install chromium --only-shell
-      - run: python -m clipper.support
+      - run: pip install playwright cryptography && python -m playwright install chromium
+      - run: xvfb-run -a python -m clipper.support
         env:
           STATE_DIR: state
           STATE_KEY: ${{ secrets.STATE_KEY }}
