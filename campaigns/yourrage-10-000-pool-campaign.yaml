@@ -1,0 +1,47 @@
+# Added automatically after you approved it on 2026-12-31. Review anytime.
+name: YourRAGE $10,000 Pool Campaign
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/0649d617-c731-43ea-a825-5860c7e2b59f
+active: true
+games: []
+rules_text: "\nCaption must include #YourRAGE\n29M\nviews\n\uFEFF\U0001F4B0 How Pool Campaigns Work\r\nPool campaigns don't\
+  \ use a fixed CPM. The campaign has a set budget (the pool), and every clipper gets a cut based on their share of the total\
+  \ qualified views.\r\nThe math\r\nIf your approved clips bring in 10% of all counted views in a $10K pool, you earn $1,000\
+  \ (before fees).\r\n* There's no fixed rate per 1K views. Your payout depends on how you perform compared to everyone else\
+  \ in the pool.\r\n* There's no individual payout cap. If your clips pull the most views, you take the biggest share.\r\n\
+  * Your effective CPM moves as the campaign goes on. The more total views the pool gets, the less each view is worth, so\
+  \ your share of views matters more than your raw view count.\r\nTrack it live\r\nYou can watch your share of the pool and\
+  \ estimated earnings update in real time on your dashboard. These are estimates until the pool closes, so your numbers will\
+  \ shift as other clippers post.\r\nWhen the pool ends\r\n1. All pending clips are reviewed.\r\n2. The pool is closed and\
+  \ final payouts are locked in.\r\n3. Payouts go through the standard 3-day hold before they're released.\r\nTips to maximise\
+  \ your cut\r\n* Post early. The sooner your clips go up, the longer they have to build views.\r\n* Volume and quality both\
+  \ count. More strong clips means a bigger share.\r\n* Only approved views count. Follow the campaign brief so your clips\
+  \ get approved."
+sources:
+- https://www.twitch.tv/yourragegaming/videos?filter=archives&sort=time
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  required_hashtags:
+  - '#YourRAGE'
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+  caption_must_include_any:
+  - yourragegaming
+caption_template: '🎮 yourragegaming on stream: {title}'
+added_by: finder
