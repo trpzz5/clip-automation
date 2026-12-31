@@ -2966,5 +2966,21 @@
   "title": "pips.orbs.world",
   "fits": false,
   "checked": "2026-12-31"
+ },
+ "20ae5155-1e57-4b6d-99a3-b3ec19c425a6": {
+  "title": "Logan Milano Private Campaign",
+  "fits": false,
+  "checked": "2026-12-31"
+ },
+ "90a254f2-0bb4-4ef0-9fab-0f75628f4433": {
+  "title": "Rods App Clipping",
+  "fits": false,
+  "checked": "2026-12-31"
+ },
+ "19859ab5-057c-4cff-847c-93155c896827": {
+  "title": "The Chris Heyn Show Clipping",
+  "fits": true,
+  "checked": "2026-12-31",
+  "issue": "https://github.com/trpzz5/clip-automation/issues/218"
  }
 }

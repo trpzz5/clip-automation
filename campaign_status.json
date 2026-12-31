@@ -1,53 +1,58 @@
 {
  "Arkheron - Early Access Live": {
-  "live": null,
-  "note": "submit button unavailable, reason not shown",
-  "checked": 1798697700.0418813
+  "live": false,
+  "note": "Submit unavailable",
+  "checked": 1798715867.4213233
  },
  "Freecash Christmas Road Trip \u2013 Clip the Chaos \ud83c\udf85\ud83d\ude90": {
   "live": false,
-  "note": "Out of budget since Dec 25",
-  "checked": 1798697700.0418882
+  "note": "Paused",
+  "checked": 1798715867.4213305
  },
  "Nogla $5,000 Clipping Campaign": {
   "live": false,
-  "note": "Out of budget since Dec 20",
-  "checked": 1798697700.0418997
+  "note": "Paused",
+  "checked": 1798715867.4213407
  },
  "$2,500 SkiiMaskTimmy Streamer Campaign": {
   "live": false,
-  "note": "Out of budget since Dec 1",
-  "checked": 1798697700.0419068
+  "note": "Paused",
+  "checked": 1798715867.4213488
  },
  "YourRAGE $7,500 Pool Campaign": {
-  "live": null,
-  "note": "submit button unavailable, reason not shown",
-  "checked": 1798697700.041939
+  "live": false,
+  "note": "Submit unavailable",
+  "checked": 1798715867.4213948
  },
- "_checked": 1798697700.041944,
+ "_checked": 1798715867.4214025,
  "$15,000 CORE GAMING Campaign": {
   "live": false,
   "note": "Paused",
-  "checked": 1798697700.0418591
+  "checked": 1798715867.4212964
  },
  "$15,000 Jynxzi Gaming Campaign": {
   "live": false,
-  "note": "Out of budget since Dec 18",
-  "checked": 1798697700.0418696
+  "note": "Paused",
+  "checked": 1798715867.421309
  },
  "Star Wars: Knights of the Old Republic \u2013 Remake": {
-  "live": null,
-  "note": "submit button unavailable, reason not shown",
-  "checked": 1798697700.041917
+  "live": false,
+  "note": "Submissions closed",
+  "checked": 1798715867.4213612
  },
  "$30,000 Lacy Pool Campaign": {
   "live": true,
-  "note": "",
-  "checked": 1798697700.0418756
+  "note": "link form available",
+  "checked": 1798715867.4213166
  },
  "Sydeon, QuarterJade & Masayoshi Gaming Campaign": {
   "live": true,
-  "note": "",
-  "checked": 1798697700.0419316
+  "note": "link form available",
+  "checked": 1798715867.421379
+ },
+ "YourRAGE $10,000 Pool Campaign": {
+  "live": true,
+  "note": "link form available",
+  "checked": 1798715867.4213874
  }
 }
