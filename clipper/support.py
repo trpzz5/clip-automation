@@ -123,6 +123,8 @@ def history(page):
             "SELECT post_url FROM clips WHERE id IN (578,416,418,410,577)")}
     page.goto("https://contentrewards.com/c/submissions",wait_until="domcontentloaded")
     page.wait_for_timeout(4000)
+    print("Monitor result: history filters",page.locator('button,[role=tab],h1,h2').evaluate_all("""els => els.map(e=>e.innerText.trim()).filter(t=>/^(all|pending|approved|rejected|submitted|submissions|in review|archived|show more|load more|next|filters?)[ (0-9)]*$/i.test(t))"""))
+    print("Monitor result: totals",re.findall(r"\b\d+ (?:submissions|clips|results|videos)\b",page.locator('body').inner_text(),re.I)[:3])
     links = page.locator('a[href*="instagram.com/"]')
     links.first.wait_for(state="attached")
     seen = set()
@@ -136,11 +138,13 @@ def history(page):
         same = same+1 if size == len(seen) else 0
         if same >= 5:
             print("Monitor result: records and baseline matches",len(seen),len(baseline & seen))
+            with sqlite3.connect("file:state/state.db?mode=ro",uri=True) as db:
+                print("Monitor result: reference positions", [v[0].rstrip("/") in seen for v in db.execute("SELECT post_url FROM clips WHERE id IN (410,416,418,577,578) ORDER BY id")])
             if len(baseline) != 5 or not baseline <= seen:
                 raise RuntimeError("Submission history incomplete")
             return seen
         page.mouse.move(900, 620)
-        page.mouse.wheel(0, 790)
+        page.mouse.wheel(0, 600)
         page.wait_for_timeout(950)
     raise RuntimeError("History scan incomplete")
 
