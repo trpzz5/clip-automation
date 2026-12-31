@@ -1,5 +1,7 @@
 # ClipAutomation
 
+> **Submission repair, 31 December 2026.** Publishing is paused. The safeguards in [Submission checks](SUBMISSION.md) supersede the automatic posting instructions below. Manual posting also requires review.
+
 Clips approved streams for paid clipping campaigns, posts them as Instagram Reels on **@noirplayxd**, and
 submits each reel to its campaign on **Content Rewards**. It runs **in the cloud (GitHub Actions)**, so your PC
 can be off.

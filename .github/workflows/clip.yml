@@ -10,7 +10,7 @@ on:
         description: "auto = post for real, dry_run = make clips only, check = test logins, find = look for new campaigns now"
         default: dry_run
         type: choice
-        options: [dry_run, auto, check, find]
+        options: [dry_run, auto, check, find, forms]
       post_now:
         description: "Optional: post the next clip of this campaign right away (part of its name, e.g. SkiiMaskTimmy)"
         default: ""
@@ -59,13 +59,17 @@ jobs:
         run: |
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
+      - name: Check campaign forms without publishing
+        if: env.CLIP_MODE == 'forms'
+        run: python -u run.py forms
       - name: Run pipeline
+        if: env.CLIP_MODE != 'forms'
         run: |
           mkdir -p state/logs
           python -u run.py run 2>&1 | tee state/logs/last_run.log
           exit ${PIPESTATUS[0]}
       - name: Save progress
-        if: always()
+        if: always() && env.CLIP_MODE != 'forms'
         run: |
           cd state
           rm -f *.tmp
@@ -74,7 +78,8 @@ jobs:
           git add -A
           git commit -q -m "state $(date -u +%FT%TZ)" || echo "nothing to save"
           # merge in posting records the PC may have added meanwhile (pc_posts.jsonl), then push
-          for i in 1 2 3; do git pull -q --rebase origin state && git push -q origin HEAD:state && break; sleep 5; done
+          for i in 1 2 3; do git pull -q --rebase origin state && git push -q origin HEAD:state && exit 0; sleep 5; done
+          exit 1
       - name: Alert me if something failed (and close the alert once fixed)
         if: always() && env.CLIP_MODE == 'auto'
         run: |
@@ -90,7 +95,7 @@ jobs:
             else
               echo "alert #$open already open; not notifying again"
             fi
-          elif [ -n "$open" ]; then
+          elif [ -n "$open" ] && grep -q "Content Rewards confirmed submission" state/logs/last_run.log; then
             gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "✅ Working again — this run succeeded: $url"
           fi
   timer:

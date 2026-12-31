@@ -138,6 +138,11 @@ def build(game: str | None, info: dict, transcript: str, rules, campaign: dict |
         else:
             body = tpl.format(title=clean_title)
 
+    if (campaign or {}).get("eligible_ranges"):
+        uploader = (info.get("uploader") or info.get("channel") or "").lower()
+        if uploader not in {x.lower() for x in campaign["eligible_ranges"]}:
+            raise ValueError("No matching campaign creator")
+        campaign = dict(campaign, caption_mention=uploader)
     any_of = (campaign or {}).get("caption_mention") or (rules.caption_must_include_any[:1])
     if any_of and isinstance(any_of, str):
         any_of = [any_of]
@@ -146,7 +151,7 @@ def build(game: str | None, info: dict, transcript: str, rules, campaign: dict |
     parts.append(body)
     if (campaign or {}).get("credit_streamer") and (info.get("uploader") or info.get("channel")):
         parts.append(f"🎙️ {info.get('uploader') or info.get('channel')}")
-    if any_of and not any(x.lower() in body.lower() for x in rules.caption_must_include_any):
+    if any_of and not (campaign or {}).get("eligible_ranges") and not any(x.lower() in body.lower() for x in rules.caption_must_include_any):
         parts.append("🎙️ " + " & ".join(any_of))
     parts += rules.caption_must_include
     if credit:

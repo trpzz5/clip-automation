@@ -99,7 +99,9 @@ def post_reel(video_path: str, caption: str, token: str, video_url: str | None =
     pub = _call("POST", f"{_graph(token)}/{API_VERSION}/{user_id}/media_publish",
                 {"creation_id": c["id"], "access_token": token})
     info = _call("GET", f"{_graph(token)}/{API_VERSION}/{pub['id']}", {"fields": "permalink", "access_token": token})
-    return info.get("permalink") or f"https://www.instagram.com/reel/{pub['id']}/"
+    if not info.get("permalink"):
+        raise IGError(f"Published media {pub['id']} needs permalink reconciliation")
+    return info["permalink"]
 
 
 def recent_media_views(token: str, limit: int = 50) -> dict[str, int]:

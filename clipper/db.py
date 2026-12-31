@@ -18,7 +18,7 @@ class DB:
         cols = {r[1] for r in self.con.execute("PRAGMA table_info(clips)")}
         for col, typ in (("views", "INTEGER"), ("min_views", "INTEGER"), ("views_checked", "REAL"),
                          ("submitted", "REAL"), ("submit_error", "TEXT"), ("style", "TEXT"),
-                         ("priority", "INTEGER")):
+                         ("priority", "INTEGER"), ("submission_pending", "INTEGER DEFAULT 0")):
             if col not in cols:
                 self.con.execute(f"ALTER TABLE clips ADD COLUMN {col} {typ}")
         self.con.commit()
@@ -85,9 +85,16 @@ class DB:
                              (campaign, video_url)).fetchone()[0]
         return n >= per_video
 
+    def begin_publication(self, clip_id):
+        cur = self.con.execute("UPDATE clips SET status='publishing', submission_pending=1 "
+                               "WHERE id=? AND status='ready'", (clip_id,))
+        if cur.rowcount != 1:
+            raise RuntimeError("Clip already claimed or no longer ready")
+        self.con.commit()
+
     def mark_submitted(self, clip_id, error=None):
-        self.con.execute("UPDATE clips SET submitted=?, submit_error=? WHERE id=?",
-                         (None if error else time.time(), error, clip_id))
+        self.con.execute("UPDATE clips SET submitted=?, submit_error=?, submission_pending=? WHERE id=?",
+                         (None if error else time.time(), error, int(error is not None), clip_id))
         self.con.commit()
 
     def last_post_by_campaign(self) -> dict:

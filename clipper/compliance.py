@@ -55,6 +55,6 @@ def check(clip_path: str, caption: str, transcript: str, rules: Rules, has_capti
         problems.append("campaign requires subtitles but none were available")
     if len(caption) > 2200:
         problems.append("caption over Instagram's 2200 character limit")
-    if len(re.findall(r"#\w+", caption)) > 30:
-        problems.append("more than 30 hashtags")
+    if len(re.findall(r"#\w+", caption)) > 5:
+        problems.append("more than 5 hashtags")
     return problems

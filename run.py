@@ -36,7 +36,8 @@ for _s in (sys.stdout, sys.stderr):  # emoji in titles/captions must not crash W
         pass
 
 from clipper import captions, cloud, compliance, facecam, finder, highlights, igapi, creators, motion, picker, poster, render, sources, submitter, subtitles, viral  # noqa: E402
-from clipper.db import DB  # noqa: E402
+from clipper.db import DB
+from clipper import review  # noqa: E402
 from clipper.rules import Rules, build_rules  # noqa: E402
 
 
@@ -369,8 +370,8 @@ def _status() -> dict:
 
 
 def campaign_paused(name: str) -> bool:
-    """True only when Content Rewards itself says the campaign is paused / out of budget / ended."""
-    return _status().get(name, {}).get("live") is False
+    """Block unconfirmed campaigns in the cloud."""
+    return cloud.IS_CLOUD and _status().get(name, {}).get("live") is not True
 
 
 def refresh_campaign_status(cfg, camps: list[dict]) -> None:
@@ -400,7 +401,7 @@ def refresh_campaign_status(cfg, camps: list[dict]) -> None:
         r = res.get(url) or {"live": None, "note": "not checked"}
         before = st.get(name, {}).get("live")
         st[name] = {"live": r["live"], "note": r["note"], "checked": time.time()}
-        word = {True: "live", False: "PAUSED", None: "unknown (treated as live)"}[r["live"]]
+        word = {True: "live", False: "PAUSED", None: "unknown (blocked)"}[r["live"]]
         changed = "  <- changed" if before is not None and before != r["live"] else ""
         print(f"  {name[:45]}: {word}{(' - ' + r['note']) if r['note'] else ''}{changed}")
     st["_checked"] = time.time()
@@ -532,6 +533,9 @@ def _stock_campaign(cfg, db, camp, rules) -> None:
 # ---------------- posting & tracking ----------------
 
 def post_ready(cfg, db: DB) -> None:
+    if cfg.get("publishing_paused", True) or cfg.get("_publication_attempted"):
+        print("Posting paused or already attempted")
+        return
     if cfg.get("mode") != "auto":
         print("\nmode is dry_run: nothing posted. Review output/ then set mode: auto in config.yaml.")
         return
@@ -547,6 +551,12 @@ def post_ready(cfg, db: DB) -> None:
             except Exception as e:
                 print(f"\nInstagram API still blocked ({str(e)[:90]}); the PC keeps posting for now")
                 return
+    # Only new publication attempts set this flag. Historical posts are never replayed.
+    pending = db.con.execute("SELECT id FROM clips WHERE submission_pending=1 LIMIT 1").fetchone()
+    if pending:
+        cfg.setdefault("_alerts", []).append(f"Unresolved submission for clip {pending[0]}. Posting suspended.")
+        return
+    reviews = cfg.get("reviewed_clips") or {}
     posted = 0
     all_camps = {}
     for path in glob.glob(os.path.join(ROOT, "campaigns", "*.yaml")):  # include inactive/ended ones for lookup
@@ -557,14 +567,17 @@ def post_ready(cfg, db: DB) -> None:
     while posted < cfg["max_posts_per_run"]:
         queue = []
         for clip_id, campaign, path, caption in db.ready():
-            if campaign_ended(all_camps.get(campaign)) or (campaign in all_camps and not all_camps[campaign].get("active")):
+            if campaign not in all_camps or not all_camps[campaign].get("active"):
+                continue
+            if campaign_ended(all_camps[campaign]):
                 db.mark(clip_id, "expired")  # campaign over or switched off: posting would earn nothing
                 if path.startswith("release:") and cloud.IS_CLOUD:
                     cloud.delete_clip(path[8:])
                 continue
             if campaign_paused(campaign):
                 continue  # paused on Content Rewards (e.g. out of budget): keep the clip for when it resumes
-            queue.append((clip_id, campaign, path, caption))
+            if str(clip_id) in reviews:
+                queue.append((clip_id, campaign, path, caption))
         if not queue:
             break
         # Rotate: the campaign that posted least recently goes next; Creative Commons (unpaid) clips last.
@@ -601,48 +614,64 @@ def post_ready(cfg, db: DB) -> None:
         if not os.path.exists(path):
             db.mark(clip_id, "error")
             continue
+        camp = all_camps[campaign]
+        cfg["_publication_attempted"] = True
+        if not cfg.get("auto_submit") or cfg.get("poster") != "api" or not cloud.IS_CLOUD or cfg.get("_local_submit"):
+            raise submitter.Blocked("Verified submission requires cloud mode with auto_submit")
+        row = db.con.execute('SELECT video_url,start,"end",caption FROM clips WHERE id=?', (clip_id,)).fetchone()
+        window_seconds = review.validate(camp, cfg, row, path, reviews[str(clip_id)])
+        sf = cloud.rewards_storage_state_path()
+        if not sf:
+            raise submitter.Blocked("Missing Content Rewards session")
+        try:
+            target = camp["campaign_url"]
+            state = submitter.campaign_states([target], sf)[target]
+            if state["live"] is not True:
+                raise submitter.Blocked(state["note"])
+            cloud.save_rewards_storage_state(sf)
+        finally:
+            if os.path.exists(sf):
+                os.remove(sf)
         print(f"posting clip {clip_id} ({campaign})")
         try:
-            if cfg.get("poster") == "api":
-                token = cloud.instagram_token() if cloud.IS_CLOUD else os.environ.get("IG_TOKEN")
-                if not token:
-                    raise RuntimeError("No Instagram API token (IG_TOKEN secret) available")
-                stored = db.con.execute("SELECT path FROM clips WHERE id=?", (clip_id,)).fetchone()[0]
-                public = None
-                if stored.startswith("release:") and os.environ.get("GITHUB_REPOSITORY"):
-                    public = (f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/"
-                              f"{cloud.CLIP_RELEASE}/{stored[8:]}")
-                url = igapi.post_reel(path, caption, token, video_url=public)
-            else:
-                url = poster.post_reel(path, caption, os.path.join(ROOT, cfg["browser_profile_dir"]),
-                                       cfg.get("headless", False), cfg.get("instagram_username"),
-                                       os.path.join(ROOT, "logs"))
+            token = cloud.instagram_token() if cloud.IS_CLOUD else os.environ.get("IG_TOKEN")
+            if not token:
+                raise RuntimeError("No Instagram API token (IG_TOKEN secret) available")
+            stored = db.con.execute("SELECT path FROM clips WHERE id=?", (clip_id,)).fetchone()[0]
+            public = None
+            if stored.startswith("release:") and os.environ.get("GITHUB_REPOSITORY"):
+                public = (f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/"
+                          f"{cloud.CLIP_RELEASE}/{stored[8:]}")
+            account = igapi.me(token).get("username", "")
+            if account.lower() != cfg["instagram_username"].lower():
+                raise submitter.Blocked("Instagram account mismatch")
+            db.begin_publication(clip_id)
+            deadline = time.time() + window_seconds
+            url = igapi.post_reel(path, caption, token, video_url=public)
             db.mark(clip_id, "posted", url)
             posted += 1
             print(f"  posted {url or '(set instagram_username in config.yaml to capture links)'}")
+            state_file = None
+            try:
+                state_file = cloud.rewards_storage_state_path()
+                if not state_file:
+                    raise submitter.Blocked("Missing Content Rewards session")
+                submitter.submit(os.path.join(ROOT, cfg["browser_profile_dir"]), True,
+                                 target, url, storage_state=state_file, deadline=deadline)
+            except Exception as e:
+                reason = str(e) if isinstance(e, submitter.Blocked) else type(e).__name__
+                db.mark_submitted(clip_id, reason)
+                cfg.setdefault("_alerts", []).append(f"Submission unconfirmed for {url}: {reason}")
+                return
+            finally:
+                if state_file and os.path.exists(state_file):
+                    os.remove(state_file)
+            db.mark_submitted(clip_id)
+            print("  Content Rewards confirmed submission")
             stored = db.con.execute("SELECT path FROM clips WHERE id=?", (clip_id,)).fetchone()[0]
             if stored.startswith("release:"):
                 cloud.delete_clip(stored[8:])
-            camp = all_camps.get(campaign)
-            if camp and camp.get("campaign_url") and cfg.get("auto_submit", True):
-                try:
-                    use_saved = cloud.IS_CLOUD and not cfg.get("_local_submit")
-                    state_file = cloud.rewards_storage_state_path() if use_saved else None
-                    if use_saved and not state_file:
-                        raise RuntimeError("No Content Rewards session (CR_STATE secret) available")
-                    submitter.submit(os.path.join(ROOT, cfg["browser_profile_dir"]), cfg.get("headless", False),
-                                     camp["campaign_url"], url or "", caption, os.path.join(ROOT, "logs"),
-                                     storage_state=state_file)
-                    if state_file:
-                        cloud.save_rewards_storage_state(state_file)
-                        os.remove(state_file)
-                    db.mark_submitted(clip_id)
-                    print("  submitted to campaign")
-                except Exception as e:
-                    db.mark_submitted(clip_id, str(e)[:300])
-                    cfg.setdefault("_alerts", []).append(f"submit failed for {url}: {e}")
-                    print(f"  SUBMIT FAILED - submit this link by hand within 30 min: {url}")
-                    print(f"    reason: {e}")
+            return
         except Exception as e:
             print(f"  post failed: {e}")
             cfg.setdefault("_alerts", []).append(f"post failed: {e}")
@@ -959,12 +988,14 @@ def daily_report(cfg, db: DB) -> None:
         s = st.get(c["name"], {})
         if campaign_ended(c):
             word = f"ended {c.get('ends')}"
+        elif s.get("live") is None:
+            word = "⚠️ unknown — posting blocked"
         elif s.get("live") is False:
             word = f"⏸️ paused on Content Rewards ({s.get('note', '')}) - not posting it until it's live again"
         elif not can_make_here(cfg, c):
             word = "⏸️ needs YouTube access (YT_COOKIES secret) to make clips"
         else:
-            word = "✅ live"
+            word = "Form available — clip review required"
         ready = sum(1 for r in db.ready() if r[1] == c["name"])
         lines.append(f"- {c['name']}: {word} · {ready} clips ready")
     lines += ["", "_Nothing to do unless something above says ⚠️. This comment is posted automatically every "
@@ -1119,6 +1150,36 @@ def main():
     cfg = load_cfg()
     os.makedirs(os.path.join(ROOT, "logs"), exist_ok=True)
     db = DB(os.path.join(cloud.STATE_DIR or ROOT, "state.db"))
+    if cmd == "review" and len(args) == 4:
+        # Print a review template only. Never authorize publication here.
+        cid, path = args[2:]
+        row = db.con.execute('SELECT video_url,start,"end",caption FROM clips WHERE id=? AND status=\'ready\'',
+                             (int(cid),)).fetchone()
+        if not row:
+            raise SystemExit("Ready clip not found")
+        camp = next(c for c in load_campaigns(cfg) if c["name"] == args[1])
+        camp.pop("_file")
+        camp.pop("_rules")
+        if not db.con.execute("SELECT 1 FROM clips WHERE id=? AND campaign=?", (cid, camp["name"])).fetchone():
+            raise SystemExit("Wrong campaign")
+        print(yaml.safe_dump({cid: dict(source=row[0], creator="", expires=0, minutes=0, criteria_verified=False,
+                                       fingerprint=review.fingerprint(camp, row, path, cfg["instagram_username"]))}))
+        return
+    if cmd == "forms":
+        sf = cloud.rewards_storage_state_path()
+        if not sf:
+            raise SystemExit("Missing Content Rewards session")
+        try:
+            camps = [c for c in load_campaigns(cfg) if not campaign_ended(c) and c.get("campaign_url")]
+            states = submitter.campaign_states([c["campaign_url"] for c in camps], sf)
+            for c in camps:
+                state = states[c["campaign_url"]]
+                print(c["name"], state["live"], state["note"])
+            if not any(r["live"] for r in states.values()):
+                raise SystemExit("No usable submission forms")
+        finally:
+            os.remove(sf)
+        return
     if cmd == "login":
         poster.login(os.path.join(ROOT, cfg["browser_profile_dir"]))
     elif cmd == "login-rewards":

@@ -1,3 +1,6 @@
+# Incident pause applies to all posting paths, including post_now.
+publishing_paused: true
+reviewed_clips: {}
 # Global settings for the clip pipeline.
 
 # dry_run: clips are made and checked, but nothing is posted (check output/ first).

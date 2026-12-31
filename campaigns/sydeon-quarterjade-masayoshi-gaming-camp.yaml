@@ -36,10 +36,17 @@ rules:
   - nigger
   - porn
   - nsfw
-  min_views_for_payout: 1000
+  min_views_for_payout: 10000
   caption_must_include_any:
   - masayoshi
   - quarterjade
   - sydeon
-caption_template: '🎮 masayoshi on stream: {title}'
+caption_template: '{title}'
+credit_streamer: true
+brief_url: https://reachclipping.whop.site/brief/h1VGiW6kjHcarS5gnkNbXxsJ
+# Only the specified Dec 21, 7 PM EST event VODs, Fortnite gameplay.
+eligible_ranges:
+  Sydeon: [2040, null]
+  QuarterJade: [2750, 9345]
+  Masayoshi: [1610, 9270]
 added_by: finder
