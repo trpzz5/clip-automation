@@ -109,6 +109,23 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       JOB_START: ${{ needs.run.outputs.start }}
     steps:
+      - uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          sparse-checkout: clipper
+          persist-credentials: false
+      - name: Check for delayed support runs during the timer wait
+        continue-on-error: true
+        env:
+          CR_SUPPORT_PAUSED: ${{ vars.CR_SUPPORT_PAUSED }}
+        run: |
+          start=${JOB_START:-$(date +%s)}
+          for offset in 0 900 1800 2700; do
+            wait=$(( start + offset - $(date +%s) ))
+            if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
+            if [ "$(date +%s)" -ge "$(( start + 3300 ))" ]; then break; fi
+            python3 clipper/support_timer.py || echo "::warning::Support backup check failed"
+          done
       - name: Schedule the next run
         run: |
           [ -z "$JOB_START" ] && JOB_START=$(date +%s)
@@ -134,4 +151,3 @@ jobs:
           done
           echo "::error::Backup dispatch failed. Hourly schedule remains enabled."
           exit 1
-

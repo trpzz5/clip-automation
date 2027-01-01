@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "8,23,38,53 * * * *"
   workflow_dispatch:
+    inputs:
+      backup:
+        description: Check messages only, as for scheduled runs
+        type: boolean
+        default: false
 permissions:
   contents: read
   issues: write
@@ -33,11 +38,8 @@ jobs:
       - run: pip install playwright cryptography pyyaml && python -m playwright install chromium
       - run: xvfb-run -a python -m clipper.support
         env:
-          CHECK_HISTORY: ${{ github.event_name }}
+          CHECK_HISTORY: ${{ inputs.backup && 'schedule' || github.event_name }}
           STATE_DIR: state
           STATE_KEY: ${{ secrets.STATE_KEY }}
           CR_STATE: ${{ secrets.CR_STATE }}
           GH_TOKEN: ${{ github.token }}
-
-
-
