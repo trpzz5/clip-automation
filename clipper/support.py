@@ -51,13 +51,19 @@ def conversation(page):
 
 
 def messages(frame):
-    parts = frame.get_by_role("article").evaluate_all("""els => els.map(el => {
-        const body = [...el.querySelectorAll('[data-testid="paragraph-block"]')]
-            .map(p => p.innerText.trim()).join('\\n');
-        const labels = el.innerText.slice(el.innerText.lastIndexOf(body.split('\\n').at(-1))+
-            body.split('\\n').at(-1).length).split('\\n').filter(s => s.includes(' • '));
-        return [body || (el.querySelector('img,video') ? '[attachment]' : ''),
-                labels.length ? labels[0].split(' • ')[0].trim() : ''];
+    parts = frame.get_by_role("article").evaluate_all(r"""els => els.map(el => {
+        // Both rich messages and plain agent replies have an author/time footer.
+        const lines = el.innerText.split('\n').map(x=>x.trim()).filter(Boolean);
+        const footer = lines.findLastIndex(s => s.includes(' • ') &&
+            !/^(?:not seen yet|seen|sent|delivered|unread)\s*•/i.test(s));
+        const author = footer >= 0 ? lines[footer].split(' • ')[0].trim() : '';
+        const body = footer > 0 ? lines.slice(0,footer).join('\n') :
+            [...el.querySelectorAll('[data-testid="paragraph-block"]')]
+            .map(p => p.innerText.trim()).join('\n');
+        if (!body && !el.querySelector('img,video') &&
+            el.querySelector('[data-testid="conversation-comment-container"]') && lines.length)
+            throw Error('Unrecognized message layout');
+        return [body || (el.querySelector('img,video') ? '[attachment]' : ''),author];
     })""")
     start = [i for i,(body,author) in enumerate(parts)
              if "I can provide all 99 links" in body and "Could you reopen" in body]
@@ -233,12 +239,13 @@ def run():
         frame, _ = conversation(ctx.new_page())
         replies = messages(frame)
         print("Monitor result: inbound messages", len(replies))
-        if not replies:
-            issues()
-        for index, (body, author) in enumerate(replies):
-            key = hashlib.sha256(f"{index}-{body}".encode()).hexdigest()
+        if replies:
+            # One alert for the latest state, even if several replies arrived together.
+            key = hashlib.sha256(f"{len(replies)-1}-{replies[-1][0]}".encode()).hexdigest()
             alert(key, "Content Rewards support replied",
-                  "A new message arrived. Open the support conversation to review it. A reply alone does not establish eligibility.")
+                  "New messages are available. Open the support conversation to review them. A reply alone does not establish eligibility.")
+        else:
+            issues()
         candidates = cohort("state/state.db")
         print("Monitor result: verified candidate set",len(candidates))
         seen = None
@@ -260,6 +267,3 @@ if __name__ == "__main__":
             alert("access", "Content Rewards monitor needs attention",
                   "The scheduled check could not finish. Check the latest Actions run and verify support access.")
         sys.exit(1)
-
-
-

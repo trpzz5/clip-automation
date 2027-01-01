@@ -35,6 +35,18 @@ class Submission(unittest.TestCase):
         page.route("**/*", lambda route: route.fulfill(content_type="text/html", body=html))
         return page
 
+    def test_plain_support_reply(self):
+        from clipper import support
+        page = self.fixture("""<meta charset=utf-8><article><div data-testid="paragraph-block">Could you reopen I can provide all 99 links</div>
+            <div>Owner • 6h</div><div>Not seen yet • 6h</div></article>
+            <article aria-label="Content Rewards Support says…"><div data-testid="conversation-comment-container">
+            <div>Passed to a teammate.</div><div>Content Rewards Support • 4h</div><div>Not seen yet • 4h</div></div></article>""")
+        page.goto(URL)
+        self.assertEqual(support.messages(page),[("Passed to a teammate.","Content Rewards Support")])
+        page.get_by_text("Not seen yet • 4h").evaluate("e=>e.innerText='Seen • 5h'")
+        self.assertEqual(support.messages(page),[("Passed to a teammate.","Content Rewards Support")])
+
+
     def test_exact_link(self):
         page = self.fixture(HTML)
         cr._send(page, URL, REEL, time.time()+60)
