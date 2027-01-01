@@ -26,6 +26,7 @@ import time
 import traceback
 
 import yaml
+from clipper import clearance
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
@@ -108,9 +109,20 @@ def process_clip(cfg, db, *, label, rules: Rules, info, cues, start, end, game=N
         seg = sources.download_segment(url, start, end, folder)
         srt, transcript = None, ""
         out = os.path.join(folder, "clip.mp4")
+        paid = bool((campaign or {}).get("campaign_url"))
+        watermark = (campaign or {}).get("watermark")
+        if paid and cfg.get("reel_style", "standout") != "standout":
+            raise ValueError("Paid clips require the disclosure renderer")
         overlay = (campaign or {}).get("overlay_image")
         overlay_path = os.path.join(ROOT, overlay) if overlay else None
-        hook = viral.choose(campaign, f"{info['id']}_{int(start)}")
+        if watermark:
+            clearance.check_watermark(campaign, overlay_path)
+        if paid and overlay and not watermark:
+            raise ValueError("Specify the approved watermark asset and placement")
+        hook = viral.choose(campaign, str(info["id"])+"_"+str(int(start))) if not paid else {}
+        if paid:
+            # Never invent a reaction or CTA for a paid draft.
+            hook = {"screen": "", "caption": "", "hashtags": []}
         if cfg.get("reel_style", "standout") == "standout":
             # Stand-out format: cold open on the peak, facecam on top (or zoomed gameplay), word-by-word captions.
             info_m = compliance.media_info(seg)
@@ -122,8 +134,9 @@ def process_clip(cfg, db, *, label, rules: Rules, info, cues, start, end, game=N
             if (campaign or {}).get("single_frame"):
                 # Use only the creator camera. Never stack gameplay beneath it.
                 lay = render.layout(False, False)
-                if cam:
-                    lay["mode"] = "portrait"
+                if not cam:
+                    raise ValueError("Creator camera missing. Single-frame cut needs review")
+                lay["mode"] = "portrait"
             if cfg.get("motion_check", True):
                 # The reel's lower half must show live gameplay / IRL action - not chat, a menu, a scoreboard,
                 # a black/loading screen or a still scene (those reels got almost no views).
@@ -154,7 +167,7 @@ def process_clip(cfg, db, *, label, rules: Rules, info, cues, start, end, game=N
             print(f"    style: layout {lay['mode']} ({'facecam on top' if cam else 'no facecam found'}), "
                   f"cold open {'yes' if cold is not None else 'no'}, captions {'yes' if words else 'no speech'}")
             render.render_reel(seg, out, facecam=cam, cold_open_at=cold, ass_name=ass,
-                               overlay_png=overlay_path, lay=lay)
+                               overlay_png=overlay_path, lay=lay, paid=paid, watermark=watermark)
             srt = ass if words else None
         else:
             has_hook = cfg.get("hook_text", True) and viral.prepare_text_files(folder, hook["screen"])
@@ -566,7 +579,7 @@ def post_ready(cfg, db: DB) -> None:
         print("Posting paused or already attempted")
         return
     if cfg.get("mode") != "auto":
-        print("\nmode is dry_run: nothing posted. Review output/ then set mode: auto in config.yaml.")
+        print("Dry run. No posting.")
         return
     if cloud.IS_CLOUD and not cfg.get("post_in_cloud", True) and not cfg.get("_local_submit"):
         marker = os.path.join(cloud.STATE_DIR, "cloud_posting.on")
@@ -586,6 +599,14 @@ def post_ready(cfg, db: DB) -> None:
         cfg.setdefault("_alerts", []).append(f"Unresolved submission for clip {pending[0]}. Posting suspended.")
         return
     reviews = cfg.get("reviewed_clips") or {}
+    if cloud.IS_CLOUD:
+        # Never take authorization evidence from public repo config or comments.
+        private = json.loads(os.environ.get("CLIP_REVIEW_JSON") or "{}")
+        reviews = private.get("reviewed_clips") or {}
+        cfg["verified_audience"] = private.get("verified_audience")
+        if not reviews:
+            print("Private clip approval missing. No publication.")
+            return
     posted = 0
     all_camps = {}
     for path in glob.glob(os.path.join(ROOT, "campaigns", "*.yaml")):  # include inactive/ended ones for lookup
@@ -607,10 +628,10 @@ def post_ready(cfg, db: DB) -> None:
                 continue  # paused on Content Rewards (e.g. out of budget): keep the clip for when it resumes
             if all_camps[campaign].get("source_hold"):
                 continue
-            if str(clip_id) in reviews or review.automated_window(all_camps[campaign]):
+            if str(clip_id) in reviews and reviews[str(clip_id)].get("expires",0)>time.time():
                 queue.append((clip_id, campaign, path, caption))
         if not queue:
-            print("No reviewed or automatically eligible reels in the live queue.")
+            print("No reviewed reels in the live queue.")
             break
         # Rotate: the campaign that posted least recently goes next; Creative Commons (unpaid) clips last.
         last = db.last_post_by_campaign()
@@ -652,17 +673,21 @@ def post_ready(cfg, db: DB) -> None:
             raise submitter.Blocked("Verified submission requires cloud mode with auto_submit")
         row = db.con.execute('SELECT video_url,start,"end",caption FROM clips WHERE id=?', (clip_id,)).fetchone()
         proof = reviews.get(str(clip_id))
-        automatic = proof is None
-        if automatic:
-            proof = review.auto_review(camp, cfg, row, path)
         window_seconds = review.validate(camp, cfg, row, path, proof)
+        clearance.editorial(camp, cfg, row, path, proof)
+        conflict = db.con.execute("""SELECT 1 FROM clips WHERE id<>? AND
+            (posted IS NOT NULL OR status='publishing') AND
+            ((video_url=? AND start<? AND "end">?) OR caption=?) LIMIT 1""",
+            (clip_id,row[0],row[2],row[1],row[3])).fetchone()
+        if conflict:
+            raise submitter.Blocked("Overlapping footage or duplicate caption")
         sf = cloud.rewards_storage_state_path()
         if not sf:
             raise submitter.Blocked("Missing Content Rewards session")
         try:
             target = camp["campaign_url"]
-            if automatic:
-                finder.verify_simple(camp, sf)
+            if clearance.snapshot(camp, sf) != proof["live_brief_sha256"]:
+                raise submitter.Blocked("Brief changed. Review again before publishing")
             state = submitter.campaign_states([target], sf)[target]
             if state["live"] is not True:
                 raise submitter.Blocked(state["note"])
@@ -676,16 +701,14 @@ def post_ready(cfg, db: DB) -> None:
             if not token:
                 raise RuntimeError("No Instagram API token (IG_TOKEN secret) available")
             stored = db.con.execute("SELECT path FROM clips WHERE id=?", (clip_id,)).fetchone()[0]
-            public = None
-            if stored.startswith("release:") and os.environ.get("GITHUB_REPOSITORY"):
-                public = (f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/"
-                          f"{cloud.CLIP_RELEASE}/{stored[8:]}")
             account = igapi.me(token).get("username", "")
             if account.lower() != cfg["instagram_username"].lower():
                 raise submitter.Blocked("Instagram account mismatch")
+            if proof["expires"] <= time.time():
+                raise submitter.Blocked("Expired review")
             db.begin_publication(clip_id)
             deadline = time.time() + window_seconds
-            url = igapi.post_reel(path, caption, token, video_url=public)
+            url = igapi.post_reel(path, caption, token)
             db.mark(clip_id, "posted", url)
             posted += 1
             print(f"  posted {url or '(set instagram_username in config.yaml to capture links)'}")
@@ -1013,14 +1036,17 @@ def daily_report(cfg, db: DB) -> None:
     # A newly created issue may not be indexed by GitHub search yet.
     by_number = {i["number"]: i for i in json.loads(issues.stdout) + cfg.get("_created_issues", [])}
     waiting = sorted(by_number.values(), key=lambda i: i["number"], reverse=True)
+    paused = cfg.get("publishing_paused",True) or os.environ.get("PUBLISHING_PAUSED")!="false"
+    lines.append("**Publishing paused.** Monitoring continues." if paused else "**Private per-reel clearance required.**")
+    lines.append("Stored files are drafts. Check disclosure, rights, originality, audience and draft approval before use.")
     lines += ["", "### Awaiting your decision", "Reply `approve` or `skip` on the individual campaign issue."]
     lines.extend(f"- #{i['number']} {i['title'].replace('@','')}" for i in waiting)
     if not waiting:
         lines.append("No open campaign invitations.")
     lines += ["", "### Publishing"]
-    if not cfg.get("reviewed_clips") and not any(review.automated_window(c) for c in load_campaigns(cfg)):
+    if not os.environ.get("CLIP_REVIEW_JSON"):
         lines.append("No clips cleared for publishing. Stored clips still require eligibility checks.")
-    if not cfg.get("verified_audience"):
+    if not cfg.get("verified_audience") and not os.environ.get("CLIP_REVIEW_JSON"):
         lines.append("Country distribution unverified. Campaigns requiring audience evidence are blocked.")
     lines.append(f"**Reels posted:** {len(rows)} (limit {cfg['max_posts_per_day']} a day)")
     per: dict[str, list] = {}
@@ -1052,12 +1078,11 @@ def daily_report(cfg, db: DB) -> None:
         elif not can_make_here(cfg, c):
             word = "⏸️ needs YouTube access (YT_COOKIES secret) to make clips"
         else:
-            word = ("Form available — automatic checks" if review.automated_window(c)
+            word = ("Form open — preparation only, editorial approval required" if review.automated_window(c)
                     else "Form available — clip review required")
         ready = sum(1 for r in db.ready() if r[1] == c["name"])
         lines.append(f"- {c['name']}: {word} · {ready} stored")
-    lines += ["", "_Nothing to do unless something above says ⚠️. This comment is posted automatically every "
-              "morning._"]
+    lines += ["", "_Joining a campaign never authorizes publication. Review held clips privately._"]
     body = "\n".join(lines)
     gh = lambda *a: subprocess.run(["gh", *a], capture_output=True, text=True)
     num = gh("issue", "list", "--label", "report", "--state", "open", "--json", "number", "--jq", ".[0].number"
@@ -1190,7 +1215,7 @@ def campaign_reply(issue: int, body: str) -> None:
         started = gh("workflow", "run", "clip.yml", "-f", "mode=dry_run").returncode == 0
     r = camp["rules"]
     when = "preparation requested; publishing requires verified campaign and clip criteria" if started else \
-        "clips start in the next hourly run"
+        "preparation pending eligibility checks. No publication authorized"
     msg = [
         f"✅ {'Already joined' if res['joined_before'] else 'Joined'} **{camp['name']}** and set it up (`{rel}`).", "",
         f"- **Status:** {('ACTIVE — ' + when) if camp['active'] else 'saved but NOT active (see warnings)'}",
@@ -1225,11 +1250,25 @@ def main():
         camp.pop("_rules")
         if not db.con.execute("SELECT 1 FROM clips WHERE id=? AND campaign=?", (cid, camp["name"])).fetchone():
             raise SystemExit("Wrong campaign")
-        print(yaml.safe_dump({cid: dict(source=row[0], creator="", expires=0, minutes=0, criteria_verified=False,
-                                       fingerprint=review.fingerprint(camp, row, path, cfg["instagram_username"]))}))
+        record = clearance.required_evidence(camp)
+        record.update(source=row[0], source_start=row[1], source_end=row[2], creator="", expires=0,
+                      minutes=0, criteria_verified=False,
+                      fingerprint=review.fingerprint(camp, row, path, cfg["instagram_username"]))
+        print(json.dumps({"reviewed_clips":{cid:record}}, indent=2))
+        return
+    if cmd == "brief-hash" and len(args)==2:
+        camp = next(c for c in load_campaigns(cfg) if c["name"] == args[1])
+        sf = cloud.rewards_storage_state_path() if cloud.IS_CLOUD else os.path.join(ROOT,"cr_state.json")
+        if not sf or not os.path.isfile(sf):
+            raise SystemExit("Private Content Rewards session required")
+        print(clearance.snapshot(camp,sf))
         return
     if cmd == "forms":
         if cloud.IS_CLOUD:
+            cloud._private_storage("probe.mp4")
+            print("Draft storage verified")
+            if cfg.get("publishing_paused") and os.environ.get("PUBLISHING_PAUSED")=="true":
+                print("Both publishing pauses verified")
             token = cloud.instagram_token()
             if not token or igapi.me(token)["username"].lower() != cfg["instagram_username"].lower():
                 raise SystemExit("Instagram account not verified")
@@ -1311,7 +1350,8 @@ def main():
         if cloud.IS_CLOUD:
             apply_pc_posts(db, cloud.STATE_DIR)
             apply_pc_clips(db, cloud.STATE_DIR)
-        replace_old_stock(cfg, db)
+        if not cfg.get("publishing_paused", True):
+            replace_old_stock(cfg, db)
         refresh_campaign_status(cfg, load_campaigns(cfg))   # skip campaigns that are paused / out of budget
         daily_find(cfg)
         try:

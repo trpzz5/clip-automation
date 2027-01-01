@@ -160,14 +160,27 @@ def build(game: str | None, info: dict, transcript: str, rules, campaign: dict |
         parts.append(v["cta"])
     # Required campaign tags always go in first; then the campaign's own topic tags, then game tags - no
     # duplicates, no catch-all tags, at most MAX_HASHTAGS hashtags in total.
-    req = rules.required_mentions + rules.required_hashtags
+    paid = bool((campaign or {}).get("campaign_url"))
+    req = []
+    for tag in rules.required_mentions + rules.required_hashtags:
+        if tag.lower() not in {x.lower() for x in req} and not (paid and tag.lower() == "#ad"):
+            req.append(tag)
+    if paid:
+        prefix = (campaign or {}).get("disclosure_prefix", "#Ad")
+        if not re.fullmatch(r"#ad(?: @[a-z0-9_.]+)?", prefix, re.I):
+            raise ValueError("Check paid campaign disclosure")
+        parts.insert(0, prefix)
     seen = {r.lower() for r in req}
+    if paid:
+        seen.add("#ad")
     extra = []
     for t in list(v.get("hashtags") or []) + tags:
         if t.lower() not in seen and t.lower() not in GENERIC_TAGS:
             seen.add(t.lower())
             extra.append(t)
-    n_hash = sum(1 for t in req if t.startswith("#"))
+    n_hash = sum(1 for t in req if t.startswith("#")) + sum(len(re.findall(r"#\w+", p)) for p in parts)
+    if paid and n_hash > MAX_HASHTAGS:
+        raise ValueError("Required tags conflict with disclosure and hashtag limit")
     extra = extra[: max(0, MAX_HASHTAGS - n_hash)]
     tag_line = " ".join(req + extra)
     if tag_line:
@@ -175,4 +188,6 @@ def build(game: str | None, info: dict, transcript: str, rules, campaign: dict |
     cap = "\n\n".join(p for p in parts if p)
     for w in rules.banned_words:
         cap = re.sub(r"\b" + re.escape(w) + r"\b", "*" * len(w), cap, flags=re.I)
+    if paid and (len(cap) > 2200 or not cap.lower().startswith("#ad")):
+        raise ValueError("Disclosure or required caption cannot be preserved")
     return cap[:2200]

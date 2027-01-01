@@ -39,6 +39,7 @@ jobs:
       YT_COOKIES: ${{ secrets.YT_COOKIES }}
       GH_TOKEN: ${{ github.token }}
       PYTHONIOENCODING: utf-8
+      CLIP_REVIEW_JSON: ${{ secrets.CLIP_REVIEW_JSON }}
       PUBLISHING_PAUSED: ${{ vars.PUBLISHING_PAUSED || 'true' }}
       CLIP_MODE: ${{ github.event.inputs.mode || 'auto' }}
       POST_NOW: ${{ github.event.inputs.post_now || '' }}
@@ -87,9 +88,7 @@ jobs:
           open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label alert --state open --json number --jq '.[0].number' 2>/dev/null)
           url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           if [ "${{ job.status }}" != "success" ]; then
-            tail -n 25 state/logs/last_run.log > tail.txt 2>/dev/null || echo "(no log)" > tail.txt
-            { echo "The hourly run failed: $url"; echo; echo "Last lines of the log:"; echo '```'; cat tail.txt; echo '```';
-              echo; echo "Common causes: Content Rewards or Instagram login expired. Reply here or ask Claude to fix it."; } > alert.md
+            echo "The cloud run needs attention. Check the run privately. $url" > alert.md
             if [ -z "$open" ]; then
               gh label create alert --color D73A4A --description "Something needs attention" --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
               gh issue create --repo "$GITHUB_REPOSITORY" --title "⚠️ Clip system needs attention" --label alert --body-file alert.md

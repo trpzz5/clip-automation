@@ -4,6 +4,7 @@ platform: Content Rewards (Reach)
 campaign_url: https://contentrewards.com/c/campaigns/2064cdb1-4357-4380-b99c-119c5b320d31
 rules_url: https://reachclipping.com/YourRAGEPool
 active: true
+audience_check: true
 ends: 2026-12-23              # "Campaign will run for 30 days", launched ~2026-11-23
 games: []
 # Pool: $7,500 split by approved views when the pool ends. Your clips need 250K total views to qualify;

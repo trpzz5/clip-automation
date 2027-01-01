@@ -296,17 +296,19 @@ def _twitch_archive(url: str) -> str | None:
 
 
 def restrictions(text):
-    low = text.lower()
+    low = " ".join(text.lower().split())
     return {
-        "single_frame": bool(re.search(r"no split[- ]screen|must fill the full frame", low)),
+        "draft_required": bool(re.search(r"pre[- ]?post review|submit (?:a |your )?draft|approval before post|prior approval",low)),
+        "native_partnership_required": bool(re.search(r"paid partnership (?:label|tool)|platform disclosure tools|branded content tool", low)),
+        "single_frame": bool(re.search(r"no split[- ]?screen|must fill the full frame|split[- ]?screen (?:is )?(?:not allowed|prohibited)|no side[- ]by[- ]side", low)),
         "account_check": bool(re.search(
             r"(?:must|require[d]?|only|start a).{0,40}dedicated.{0,30}(?:page|account)|"
-            r"post every clip on|(?:roblox|gaming)[ -]only accounts", low)),
+            r"post every clip on|(?:roblox|gaming)[ -]only accounts|accounts? only|link in (?:your )?bio|branded around|followers? required|own gameplay|record your own", low)),
         "restricted_source": bool(re.search(
             r"only (?:video|episode) to clip|eligible (?:footage|timestamps)|event stream|streams? beginning|only (?:this|the following) (?:stream|vod)|"
             r"only (?:use|clip) (?:the |these )?(?:provided|listed|linked)|\d+:\d+\s*[-–]", low)),
-        "audience_check": bool(re.search(r"audience.{0,100}(?:%|countries)|geo(?:graphical)? requirement", low)),
-        "overlay": bool(re.search(r"(?:must|require[sd]?|mandatory).{0,35}(?:add|use|include|show) (?:the |a )?(?:logo|watermark|overlay)", low)),
+        "audience_check": bool(re.search(r"audience.{0,100}(?:%|countries)|geo(?:graphical)? requirement|% (?:of |tier |native |us |u.s.)|followers?.{0,30}%", low)),
+        "overlay": bool(re.search(r"watermark|mandatory logo|(?:must|require[sd]?|mandatory).{0,35}(?:add|use|include|show) (?:the |a )?(?:logo|watermark|overlay)", low)),
     }
 
 
@@ -352,10 +354,10 @@ def approve(root: str, cid: str, storage_state: str, issue=None) -> dict:
     flags = restrictions(all_text)
     needs_overlay = flags["overlay"]
     needs_specific = flags["restricted_source"]
-    unreadable = any(len(v) < 80 or "(could not read" in v or
+    unreadable = any(len(v) >= 18000 or len(v) < 80 or "(could not read" in v or
                      ("reachclipping.whop.site" in k and "requirements" not in v.lower())
                      for k,v in rules_docs.items())
-    if "rules & requirements" in low and not rules_docs:
+    if re.search(r"rules & requirements|read (?:the )?(?:full |attached )?(?:guide|brief)|see (?:the )?(?:guide|brief)",low) and not rules_docs:
         unreadable = True
     name = c["title"]
     slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40] or cid[:8]
@@ -374,6 +376,8 @@ def approve(root: str, cid: str, storage_state: str, issue=None) -> dict:
         "brief_urls": list(rules_docs),
         "single_frame": flags["single_frame"],
         "audience_check": flags["audience_check"],
+        "draft_required": flags["draft_required"],
+        "native_partnership_required": flags["native_partnership_required"],
         "prefer_famous": False,
         "credit_streamer": True,
         "games": [],

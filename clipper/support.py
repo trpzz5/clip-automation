@@ -1,8 +1,6 @@
 """Private Creator support conversation. Never log messenger contents."""
 import re
 import subprocess
-import time
-from datetime import datetime, timezone
 import hashlib
 import json
 import sys
@@ -161,74 +159,6 @@ def history(page):
     if len(seen) != total or len(baseline) != 5 or not baseline <= seen:
         raise RuntimeError("Submission history incomplete")
     return seen
-
-
-def permission(body, author, candidates):
-    """Only auto-process complete decisions with explicit eligibility and exact scope.
-    Everything else goes to review, including ordinary window extensions.
-    """
-    if not author or re.search(r"bot|automated|assistant|^Content Rewards Support$", author, re.I):
-        return [], 0
-    text = " ".join(body.split())
-    match = re.fullmatch(
-        r"(?:(?:Hi|Hey|Hello) \w+[,!.] )?"
-        r"(?:(?:We(?: have|'ve)? approved (?:your|the) |(?:Your|The) )"
-        r"(?:one-time )?(?:late[- ]submission )?exception(?: (?:is|has been) approved)?)[.!] "
-        r"(?:We (?:have )?(?:verified|confirmed) (?:that )?)?(All 99 reels|The following reels) "
-        r"(?:meet|satisfy) all (?:original )?campaign (?:requirements|criteria),? including (?:the )?audience (?:requirements|criteria)[.!] "
-        r"(?:You (?:can|may) |Please )?submit (?:them |these reels )?(?:through|via|using) (?:the )?(?:original |normal |usual )?"
-        r"(?:campaign |submission )?forms? (?:before|by|until) (\d{4}-\d\d-\d\d \d\d:\d\d) UTC[.:!]?"
-        r"((?: https://(?:www\.)?instagram\.com/reel/[\w-]+/?)*)", text, re.I)
-    if not match or "approved" not in text.lower():
-        return [], 0
-    scope, until, links = match.groups()
-    deadline = datetime.strptime(until, "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc).timestamp()
-    if deadline <= time.time() + 30:
-        return [], 0
-    if scope.lower() == "all 99 reels" and not links:
-        return list(candidates), deadline
-    urls = [u.rstrip("/") + "/" for u in links.split()]
-    if scope.lower() == "the following reels" and urls and set(urls) <= candidates.keys():
-        return list(dict.fromkeys(urls)), deadline
-    return [], 0
-
-
-def process(ctx, frame, replies, key, candidates, seen):
-    from .submitter import _send, Blocked
-    approved, deadline = permission(*replies[-1], candidates)
-    if not approved:
-        print("Monitor result: private review needed")
-        return
-    if seen is None:
-        seen = history(ctx.new_page())
-    marker = f"<!-- cr-case-v1-{key} -->"
-    ledger = issues()
-    item, = [i for i in ledger if marker in (i["body"] or "")]
-    records = "\n".join(i["body"] or "" for i in ledger)
-    page = ctx.new_page()
-    for url in approved:
-        code = hashlib.sha256(url.encode()).hexdigest()
-        reservation = f"<!-- cr-attempt-{code} -->"
-        if reservation in records or url.rstrip("/") in seen:
-            continue
-        if time.time()+30 >= deadline or messages(frame) != replies:
-            break
-        # Reserve before any possible click, even across runner cancellation.
-        endpoint = "repos/{owner}/{repo}/issues/" + str(item["number"])
-        item["body"] += "\n" + reservation
-        saved = json.loads(gh("api", endpoint, "-X", "PATCH", "-f", "body="+item["body"]))
-        if reservation not in saved["body"]:
-            raise RuntimeError("Reservation missing")
-        try:
-            _send(page, candidates[url], url, deadline)
-        except Blocked:
-            alert("blocked-"+key, "Content Rewards submission needs review",
-                  "A form was unavailable or confirmation was unclear. Check submission history before retrying.")
-            return
-        seen.add(url.rstrip("/"))
-    if all(u.rstrip("/") in seen for u in approved):
-        alert("complete-"+key, "Content Rewards submission check complete",
-              "The verified set has submission records or confirmations. Review status is available in Content Rewards.")
 
 
 def run():

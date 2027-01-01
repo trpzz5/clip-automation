@@ -93,24 +93,34 @@ def _gh(*args, check=True) -> subprocess.CompletedProcess:
     return subprocess.run(["gh", *args], capture_output=True, text=True, check=check)
 
 
+def _private_storage(name):
+    import re
+    if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*\.mp4", name):
+        raise ValueError("Invalid release asset")
+    result = _gh("release", "view", CLIP_RELEASE, "--json", "isDraft")
+    if json.loads(result.stdout).get("isDraft") is not True:
+        raise RuntimeError("Storage must be an existing draft release. No public upload allowed.")
+
+
 def store_clip(local_path: str, name: str) -> str:
-    """Upload a rendered clip as a release asset called `name` (letters, digits, - _ . only)."""
+    """Only unpublished release assets. Never overwrite an earlier reviewed file."""
     import shutil
     import tempfile
-    if _gh("release", "view", CLIP_RELEASE, check=False).returncode != 0:
-        _gh("release", "create", CLIP_RELEASE, "--title", "Clip storage", "--notes",
-            "Rendered clips waiting to be posted. Managed automatically.", "--prerelease")
-    tmp = os.path.join(tempfile.mkdtemp(), name)
-    shutil.copy2(local_path, tmp)
-    _gh("release", "upload", CLIP_RELEASE, tmp, "--clobber")
+    _private_storage(name)
+    with tempfile.TemporaryDirectory() as folder:
+        tmp = os.path.join(folder, name)
+        shutil.copy2(local_path, tmp)
+        _gh("release", "upload", CLIP_RELEASE, tmp)
     return name
 
 
 def fetch_clip(name: str, dest_dir: str) -> str:
+    _private_storage(name)
     os.makedirs(dest_dir, exist_ok=True)
     _gh("release", "download", CLIP_RELEASE, "--pattern", name, "--dir", dest_dir, "--clobber")
     return os.path.join(dest_dir, name)
 
 
 def delete_clip(name: str) -> None:
+    _private_storage(name)
     _gh("release", "delete-asset", CLIP_RELEASE, name, "--yes", check=False)

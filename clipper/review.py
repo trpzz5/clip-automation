@@ -57,7 +57,7 @@ def validate(camp, cfg, row, path, review):
 
 
 def automated_window(camp):
-    """Accept only a complete, simple brief tied to a specific approved Twitch VOD.
+    """Draft preparation window only. Never authorizes a post.
     Anything outside this grammar requires review. Never infer consent from an empty brief.
     """
     if (camp.get("added_by") != "finder" or not camp.get("active") or camp.get("brief_urls")
@@ -86,18 +86,3 @@ def automated_window(camp):
         else:
             return 0
     return deadline if source else 0
-
-
-def auto_review(camp, cfg, row, path):
-    from .compliance import check
-    minutes = automated_window(camp)
-    url, start, end, caption = row
-    if not minutes or url not in camp["sources"] or start < 0 or end <= start:
-        raise Blocked("Requires campaign review")
-    required = re.findall(r"[#@]\w+", camp["simple_brief"])
-    if not set(map(str.lower, required)).issubset(set(re.findall(r"(?<!\w)[#@]\w+", caption.lower()))):
-        raise Blocked("Missing campaign tag")
-    if check(path, caption, "", build_rules(camp, cfg), False):
-        raise Blocked("Rendered video did not pass final validation")
-    return dict(minutes=minutes, expires=time.time()+120, source=url, criteria_verified=True,
-                fingerprint=fingerprint(camp, row, path, cfg["instagram_username"]))

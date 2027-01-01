@@ -48,8 +48,37 @@ def portrait_crop(cam):
     return f"crop={w}:{cam['h']}:{x}:{cam['y']}"
 
 
+def paid_overlay(work):
+    """Readable first-frame disclosure, independent of caption/transcription settings."""
+    from pathlib import Path
+    Path(work, "sponsorship.ass").write_text("""[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Ad,DejaVu Sans,54,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,3,10,0,8,45,45,186,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 10,0:00:00.00,0:00:06.00,Ad,,0,0,0,,ADVERTISEMENT
+""", encoding="utf8")
+    return "subtitles=sponsorship.ass"
+
+
+def brand_filter(style):
+    corner = style["corner"]
+    width, alpha = style["width"], style["opacity"]
+    if corner not in {"top-left", "top-right"} or type(width) is not int or not 80 <= width <= 420:
+        raise ValueError("Invalid watermark placement")
+    if type(alpha) not in (float, int) or not 0 < alpha <= 1:
+        raise ValueError("Invalid watermark opacity")
+    x = "W-w-45" if corner == "top-right" else "45"
+    return (f"scale={width}:122:force_original_aspect_ratio=decrease,format=rgba,"
+            f"colorchannelmixer=aa={alpha}", f"{x}:38")
+
+
 def render_reel(src: str, out_path: str, *, facecam: dict | None, cold_open_at: float | None,
-                ass_name: str | None, overlay_png: str | None, lay: dict) -> None:
+                ass_name: str | None, overlay_png: str | None, lay: dict, paid=False, watermark=None) -> None:
     """The stand-out reel format:
     - cold open: 2 s of the peak moment first, then the whole clip (cold_open_at = peak time in the segment)
     - layout from layout(): facecam on top, zoomed gameplay, or full frame
@@ -90,9 +119,13 @@ def render_reel(src: str, out_path: str, *, facecam: dict | None, cold_open_at: 
                   "pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1[base]"]
     cur = "[base]"
     if overlay_png:
-        parts += ["[1:v]scale=960:-1[ov]", f"{cur}[ov]overlay=(W-w)/2:{lay['overlay_y']}[wov]"]
+        image, xy = brand_filter(watermark) if watermark else ("scale=960:-1", f"(W-w)/2:{lay['overlay_y']}")
+        parts += [f"[1:v]{image}[ov]", f"{cur}[ov]overlay={xy}[wov]"]
         cur = "[wov]"
-    parts.append(f"{cur}subtitles={ass_name}[v]" if ass_name else f"{cur}null[v]")
+    finish = [f"subtitles={ass_name}"] if ass_name else []
+    if paid:
+        finish.append(paid_overlay(work))
+    parts.append(cur + (",".join(finish) or "null") + "[v]")
     inputs = ["-i", os.path.abspath(src)] + (["-i", os.path.abspath(overlay_png)] if overlay_png else [])
     cmd = [FFMPEG, "-y", "-hide_banner", "-loglevel", "error", *inputs,
            "-filter_complex", ";".join(parts),
