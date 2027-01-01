@@ -1269,6 +1269,12 @@ def main():
             print("Draft storage verified")
             if cfg.get("publishing_paused") and os.environ.get("PUBLISHING_PAUSED")=="true":
                 print("Both publishing pauses verified")
+            elif cfg.get("publishing_paused") is False and os.environ.get("PUBLISHING_PAUSED") == "false":
+                print("Both publishing switches enabled. Form inspection is read-only.")
+                if not (json.loads(os.environ.get("CLIP_REVIEW_JSON") or "{}").get("reviewed_clips")):
+                    print("No private reel approvals configured.")
+            else:
+                print("Publishing held by at least one pause control.")
             token = cloud.instagram_token()
             if not token or igapi.me(token)["username"].lower() != cfg["instagram_username"].lower():
                 raise SystemExit("Instagram account not verified")

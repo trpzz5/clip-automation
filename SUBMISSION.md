@@ -1,6 +1,6 @@
 # Submission checks
 
-Publishing is paused. Both config.yaml publishing_paused and the Actions variable PUBLISHING_PAUSED must explicitly be false to allow cloud publishing. The Windows posting tasks should stay disabled. Approving a campaign does not approve a reel. Even supported single-video campaigns require individual review. Complex briefs remain on hold until their rules can be checked.
+Both config.yaml publishing_paused and the Actions variable PUBLISHING_PAUSED must explicitly be false to allow cloud publishing. The Windows posting tasks should stay disabled. Approving a campaign does not approve a reel. Even supported single-video campaigns require individual review. Complex briefs remain on hold until their rules can be checked.
 
 The daily update mentions the repository owner after 09:00 India time. The digest mode can also run discovery and reporting without posting.
  The forms workflow mode checks the live submission dialog without filling, accepting or submitting anything. It does not update production state. Read the result for each campaign individually.

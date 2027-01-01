@@ -1,6 +1,6 @@
 # ClipAutomation
 
-**Publishing paused.** GitHub Actions handles campaign discovery, daily reports and [support alerts](SUPPORT.md) while the PC is off. Campaign approval permits enrollment. Every paid reel needs separate private evidence and a current campaign check. See [Submission checks](SUBMISSION.md).
+**Scheduled publishing requires per-reel clearance.** GitHub Actions handles campaign discovery, daily reports and [support alerts](SUPPORT.md) while the PC is off. Campaign approval permits enrollment. Every paid reel needs separate private evidence and a current campaign check. See [Submission checks](SUBMISSION.md).
 
 The bot can prepare drafts for supported briefs. New paid renders start with an advertising disclosure, and captions begin with #Ad. Existing media is not retroactively updated. Queued media stays on a draft release. Repository metadata may still be public.
 

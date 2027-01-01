@@ -1,5 +1,5 @@
 # Monitoring continues while publication is paused. Cloud publishing also needs private clearance.
-publishing_paused: true
+publishing_paused: false
 reviewed_clips: {}
 # Global settings for the clip pipeline.
 
