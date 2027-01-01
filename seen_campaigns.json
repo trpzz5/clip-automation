@@ -2982,5 +2982,46 @@
   "fits": true,
   "checked": "2026-12-31",
   "issue": "https://github.com/trpzz5/clip-automation/issues/218"
+ },
+ "82e85110-8856-4d34-b668-ff959f87fcb4": {
+  "title": "Dean Frost",
+  "fits": false,
+  "checked": "2027-01-01"
+ },
+ "fbe6dc78-8b49-49c4-b6cc-cb7a30d1f99b": {
+  "title": "Deadmau5 + Kascade",
+  "fits": false,
+  "checked": "2027-01-01"
+ },
+ "d925de0e-ba9e-4850-bb86-dd3ad4235304": {
+  "title": "Bullseye Basketball [FORTNITE] [V2]",
+  "fits": false,
+  "checked": "2027-01-01"
+ },
+ "d8d3f9c1-e651-4338-bb0c-fdac0291f6d2": {
+  "title": "Throw Crates For Blasters",
+  "fits": false,
+  "checked": "2027-01-01"
+ },
+ "18e87c48-6bc2-4195-8ad0-e89477e2014c": {
+  "title": "Arky $5,000 Pool Campaign",
+  "fits": false,
+  "checked": "2027-01-01"
+ },
+ "11b55334-6b96-400b-aab2-00dfab1f4ce5": {
+  "title": "Revlords: the car culture card game",
+  "fits": true,
+  "checked": "2027-01-01",
+  "issue": "https://github.com/trpzz5/clip-automation/issues/220"
+ },
+ "68e9358f-7595-4f37-81cf-e2b862d16c42": {
+  "title": "$5,000 John Luther 'Return to Sender' Campaign",
+  "fits": false,
+  "checked": "2027-01-01"
+ },
+ "10b9c356-ddac-4abc-8d85-670e254b16c3": {
+  "title": "[EASY $$] SPANISH QUOTE/LYRIC TIKTOK TREND",
+  "fits": false,
+  "checked": "2027-01-01"
  }
 }

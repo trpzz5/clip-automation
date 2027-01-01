@@ -1,9 +1,11 @@
-## 📊 Last 24 hours (31 Dec)
+## 📊 Last 24 hours (01 Jan)
 
 @trpzz5 · Daily campaign update
 
 ### Awaiting your decision
 Reply `approve` or `skip` on the individual campaign issue.
+- #220 New campaign: Revlords: the car culture card game
+- #218 New campaign: The Chris Heyn Show Clipping
 - #174 New campaign: NAS2GO Official Clipping
 - #136 New campaign: $20,000 TFUE Tournament Campaign
 - #118 New campaign: Clip Chento's 50K to 2M challenge for ScalpX
@@ -12,10 +14,7 @@ Reply `approve` or `skip` on the individual campaign issue.
 ### Publishing
 No clips cleared for publishing. Stored clips still require eligibility checks.
 Country distribution unverified. Campaigns requiring audience evidence are blocked.
-**Reels posted:** 7 (limit 10 a day)
-- $30,000 Lacy Pool Campaign: 2 posted, 0 submitted to the campaign ⚠️ 2 not submitted
-- Star Wars: Knights of the Old Republic – Remake: 2 posted, 0 submitted to the campaign ⚠️ 2 not submitted
-- Sydeon, QuarterJade & Masayoshi Gaming Campaign: 3 posted, 0 submitted to the campaign ⚠️ 3 not submitted
+**Reels posted:** 0 (limit 10 a day)
 
 **Views so far (all reels):**
 - $15,000 CORE GAMING Campaign: 1,733 recorded views (18/24 reels measured) (best reel 180)
