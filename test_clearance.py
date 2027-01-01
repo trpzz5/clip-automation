@@ -36,6 +36,11 @@ def evidence():
 
 
 class Gate(unittest.TestCase):
+    def test_allowlist_cannot_override_source_bounds(self):
+        camp=dict(BASE,sources=[dict(url=SRC,to=40)],approved_vods=[SRC])
+        with self.assertRaises(Blocked):
+            clearance.verify_source(camp,ROW,evidence())
+
     def test_disclosure(self):
         r=Rules(required_hashtags=["#fortnite","#Fortnite","#AD","#test"],required_mentions=["@demo"])
         out=captions.build(None,{"title":"Test moment"},"",r,BASE,None,None)
@@ -138,4 +143,3 @@ class Gate(unittest.TestCase):
             self.assertEqual(len(pixels),1080*1920)
             self.assertGreater(sum(v>200 for v in pixels[175*1080:270*1080]),1000)
             self.assertGreater(pixels[50*1080+900],pixels[50*1080+200]+20)
-

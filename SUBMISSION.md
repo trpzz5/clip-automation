@@ -1,6 +1,6 @@
 # Submission checks
 
-The scheduler runs hourly. Setting publishing_paused to true blocks scheduled and manual publishing. Only exact owner approvals on campaign issues can join a campaign. A single specified VOD with a completely understood brief, including the submission window, can be verified automatically. The bot checks the live brief again before publishing. Other clips need evidence and remain held. No legacy clip is automatically cleared.
+Publishing is paused. Both config.yaml publishing_paused and the Actions variable PUBLISHING_PAUSED must explicitly be false to allow cloud publishing. The Windows posting tasks should stay disabled. Approving a campaign does not approve a reel. Even supported single-video campaigns require individual review. Complex briefs remain on hold until their rules can be checked.
 
 The daily update mentions the repository owner after 09:00 India time. The digest mode can also run discovery and reporting without posting.
  The forms workflow mode checks the live submission dialog without filling, accepting or submitting anything. It does not update production state. Read the result for each campaign individually.
@@ -14,8 +14,12 @@ Check the latest campaign brief against the actual video and its thumbnail, capt
 * Both require at least 50% audience from the USA, Canada, Australia, UK and New Zealand combined, and submission within 30 minutes. Never reuse expired posts as test data.
 
 With STATE_DIR pointing to a private working copy of the state branch and a downloaded release asset, run
-`python run.py review "exact campaign name" CLIP_ID VIDEO_PATH`. This prints an unapproved entry for reviewed_clips in config.yaml. After checking every condition, set creator, minutes (at most 30), expires (Unix seconds before eligibility ends) and criteria_verified. The fingerprint binds the account, campaign, source, times, caption and video bytes. Do not include private evidence in this public repository.
+`python run.py review "exact campaign name" CLIP_ID VIDEO_PATH`. This prints an unapproved template. Use `python run.py brief-hash "exact campaign name"` with a private authenticated session to capture the reviewed brief. Check every linked document. A changed or incomplete brief blocks release. Verify the exact source, cut, audience, duration, caption and final video. Evidence expires and the fingerprint binds the approved media. Never commit approval data.
+
+Cloud reads the private Actions secret CLIP_REVIEW_JSON with reviewed_clips and verified_audience keys. Include account, observed_at and expires (Unix seconds), metric, countries [AU, CA, GB, NZ, US] in that order, eligible_percent and evidence_reference for the supported audience rule. Never substitute views for followers or estimate audience from posting time. Unsupported conditions need separate review.
+
+Keep records of source, music and third-party rights, original contribution, account eligibility, transcript, oral disclosure when applicable, visual layout and any required draft approval receipt. Verify the opening #Ad and on-screen disclosure in the final edit. Use the native Instagram workflow manually when partnership tools are available or required. Automatic publishing requires evidence of unavailability and a brief that permits this. Missing evidence blocks release. Review fields record human decisions and cannot establish licensing or guarantee platform approval.
 
 ## Verification
 
-Run `python -m unittest -v test_submission` with Chrome installed. The tests intercept browser requests. Never clear a campaign until its requirements are met. For audience-gated campaigns, verified_audience needs account, expires (Unix seconds), and eligible_percent from verified country evidence. Do not infer geography from time of day. Verify the exact permalink in My submissions before enabling routine posting. If an attempt is uncertain, reconcile the Instagram publication and Content Rewards record manually. Never retry a click blindly. A confirmed submission does not imply payout approval.
+Run `python -m unittest test_clearance test_campaigns test_submission test_support`. Use forms mode for read-only checks. Never use expired reels to test submission. Reconcile uncertain results against the exact permalink in My submissions before any retry.

@@ -65,15 +65,19 @@ def verify_source(camp,row,proof):
     if camp.get("eligible_ranges") and url != proof.get("exact_event_vod"):
         raise Blocked("Wrong event VOD")
     # Channel archives do not grant blanket approval to all their videos.
+    listed = False
     for src in camp["sources"]:
         src = src if isinstance(src,dict) else {"url":src}
         if src.get("url") != url:
             continue
+        listed = True
         if start < _seconds(src.get("from",0)) or (src.get("to") not in (None,"end","END") and end > _seconds(src["to"])):
             continue
         if src.get("mention") and not any(re.search(r"\b"+re.escape(n)+r"\b",caption,re.I) for n in src["mention"]):
             continue
         return
+    if listed:
+        raise Blocked("Cut or creator does not match the reviewed source constraints")
     if url not in camp.get("approved_vods",[]):
         raise Blocked("Exact VOD not in the reviewed source list")
 
