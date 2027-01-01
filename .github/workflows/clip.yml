@@ -39,6 +39,7 @@ jobs:
       YT_COOKIES: ${{ secrets.YT_COOKIES }}
       GH_TOKEN: ${{ github.token }}
       PYTHONIOENCODING: utf-8
+      PUBLISHING_PAUSED: ${{ vars.PUBLISHING_PAUSED || 'true' }}
       CLIP_MODE: ${{ github.event.inputs.mode || 'auto' }}
       POST_NOW: ${{ github.event.inputs.post_now || '' }}
     steps:

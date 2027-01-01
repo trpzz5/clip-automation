@@ -561,7 +561,8 @@ def _stock_campaign(cfg, db, camp, rules) -> None:
 # ---------------- posting & tracking ----------------
 
 def post_ready(cfg, db: DB) -> None:
-    if cfg.get("publishing_paused", True) or cfg.get("_publication_attempted"):
+    if (cfg.get("publishing_paused") is not False or cfg.get("_publication_attempted")
+            or (cloud.IS_CLOUD and os.environ.get("PUBLISHING_PAUSED") != "false")):
         print("Posting paused or already attempted")
         return
     if cfg.get("mode") != "auto":
@@ -1186,7 +1187,7 @@ def campaign_reply(issue: int, body: str) -> None:
     started = False
     if camp["active"]:
         # Start clip-making for it now instead of waiting for the next hourly run (makes clips, posts nothing).
-        started = gh("workflow", "run", "clip-pipeline", "-f", "mode=dry_run").returncode == 0
+        started = gh("workflow", "run", "clip.yml", "-f", "mode=dry_run").returncode == 0
     r = camp["rules"]
     when = "preparation requested; publishing requires verified campaign and clip criteria" if started else \
         "clips start in the next hourly run"
@@ -1318,7 +1319,8 @@ def main():
         except Exception as e:
             cfg.setdefault("_alerts", []).append(f"Daily report failed: {type(e).__name__}")
         post_ready(cfg, db)      # post what's already waiting first (keeps the posting rhythm)
-        campaign_mode(cfg, db)   # then make new clips
+        if not cfg.get("publishing_paused", True) or cfg["mode"] == "dry_run":
+            campaign_mode(cfg, db)
         post_ready(cfg, db)
         try:
             catch_missed_replies()

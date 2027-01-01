@@ -1,5 +1,5 @@
 # Auto scheduling is enabled. Unverified clips never enter the publishing queue.
-publishing_paused: false
+publishing_paused: true
 reviewed_clips: {}
 # Global settings for the clip pipeline.
 

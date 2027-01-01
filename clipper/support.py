@@ -253,7 +253,8 @@ def run():
             seen = history(ctx.new_page())
             print("Monitor result: historical matches",sum(url.rstrip("/") in seen for url in candidates))
         if replies:
-            process(ctx, frame, replies, key, candidates, seen)
+            # A timing exception cannot establish per-reel rights or disclosure.
+            print("Monitor result: review only. Historical submission disabled.")
         browser.close()
 
 
