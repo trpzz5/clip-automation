@@ -1,0 +1,41 @@
+name: Continue ClipAutomation verification
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: clip-verification
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && vars.VERIFICATION_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: state
+          path: state
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /ig_token.enc
+            /state.db
+            /campaign_status.json
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install cryptography pyyaml
+      - name: Verify Instagram and saved pipeline data without publishing
+        env:
+          STATE_DIR: ${{ github.workspace }}/state
+          STATE_KEY: ${{ secrets.STATE_KEY }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python -m clipper.verify

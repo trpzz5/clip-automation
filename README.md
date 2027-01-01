@@ -1,6 +1,8 @@
 # ClipAutomation
 
-**Scheduled publishing requires per-reel clearance.** GitHub Actions handles campaign discovery, daily reports and [support alerts](SUPPORT.md) while the PC is off. Campaign approval permits enrollment. Every paid reel needs separate private evidence and a current campaign check. See [Submission checks](SUBMISSION.md).
+**Scheduled publishing requires per-reel clearance.** GitHub Actions handles campaign discovery and daily reports while the PC is off. Campaign approval permits enrollment. Every paid reel needs separate private evidence and a current campaign check. See [Submission checks](SUBMISSION.md).
+
+[Continue ClipAutomation verification](https://github.com/trpzz5/clip-automation/actions/workflows/verify.yml) runs on GitHub at minutes 17 and 47 of each hour UTC. It checks the linked Instagram account, access to country data, saved records and campaign polling. It allows 90 minutes after the configured poll interval for the hourly publisher to refresh its cache. Missing demographics produce a warning and never authorize a reel. Mobile monetisation notices and desktop browser sessions require separate review. Set VERIFICATION_PAUSED to true to pause these checks independently of publishing.
 
 The bot can prepare drafts for supported briefs. New paid renders start with an advertising disclosure, and captions begin with #Ad. Existing media is not retroactively updated. Queued media stays on a draft release. Repository metadata may still be public.
 
