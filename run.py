@@ -1276,18 +1276,11 @@ def main():
             else:
                 print("Publishing held by at least one pause control.")
             token = cloud.instagram_token()
-            if not token or igapi.me(token)["username"].lower() != cfg["instagram_username"].lower():
+            profile = igapi.me(token) if token else {}
+            if profile.get("username", "").lower() != cfg["instagram_username"].lower():
                 raise SystemExit("Instagram account not verified")
             print("Instagram account verified")
-            try:
-                metrics = igapi._call("GET", f"{igapi._graph(token)}/{igapi.API_VERSION}/{igapi.me(token)['user_id']}/insights",
-                    {"metric": "reached_audience_demographics", "period": "lifetime",
-                     "timeframe": "last_30_days", "breakdown": "country", "metric_type": "total_value",
-                     "access_token": token})
-                rows = metrics["data"][0]["total_value"]["breakdowns"][0]["results"]
-                print("Audience country breakdown available for review" if rows else "No audience breakdown available")
-            except Exception:
-                print("Audience breakdown unavailable. Audience-gated campaigns remain blocked.")
+            print(igapi.audience_diagnostic(token, profile["user_id"]))
         sf = cloud.rewards_storage_state_path()
         if not sf:
             raise SystemExit("Missing Content Rewards session")

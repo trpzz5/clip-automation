@@ -36,6 +36,41 @@ def evidence():
 
 
 class Gate(unittest.TestCase):
+    def test_audience_diagnostic_keeps_private_data_out_of_logs(self):
+        from clipper import igapi
+        error = igapi.IGError("private response")
+        error.api_code = 10
+        sample = {"dimension_keys": ["country"], "results": [{"value": 12345}]}
+        with patch.object(igapi, "_call", side_effect=[
+            error, {"data": []}, {"data": [{"total_value": {"breakdowns": [sample]}}]}
+        ]):
+            self.assertEqual(igapi.audience_diagnostic("token", "id"), "Audience request rejected (Meta code 10).")
+            self.assertIn("No country", igapi.audience_diagnostic("token", "id"))
+            self.assertEqual(igapi.audience_diagnostic("token", "id"), "Audience country data returned. Private review required.")
+
+    def test_event_vods_and_creator_binding(self):
+        camp = next(c for c in run.load_campaigns(run.load_cfg()) if c.get("eligible_ranges"))
+        self.assertEqual(len(camp["sources"]), 3)
+        for src in camp["sources"]:
+            name = src["mention"][0]
+            lo, hi = camp["eligible_ranges"][name]
+            url = src["url"]
+            def check(start, end, creator=name, source=url):
+                proof = dict(source=source, source_start=start, source_end=end,
+                             exact_event_vod=source, creator=creator)
+                clearance.verify_source(camp, (source, start, end, name), proof)
+            check(lo, lo+30)
+            with self.assertRaises(Blocked):
+                check(lo-1, lo+29)
+            if hi:
+                check(hi-30, hi)
+                with self.assertRaises(Blocked):
+                    check(hi-29, hi+1)
+            with self.assertRaises(Blocked):
+                check(lo, lo+30, creator="Other")
+            with self.assertRaises(Blocked):
+                check(lo, lo+30, source="https://www.twitch.tv/videos/2971608511")
+
     def test_allowlist_cannot_override_source_bounds(self):
         camp=dict(BASE,sources=[dict(url=SRC,to=40)],approved_vods=[SRC])
         with self.assertRaises(Blocked):

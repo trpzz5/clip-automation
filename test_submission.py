@@ -107,7 +107,6 @@ class Submission(unittest.TestCase):
         cfg = run.load_cfg()
         camp = next(c for c in run.load_campaigns(cfg) if c.get("eligible_ranges"))
         cfg["verified_audience"] = dict(account=cfg["instagram_username"], expires=time.time()+60, eligible_percent=50)
-        camp.pop("source_hold")
         camp.pop("_file")
         camp.pop("_rules")
         path = __file__

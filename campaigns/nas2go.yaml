@@ -1,0 +1,16 @@
+name: NAS2GO Official Clipping
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/e4f4287a-bea2-442f-88a4-eb2c71e9c97a
+active: false
+draft_required: true
+source_hold: "Requires human editing and NAS2GO Clippers Discord approval of final cut with original timestamp."
+sources: []
+rules_text: |
+  Use only genuine NAS2GO Kick streams at https://kick.com/nas2go. Keep KICK.COM/NAS2GO visible.
+  Vertical 9:16, accurate subtitles, original context and payoff. Aim for 15-60 seconds.
+  No generic templates, raw AI selections, unrelated footage, unlicensed music or private information.
+  Discord pre-approval before publishing is mandatory. Disclose paid promotion.
+  No duplicate posts or artificial engagement. Keep public while measured. Recheck full brief.
+rules:
+  platforms: [instagram]
+  captions_required: true

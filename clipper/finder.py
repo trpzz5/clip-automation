@@ -298,8 +298,8 @@ def _twitch_archive(url: str) -> str | None:
 def restrictions(text):
     low = " ".join(text.lower().split())
     return {
-        "draft_required": bool(re.search(r"pre[- ]?post review|submit (?:a |your )?draft|approval before post|prior approval",low)),
-        "native_partnership_required": bool(re.search(r"paid partnership (?:label|tool)|platform disclosure tools|branded content tool", low)),
+        "draft_required": bool(re.search(r"pre[- ]?post review|submit (?:a |your )?draft|pre[- ]?approval|approval before (?:post|publish)|prior approval|do not post until approved",low)),
+        "native_partnership_required": bool(re.search(r"paid partnership (?:label|tool|setting)|platform disclosure tools|branded content tool", low)),
         "single_frame": bool(re.search(r"no split[- ]?screen|must fill the full frame|split[- ]?screen (?:is )?(?:not allowed|prohibited)|no side[- ]by[- ]side", low)),
         "account_check": bool(re.search(
             r"(?:must|require[d]?|only|start a).{0,40}dedicated.{0,30}(?:page|account)|"

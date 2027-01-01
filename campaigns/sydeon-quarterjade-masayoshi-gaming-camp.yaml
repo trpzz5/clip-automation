@@ -5,15 +5,14 @@ campaign_url: https://contentrewards.com/c/campaigns/5758a2a6-0fb5-49d4-92a3-cdb
 active: true
 audience_check: true
 prefer_famous: false
-source_hold: "Verify exact Dec 21 event VODs and time ranges before clipping"
 games: []
 rules_text: '
 
   Caption must include #fortnitecreative, #uefn'
 sources:
-- https://www.twitch.tv/masayoshi/videos?filter=archives&sort=time
-- https://www.twitch.tv/quarterjade/videos?filter=archives&sort=time
-- https://www.twitch.tv/sydeon/videos?filter=archives&sort=time
+- {url: "https://www.twitch.tv/videos/2965367354", from: 1610, to: 9270, mention: [Masayoshi]}
+- {url: "https://www.twitch.tv/videos/2965352724", from: 2750, to: 9345, mention: [QuarterJade]}
+- {url: "https://www.twitch.tv/videos/2965361933", from: 2040, to: end, mention: [Sydeon]}
 videos_per_source: 6
 clips_per_video: 8
 max_video_age_days: 30

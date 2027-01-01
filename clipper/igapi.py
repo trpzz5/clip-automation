@@ -22,7 +22,7 @@ def _graph(token: str) -> str:
 
 
 class IGError(RuntimeError):
-    pass
+    api_code = None
 
 
 def _call(method: str, url: str, params: dict | None = None, data: bytes | None = None,
@@ -35,8 +35,33 @@ def _call(method: str, url: str, params: dict | None = None, data: bytes | None 
             body = r.read().decode()
     except urllib.error.HTTPError as e:
         body = e.read().decode(errors="replace")
-        raise IGError(f"{method} {url.split('?')[0]} -> {e.code}: {body[:400]}") from None
+        error = IGError(f"{method} {url.split('?')[0]} -> {e.code}: {body[:400]}")
+        try:
+            code = json.loads(body)["error"]["code"]
+            if type(code) is int:
+                error.api_code = code
+        except (ValueError, KeyError, TypeError):
+            pass
+        raise error from None
     return json.loads(body) if body else {}
+
+
+def audience_diagnostic(token: str, user_id: str) -> str:
+    """Report availability only. Public workflow logs must never contain audience data."""
+    try:
+        metrics = _call("GET", f"{_graph(token)}/{API_VERSION}/{user_id}/insights",
+                        {"metric": "reached_audience_demographics", "period": "lifetime",
+                         "timeframe": "last_30_days", "breakdown": "country",
+                         "metric_type": "total_value", "access_token": token})
+        for metric in metrics.get("data", []):
+            for group in metric.get("total_value", {}).get("breakdowns", []):
+                if group.get("dimension_keys") == ["country"] and group.get("results"):
+                    return "Audience country data returned. Private review required."
+        return "No country breakdown returned. Audience verification still required."
+    except IGError as error:
+        return f"Audience request rejected (Meta code {error.api_code or 'unknown'})."
+    except Exception:
+        return "Audience request failed or returned an unexpected format."
 
 
 def me(token: str) -> dict:

@@ -1,0 +1,18 @@
+name: "Revlords: the car culture card game"
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/11b55334-6b96-400b-aab2-00dfab1f4ce5
+active: false
+native_partnership_required: true
+source_hold: "Original creative and native Instagram paid partnership required. Verify age 18+, AI label for car art and 30-day public visibility."
+sources: []
+rules_text: |
+  Use the paid partnership setting. Use the AI label when using provided car art.
+  New vertical video with car or game logo. Hook within two seconds, explain the choice and end with a follow CTA.
+  English. No real car brands, fake engagement, false ownership, investment or launch promises.
+  Use own voice or business-cleared music. Minimum engagement rate 1%. Recheck full brief before production.
+rules:
+  platforms: [instagram]
+  min_seconds: 10
+  required_hashtags: ["#ad"]
+  required_mentions: ["@playrevlords"]
+  caption_must_include: ["revlords.com"]

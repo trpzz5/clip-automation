@@ -13,6 +13,11 @@ TEXT = ("__TITLE__:Game Stream\nAll campaigns\nPublisher\nGame Stream\n" + DESC 
 
 
 class CampaignChecks(unittest.TestCase):
+    def test_manual_campaign_restrictions(self):
+        self.assertTrue(finder.restrictions("Turn on the app's paid partnership setting.")["native_partnership_required"])
+        self.assertTrue(finder.restrictions("Discord for pre-approval BEFORE publishing.")["draft_required"])
+        self.assertTrue(finder.restrictions("Do not post until approved by the team.")["draft_required"])
+
     def test_exact(self):
         c = finder.parse_campaign(TEXT, [VOD], "x")
         self.assertTrue(c["accepting"])

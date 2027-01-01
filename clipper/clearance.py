@@ -71,6 +71,8 @@ def verify_source(camp,row,proof):
         if src.get("url") != url:
             continue
         listed = True
+        if camp.get("eligible_ranges") and proof.get("creator") not in (src.get("mention") or []):
+            raise Blocked("Event creator does not match the listed VOD")
         if start < _seconds(src.get("from",0)) or (src.get("to") not in (None,"end","END") and end > _seconds(src["to"])):
             continue
         if src.get("mention") and not any(re.search(r"\b"+re.escape(n)+r"\b",caption,re.I) for n in src["mention"]):
@@ -78,7 +80,7 @@ def verify_source(camp,row,proof):
         return
     if listed:
         raise Blocked("Cut or creator does not match the reviewed source constraints")
-    if url not in camp.get("approved_vods",[]):
+    if camp.get("eligible_ranges") or url not in camp.get("approved_vods",[]):
         raise Blocked("Exact VOD not in the reviewed source list")
 
 
