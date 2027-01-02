@@ -1,9 +1,12 @@
-## 📊 Last 24 hours (01 Jan)
+## 📊 Last 24 hours (02 Jan)
 
 @trpzz5 · Daily campaign update
+**Private per-reel clearance required.**
+Stored files are drafts. Check disclosure, rights, originality, audience and draft approval before use.
 
 ### Awaiting your decision
 Reply `approve` or `skip` on the individual campaign issue.
+- #222 New campaign: Skin.Club CS2 Clipping
 - #220 New campaign: Revlords: the car culture card game
 - #218 New campaign: The Chris Heyn Show Clipping
 - #174 New campaign: NAS2GO Official Clipping
@@ -34,8 +37,8 @@ Country distribution unverified. Campaigns requiring audience evidence are block
 - Nogla $5,000 Clipping Campaign: ⏸️ paused on Content Rewards (Paused) - not posting it until it's live again · 34 stored
 - $2,500 SkiiMaskTimmy Streamer Campaign: ⏸️ paused on Content Rewards (Paused) - not posting it until it's live again · 0 stored
 - Star Wars: Knights of the Old Republic – Remake: ⏸️ paused on Content Rewards (Submissions closed) - not posting it until it's live again · 34 stored
-- Sydeon, QuarterJade & Masayoshi Gaming Campaign: Held — Verify exact Dec 21 event VODs and time ranges before clipping · 5 stored
+- Sydeon, QuarterJade & Masayoshi Gaming Campaign: Form available — clip review required · 5 stored
 - YourRAGE $10,000 Pool Campaign: Form available — clip review required · 0 stored
 - YourRAGE $7,500 Pool Campaign: ended 2026-12-23 · 0 stored
 
-_Nothing to do unless something above says ⚠️. This comment is posted automatically every morning._
+_Joining a campaign never authorizes publication. Review held clips privately._
