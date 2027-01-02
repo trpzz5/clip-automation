@@ -46,12 +46,44 @@ def _call(method: str, url: str, params: dict | None = None, data: bytes | None 
     return json.loads(body) if body else {}
 
 
+def check_insights_access(token, profile):
+    """Keep the publishing credential unchanged when a separate Insights grant is used."""
+    alternate = os.environ.get("IG_INSIGHTS_TOKEN")
+    if alternate:
+        try:
+            target = me(alternate)
+            if (str(target["user_id"]) != str(profile["user_id"]) or
+                    target["username"].casefold() != profile["username"].casefold()):
+                return "Separate Insights account mismatch. Audience verification blocked."
+        except Exception:
+            return "Separate Insights credential could not be verified."
+        token = alternate
+    result = audience_diagnostic(token, profile["user_id"])
+    if result.startswith("Audience country data returned"):
+        return result
+    # Reach is not subject to the 100-follower demographics minimum. Never
+    # derive country percentages from this check or write private figures to logs.
+    try:
+        reach = _call("GET", f"{_graph(token)}/{API_VERSION}/{profile['user_id']}/insights",
+                      {"metric": "reach", "period": "day", "metric_type": "total_value",
+                       "access_token": token})
+        if any(m.get("name") == "reach" for m in reach.get("data", [])):
+            return result + " Basic Insights access verified. Country data has separate eligibility limits."
+    except IGError as exc:
+        if exc.api_code == 10:
+            scope = "instagram_business_manage_insights" if token.startswith("IG") else "instagram_manage_insights"
+            return result + f" Reach also denied. Check {scope} and linked account permissions."
+    except Exception:
+        pass
+    return result + " Basic Insights access unconfirmed."
+
+
 def audience_diagnostic(token: str, user_id: str) -> str:
     """Report availability only. Public workflow logs must never contain audience data."""
     try:
         metrics = _call("GET", f"{_graph(token)}/{API_VERSION}/{user_id}/insights",
                         {"metric": "reached_audience_demographics", "period": "lifetime",
-                         "timeframe": "last_30_days", "breakdown": "country",
+                         "timeframe": "this_month", "breakdown": "country",
                          "metric_type": "total_value", "access_token": token})
         for metric in metrics.get("data", []):
             for group in metric.get("total_value", {}).get("breakdowns", []):

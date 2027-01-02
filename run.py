@@ -1280,7 +1280,7 @@ def main():
             if profile.get("username", "").lower() != cfg["instagram_username"].lower():
                 raise SystemExit("Instagram account not verified")
             print("Instagram account verified")
-            print(igapi.audience_diagnostic(token, profile["user_id"]))
+            print(igapi.check_insights_access(token, profile))
         sf = cloud.rewards_storage_state_path()
         if not sf:
             raise SystemExit("Missing Content Rewards session")

@@ -63,6 +63,8 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Check campaign forms without publishing
         if: env.CLIP_MODE == 'forms'
+        env:
+          IG_INSIGHTS_TOKEN: ${{ secrets.IG_INSIGHTS_TOKEN }}
         run: python -u run.py forms
       - name: Run pipeline
         if: env.CLIP_MODE != 'forms'

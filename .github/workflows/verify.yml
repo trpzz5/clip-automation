@@ -38,4 +38,5 @@ jobs:
           STATE_DIR: ${{ github.workspace }}/state
           STATE_KEY: ${{ secrets.STATE_KEY }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_INSIGHTS_TOKEN: ${{ secrets.IG_INSIGHTS_TOKEN }}
         run: python -m clipper.verify

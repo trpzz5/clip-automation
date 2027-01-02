@@ -34,7 +34,7 @@ def check_account():
     profile = igapi.me(token)
     if not account or profile["username"].casefold() != account.casefold():
         raise ValueError("Account mismatch")
-    return igapi.audience_diagnostic(token, profile["user_id"])
+    return igapi.check_insights_access(token, profile)
 
 
 def main():
