@@ -2,7 +2,7 @@ Private clip approval missing. No publication.
 No campaigns cleared for unattended clipping. Stored clips retained for review.
 Private clip approval missing. No publication.
   [views] 50 recent posts listed, views read for 0
-  [views] Instagram refused the view counts, first error: views: GET https://graph.facebook.com/v23.0/18095437025276992/insights -> 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AIsCkR6u4HyXm5j-oH7
+  [views] Instagram refused the view counts, first error: views: GET https://graph.facebook.com/v23.0/18095437025276992/insights -> 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"ABudr7dRbd_kiUchpz7
   [views] Content Rewards: view counts for 55 submitted reel(s)
 
 Posted reels vs. campaign payout thresholds:
