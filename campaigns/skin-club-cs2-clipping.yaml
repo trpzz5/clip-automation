@@ -1,0 +1,49 @@
+# Added automatically after you approved it on 2027-01-02. Review anytime.
+name: Skin.Club CS2 Clipping
+platform: Content Rewards
+campaign_url: https://contentrewards.com/c/campaigns/18a8213e-7e3f-4d13-a532-2cead64c2ebd
+active: false
+youtube_only: false
+brief_urls:
+- https://app.notion.com/p/4378e335832381acbbe7cf6fcef7b043?utm_source=chatgpt.com
+single_frame: false
+audience_check: false
+draft_required: false
+native_partnership_required: false
+prefer_famous: false
+credit_streamer: true
+games: []
+rules_text: 'Clip funny moments, insane plays, streamer reactions and relatable Counter-Strike 2 memes for Skin.Club! Create
+  entertaining content that reaches adult CS2 fans, grows brand awareness and introduces new users to Skin.Club.
+
+  Check out the brief: app.notion.com/p/4378e…fcef7b043
+
+  (could not read unrecognized brief host)'
+sources: []
+videos_per_source: 6
+clips_per_video: 8
+max_video_age_days: 30
+rules:
+  min_seconds: 30
+  max_seconds: 75
+  platforms:
+  - instagram
+  - tiktok
+  - youtube
+  required_hashtags: []
+  required_mentions: []
+  captions_required: false
+  banned_words:
+  - fuck
+  - shit
+  - bitch
+  - cunt
+  - nigga
+  - nigger
+  - porn
+  - nsfw
+  min_views_for_payout: 1000
+caption_template: '{title}'
+added_by: finder
+approval_issue: 222
+simple_brief: ''
